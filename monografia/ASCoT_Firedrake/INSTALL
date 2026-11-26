@@ -1,0 +1,8 @@
+Para esta portabilidade, consulte README_FIREDRAKE.md.
+
+    conda activate firedrake
+    bash run.sh
+
+Não é necessário instalar o pacote. Opcionalmente, para importá-lo fora desta
+pasta, use `python -m pip install --no-deps -e .` no ambiente Firedrake.
+Não instale esta distribuição junto da versão DOLFIN: ambas importam `ascot`.

@@ -2,7 +2,7 @@ import numpy as np
 import numpy.linalg as la
 
 #OS PONTOS DE INTEGRAÇÃO QUADRATURA NEM SEMPRE COINCIDEM COM OS NÓS DO ELEMENTO
-#O Jacobiano é a derivada da transformação afim
+#O JACOBIANO É A DERIVADA DA TRANSFORMAÇÃO AFIM
 
 def ponto_medio(f, a, b, n):
     h = (b - a) / n
