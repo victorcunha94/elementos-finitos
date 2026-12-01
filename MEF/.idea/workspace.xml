@@ -6,6 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="7003b00d-33f6-48b6-ba94-7707697dd5e7" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+<<<<<<< HEAD
+=======
+      <change beforePath="$PROJECT_DIR$/functions.py" beforeDir="false" afterPath="$PROJECT_DIR$/functions.py" afterDir="false" />
+>>>>>>> 5d0d90bb36bd66ffff1c0b0d91a6a52282632991
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,60 +33,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000026304536" />
-      <entry key="S2" value="1.0171443048330386" />
-      <entry key="S5" value="1.4902125349451052" />
-      <entry key="S10" value="2.551041353600427" />
-      <entry key="S30" value="4.377623611892393" />
-      <entry key="S60" value="5.111446784913277" />
-      <entry key="M2" value="5.6488610841377564" />
-      <entry key="M5" value="7.101860509841596" />
-      <entry key="M10" value="9.948618354303068" />
-      <entry key="M15" value="13.471716527448473" />
-      <entry key="M30" value="26.481881538083197" />
-      <entry key="H1" value="50.73392625967203" />
-      <entry key="H2" value="78.89247093372404" />
-      <entry key="H4" value="101.43780327690212" />
-      <entry key="D1" value="126.96231716131719" />
-      <entry key="W1" value="132.116073104535" />
+      <entry key="MS500" value="1.0000000000000329" />
+      <entry key="S2" value="1.0004550800061136" />
+      <entry key="S5" value="1.0602330306962469" />
+      <entry key="S10" value="1.3358299739173414" />
+      <entry key="S30" value="2.095785583932498" />
+      <entry key="S60" value="2.5407034682421994" />
+      <entry key="M2" value="3.218739477976077" />
+      <entry key="M5" value="4.623052873315244" />
+      <entry key="M10" value="5.584404903140575" />
+      <entry key="M15" value="6.093793940389568" />
+      <entry key="M30" value="9.089642903622641" />
+      <entry key="H1" value="22.790666674438356" />
+      <entry key="H2" value="48.767018264085095" />
+      <entry key="H4" value="75.52855103791909" />
+      <entry key="D1" value="172.0554550720968" />
+      <entry key="W1" value="323.05309876701125" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="8.066185494763914E-238" />
-      <entry key="S5" value="1.4543444840291769E-95" />
-      <entry key="S10" value="3.814037138754272E-48" />
-      <entry key="S30" value="1.638995892288037E-16" />
-      <entry key="S60" value="1.526792227261221E-8" />
-      <entry key="M2" value="1.644183614024987E-4" />
-      <entry key="M5" value="0.04604141214428845" />
-      <entry key="M10" value="0.32781734859136574" />
-      <entry key="M15" value="0.6807494287642462" />
-      <entry key="M30" value="1.6193877408456903" />
-      <entry key="H1" value="2.839743592534914" />
-      <entry key="H2" value="4.0070408201442484" />
-      <entry key="H4" value="4.86334356816115" />
-      <entry key="D1" value="5.78670644349319" />
-      <entry key="W1" value="5.968877088345181" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="1.120898866329282E-212" />
+      <entry key="S30" value="2.2379762668639424E-71" />
+      <entry key="S60" value="4.730725385037628E-36" />
+      <entry key="M2" value="2.17502309404649E-18" />
+      <entry key="M5" value="8.614704363130266E-8" />
+      <entry key="M10" value="3.019586679078565E-4" />
+      <entry key="M15" value="0.004948275018553945" />
+      <entry key="M30" value="0.10380984296830194" />
+      <entry key="H1" value="0.5869917640563268" />
+      <entry key="H2" value="1.4974981183119287" />
+      <entry key="H4" value="2.4352644315827043" />
+      <entry key="D1" value="5.33784760833447" />
+      <entry key="W1" value="9.650687976188893" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.813746745751602E-11" />
-      <entry key="MS500" value="0.008246515539428503" />
-      <entry key="S2" value="0.31655529734684745" />
-      <entry key="S5" value="1.0803170279436571" />
-      <entry key="S10" value="2.2885603351019297" />
-      <entry key="S30" value="4.263377215067459" />
-      <entry key="S60" value="5.049250008610366" />
-      <entry key="M2" value="5.616261660487917" />
-      <entry key="M5" value="7.1332147809375375" />
-      <entry key="M10" value="10.267291489386633" />
-      <entry key="M15" value="14.144976087851314" />
-      <entry key="M30" value="28.09520832408614" />
-      <entry key="H1" value="53.56854922685954" />
-      <entry key="H2" value="82.89573237718552" />
-      <entry key="H4" value="106.29876604178514" />
-      <entry key="D1" value="132.74853369068234" />
-      <entry key="W1" value="138.08487751232934" />
+      <entry key="MS100" value="0.015733680469636226" />
+      <entry key="MS500" value="0.4358791197685637" />
+      <entry key="S2" value="0.8129883999405835" />
+      <entry key="S5" value="0.9805148642332833" />
+      <entry key="S10" value="1.2950674877355508" />
+      <entry key="S30" value="2.0819367579942583" />
+      <entry key="S60" value="2.533636916345298" />
+      <entry key="M2" value="3.214833431426955" />
+      <entry key="M5" value="4.621075230068238" />
+      <entry key="M10" value="5.583564458781645" />
+      <entry key="M15" value="6.097898598945055" />
+      <entry key="M30" value="9.192549591873473" />
+      <entry key="H1" value="23.376011907393774" />
+      <entry key="H2" value="50.26253916065447" />
+      <entry key="H4" value="77.9622243458174" />
+      <entry key="D1" value="177.39266802944093" />
+      <entry key="W1" value="332.7036125461458" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -94,6 +98,7 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
+<<<<<<< HEAD
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
@@ -118,11 +123,64 @@
   }
 }]]></component>
   <component name="RunManager" selected="Python.mef">
+=======
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.functions.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.mef.executor&quot;: &quot;Run&quot;,
+    &quot;Python.testes.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/victorcunha/Documentos/repository/elementos-finitos/computacionais_3&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;
+  }
+}</component>
+  <component name="RunManager" selected="Python.functions">
+>>>>>>> 5d0d90bb36bd66ffff1c0b0d91a6a52282632991
     <configuration default="true" type="LATEX_RUN_CONFIGURATION" factoryName="LaTeX configuration factory">
       <steps>
         <latexmkCompile id="983eb5e5-40b0-4b13-b490-17ab3e8fff0e" />
         <pdfViewer id="0740f73c-7993-4221-bb41-056f36ae73d0" />
       </steps>
+      <method v="2" />
+    </configuration>
+    <configuration name="functions" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="fenicsx-env" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <module name="" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/functions.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
@@ -173,6 +231,7 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
+<<<<<<< HEAD
     <configuration name="testes" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -197,10 +256,12 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
+=======
+>>>>>>> 5d0d90bb36bd66ffff1c0b0d91a6a52282632991
     <recent_temporary>
       <list>
+        <item itemvalue="Python.functions" />
         <item itemvalue="Python.mef" />
-        <item itemvalue="Python.testes" />
       </list>
     </recent_temporary>
   </component>
@@ -223,5 +284,16 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
