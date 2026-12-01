@@ -1,0 +1,25 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/usr/bin/env python}
+\PYG{c+c1}{\PYGZsh{} coding: utf\PYGZhy{}8}
+
+\PYG{c+c1}{\PYGZsh{} In[5]:}
+
+
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{Find\PYGZus{}circuit\PYGZus{}vals}\PYG{p}{(}\PYG{n}{R\PYGZus{}load}\PYG{p}{):}
+    \PYG{c+c1}{\PYGZsh{} Function to calculate values of circuit}
+    \PYG{n}{V\PYGZus{}s}\PYG{o}{=}\PYG{l+m+mi}{15} \PYG{c+c1}{\PYGZsh{} Voltage from source}
+    \PYG{n}{I\PYGZus{}i}\PYG{o}{=}\PYG{l+m+mi}{50} \PYG{c+c1}{\PYGZsh{} Initial current before branching}
+    \PYG{n}{I\PYGZus{}load}\PYG{o}{=}\PYG{p}{(}\PYG{n}{V\PYGZus{}s}\PYG{o}{/}\PYG{p}{(}\PYG{n}{R\PYGZus{}load}\PYG{p}{))}\PYG{o}{*}\PYG{l+m+mi}{1000}
+    \PYG{n}{I\PYGZus{}2}\PYG{o}{=}\PYG{n}{I\PYGZus{}i}\PYG{o}{\PYGZhy{}}\PYG{n}{I\PYGZus{}load}
+    \PYG{n}{R\PYGZus{}other}\PYG{o}{=}\PYG{n}{V\PYGZus{}s}\PYG{o}{/}\PYG{p}{(}\PYG{n}{I\PYGZus{}2}\PYG{o}{/}\PYG{l+m+mi}{1000}\PYG{p}{)}
+    \PYG{k}{return} \PYG{n}{I\PYGZus{}load}\PYG{p}{,}\PYG{n}{I\PYGZus{}2}\PYG{p}{,}\PYG{n}{R\PYGZus{}other}
+
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Values for R\PYGZus{}load:\PYGZsq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZhy{}\PYGZsq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{n}{Find\PYGZus{}circuit\PYGZus{}vals}\PYG{p}{(}\PYG{l+m+mi}{350}\PYG{p}{))}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{n}{Find\PYGZus{}circuit\PYGZus{}vals}\PYG{p}{(}\PYG{l+m+mi}{400}\PYG{p}{))}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{n}{Find\PYGZus{}circuit\PYGZus{}vals}\PYG{p}{(}\PYG{l+m+mi}{500}\PYG{p}{))}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{n}{Find\PYGZus{}circuit\PYGZus{}vals}\PYG{p}{(}\PYG{l+m+mi}{1000}\PYG{p}{))}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{n}{Find\PYGZus{}circuit\PYGZus{}vals}\PYG{p}{(}\PYG{l+m+mi}{1300}\PYG{p}{))}
+
+\end{MintedVerbatim}
