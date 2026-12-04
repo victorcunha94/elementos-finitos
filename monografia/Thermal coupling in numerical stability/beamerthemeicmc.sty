@@ -1,0 +1,261 @@
+%==============================================================================
+% Beamer style for posters
+% // based on 'cpbgposter' beamer theme //
+%==============================================================================
+
+
+\ProvidesPackage{beamerthemesharelatex}
+
+
+\RequirePackage{tikz}
+\usetikzlibrary{arrows,decorations.pathmorphing,backgrounds,calc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{textcomp}
+\RequirePackage{amsmath,amssymb}
+\usefonttheme{professionalfonts}
+
+\usepackage{ragged2e}
+
+% normal math font
+%\usepackage{mathptmx}
+% funny math font
+\usepackage{euler}
+
+%%% other text fonts
+%\usepackage{palatino}
+%\usepackage{bookman}
+%\usepackage{utopia}
+%\usepackage{tgpagella}
+%\usepackage{tgheros}
+%
+%\renewcommand\rmdefault{qtm}
+%\renewcommand\sfdefault{qhv}
+%\renewcommand\ttdefault{qcr}
+\renewcommand\ttdefault{lmvtt}
+
+% multicols
+\usepackage{multicol}
+\setlength{\columnsep}{80pt}
+
+% captions
+\usepackage[justification=justified,listformat=simple,format=plain,labelformat=simple]{caption}
+
+\usepackage{url}
+
+%==============================================================================
+% define basic colors 
+%==============================================================================
+%==============================================================================
+
+  \definecolor{text_color}  {RGB}{0,0,0} %%% text color
+  \definecolor{icmc_blue}  {RGB}{114,132,157} %%% section color
+  \definecolor{bg_color}  {RGB}{255,255,255} %%% background color
+
+%==============================================================================
+%==============================================================================
+
+%set the basic colors palette
+%   \setbeamercolor{palette primary}   {fg=color0,bg=color3}
+%   \setbeamercolor{palette secondary} {fg=color0,bg=color3}
+%   \setbeamercolor{palette tertiary}  {fg=color0,bg=color3}
+%   \setbeamercolor{palette quaternary}{fg=color0,bg=color3}
+  \setbeamercolor{structure}{fg=icmc_blue}
+%   \setbeamercolor{titlelike}         {bg=color1,fg=color3}
+%   \setbeamercolor{frametitle}        {bg=color2!10,fg=color2}
+%
+  \setbeamercolor{colorbar}{fg=text_color,bg=icmc_blue}
+  \setbeamercolor{normal text}{fg=text_color}
+
+% background color
+  \beamertemplatesolidbackgroundcolor{bg_color}
+  %\beamertemplateshadingbackground{color3}{color3!70!color1}
+
+%set the fonts
+  \setbeamerfont{section in head/foot}{series=\bfseries}
+  \setbeamerfont{block title}{series=\bfseries}
+  \setbeamerfont{block alerted title}{series=\bfseries}
+  \setbeamerfont{frametitle}{series=\bfseries}
+  \setbeamerfont{frametitle}{size=\Large}
+  \setbeamerfont{caption}{size=\normalsize}
+  \setbeamerfont{caption name}{size=\normalsize}
+
+%set some beamer theme options
+  \setbeamertemplate{title page}[default][colsep=-4bp,rounded=true]
+  \setbeamertemplate{sections/subsections in toc}[square]
+  \setbeamertemplate{items}[circle]
+  \setbeamertemplate{blocks}[width=0.0]
+  \beamertemplatenavigationsymbolsempty
+%set bibliography style
+ \setbeamertemplate{bibliography item}[text]
+ \setbeamercolor{bibliography item}{fg=color0,bg=bg_color}
+ \setbeamercolor{bibliography entry author}{fg=color0,bg=bg_color}
+ \setbeamerfont{bibliography item}{size=\small}
+ \setbeamerfont{bibliography entry author}{size=\small}
+
+
+%
+%==============================================================================
+% build the poster title
+%==============================================================================
+\setbeamertemplate{headline}{
+ \centering
+ \includegraphics[width=1\textwidth]{./Figures/Logo_ICMC_Poster.png}
+ \vskip2cm
+ {\color{icmc_blue} \textbf{\huge{\inserttitle}}\\[1ex]}
+    \vskip 1.5cm
+    %\usebeamercolor{author in headline}
+{\color{fg} \Large{\insertauthor}\\[1ex]}
+    %\usebeamercolor{institute in headline}
+{\color{fg} \large{\insertinstitute}\\[1ex]}
+  
+%%% additional bar under titles
+%\begin{beamercolorbox}[colsep=0.5cm]{colorbar}
+%\end{beamercolorbox}
+}
+
+
+%==============================================================================
+% build the poster foot
+%==============================================================================
+\setbeamertemplate{footline}{
+ \leavevmode
+  \begin{center}
+\begin{minipage}[c][3cm][c]{0.95\textwidth}
+  \begin{center}
+     \begin{flushleft}
+     \begin{tikzpicture}[
+        remember picture,overlay,
+        %background rectangle/.style={fill=color3},show background rectangle
+        ]
+       \shade [inner color=icmc_blue,outer color=bg_color] (0,0) rectangle (\textwidth,0.3cm);
+     \end{tikzpicture}
+     \end{flushleft}
+  \vskip1cm
+    \centering
+    %\usebeamercolor{title in headline}
+\centering
+
+
+ 
+    
+	\vspace{-0.25cm}
+     \includegraphics[width=0.075\linewidth]{./Figures/logo-cemeai.png}
+     % 	\hspace{3cm}
+     % \includegraphics[width=0.075\linewidth]{./Figures/utd.jpg}%
+     	\hspace{3cm}
+     %\includegraphics[width=0.04\linewidth]{./Figures/logo-petrobras.png}
+     %	\hspace{3cm}%
+     \includegraphics[width=0.045\linewidth]{./Figures/logo-capes.png}
+     	\hspace{3cm}
+     \includegraphics[width=0.075\linewidth]{./Figures/cnpq-logo.png}%
+     	\hspace{3cm}
+     \includegraphics[width=0.085\linewidth]{./Figures/Logo_FAPESP.png}%
+
+
+
+
+
+%\begin{columns}
+%
+%  \begin{column}{0.2\linewidth}
+%    \vspace{-0.5cm}
+%    \begin{flushright}
+%    %\hspace{50cm}%
+%     \includegraphics[width=0.45\linewidth]{./Figures/logo-cemeai.png}
+%    \end{flushright}
+%  \end{column}
+%
+%  \begin{column}{0.2\linewidth}
+%    \vspace{-0.5cm}
+%    \begin{flushleft}\hspace*{5cm}
+%     \includegraphics[width=0.45\linewidth]{./Figures/utd.jpg}%
+%    \end{flushleft}
+%  \end{column}
+%   
+%  \begin{column}{0.2\linewidth}
+%    \vspace{-0.5cm}
+%    \begin{flushleft}
+%     \includegraphics[width=0.2\linewidth]{./Figures/logo-petrobras.png}%
+%     %\hspace{30cm}
+%    \end{flushleft}
+%  \end{column}
+%  
+%  \hspace*{-5cm}
+%  \begin{column}{0.2\linewidth}
+%    \vspace{-0.5cm}
+%    \begin{flushright}
+%    %\hspace{50cm}%
+%     \includegraphics[width=0.2\linewidth]{./Figures/logo-capes.png}
+%    \end{flushright}
+%  \end{column}
+%
+%  \begin{column}{0.2\linewidth}
+%    \vspace{-0.5cm}
+%    \begin{flushleft}\hspace*{5cm}
+%     \includegraphics[width=0.45\linewidth]{./Figures/cnpq-logo.png}%
+%    \end{flushleft}
+%  \end{column}
+%   
+%  \begin{column}{0.2\linewidth}
+%    \vspace{-0.5cm}
+%    \begin{flushleft}
+%     \includegraphics[width=0.4\linewidth]{./Figures/Logo_FAPESP.png}%
+%     %\hspace{30cm}
+%    \end{flushleft}
+%  \end{column}  
+%  
+%  
+% \end{columns}
+  
+%
+  \end{center}
+\end{minipage}
+  \end{center}
+    \vskip1cm
+}
+
+%
+%==============================================================================
+% Section and subsection re-definitions
+
+\renewcommand{\section}[1]{
+\par\vskip\medskipamount%
+%
+     \begin{flushleft}
+     \begin{tikzpicture}[remember picture,overlay]
+       \shade [inner color=icmc_blue,outer color=bg_color] (0,0) rectangle (\columnwidth,0.3cm);
+     \end{tikzpicture}
+     \end{flushleft}
+%
+     \begin{center}
+     %\vskip1cm
+     {\textcolor{icmc_blue}{\textbf{\Large #1}}}
+     {\parskip0pt\par}
+     \end{center}
+%
+     \begin{flushleft}
+     \vskip-1cm
+     \begin{tikzpicture}[remember picture,overlay]
+       \shade [inner color=icmc_blue,outer color=bg_color] (0,0) rectangle (\columnwidth,0.3cm);
+     \end{tikzpicture}
+     \end{flushleft}
+%
+  {\parskip0pt\par}
+  \justifying
+}
+
+%%%
+\renewcommand{\subsection}[1]{
+\par\vskip\medskipamount%
+     \begin{center}
+     \vskip0.8cm
+     {\textcolor{icmc_blue}{\textbf{\textsl{\large #1}}}}
+     {\parskip0pt\par}
+     \end{center}
+%
+  \justifying
+}
+
+%==============================================================================
+

@@ -1,10 +1,12 @@
-\section{Method and Equipment}
-% Delete the text and write your Method(s) here:
-%------------------------------------
-
-An important quality of a scientific report is that it should be possible to redo the experiment based on the
-information found in the report.
-However, this does not mean that you should write every detail. Only include parts necessary to obtain the final result.
-Specific details like serial numbers, manufacturer, etc. goes in your lab journal, an appendix, or can be mentioned briefly if it is relevant to the discussion. Remember that a scientific report should be short. \par
-Remember to use helpful figures and refer to them. In \cref{fig:Countour-plot} you can see examples of vector graphics images. \par
-You can also mention \textit{noteworthy} safety measures you took during the experiment in this section of the report.
+\section{Metodologia numérica}\label{sec:metodo}
+\subsection{Implementação e verificação}
+\preencher{descrever Firedrake e ASCoT, versões, montagem das matrizes, tratamento das condições de contorno e verificações independentes.}
+\subsection{Sequência de experimentos}
+\begin{enumerate}
+\item Estudar o teste espectral no problema misto preparatório.
+\item Implementar e verificar Darcy linear isolado.
+\item Acrescentar o transporte térmico sem realimentação sobre Darcy.
+\item Introduzir um acoplamento controlado e comparar com a referência.
+\end{enumerate}
+\subsection{Parâmetros e critérios de comparação}
+\preencher{registrar malhas, propriedades, parâmetros de acoplamento, passo de tempo quando aplicável, normas, tolerâncias e tratamento dos autovalores nulos.}

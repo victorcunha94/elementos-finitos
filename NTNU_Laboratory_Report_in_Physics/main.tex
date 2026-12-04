@@ -1,7 +1,7 @@
 \newlength{\bibsep}
 \documentclass[nonatbib,5p,a4paper]{elsarticle}  % 5p for two columns, 1p for 1 column (this is specific for the elsearticle)
-\usepackage[english,norsk,nynorsk]{babel}        % Language
-\usepackage[DatePublished]{Code/NTNU-lab}        % remove [DatePublished] to remove dates
+\usepackage[english,norsk,nynorsk,brazil]{babel}        % Language
+\usepackage{Code/NTNU-lab}        % remove [DatePublished] to remove dates
 \usepackage{csquotes}                            % Must be loaded when babel is loaded to avoid error.
 \input{Code/preamble}                            % Write all preamble code in this file to keep it organised and tidy.
 
@@ -9,27 +9,28 @@
 
 
 \begin{document}
-\selectlanguage{english}                         % Sets the language of the document.
+\selectlanguage{brazil}                         % Sets the language of the document.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \input{Text/0-frontmatter}
 %\input{Text/0.2-Nomenclatures}                 % List of symbols, can be useful
 \input{Text/1-Introduction}
-\input{Text/0.1-Big_Figures}                    % Change this to another line to move big figures.
+%\input{Text/0.1-Big_Figures}                    % Change this to another line to move big figures.
 \input{Text/2-Theory}
 \input{Text/3-Method}
 \input{Text/4-Results}
 \input{Text/5-Discussion}
 \input{Text/6-Conclusion}
 %\clearpage                                     % Sometimes you want the rest on separate pages.
-\input{Text/Acknowledgements}                   % Comment out to exclude the Acknowledgements section
+%\input{Text/Acknowledgements}                   % Comment out to exclude the Acknowledgements section
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Bibliography
 %--------------------
-\printbibliography
+\nocite{BrezziFortin1991,BoffiBrezziFortin2013,ChapelleBathe1993}
+\printbibliography[title={Referências}]
 
 %\clearpage                                     % Sometimes it is useful to have appendix on separate page.
 %\onecolumn                                     % If you want 1 column for appendix.

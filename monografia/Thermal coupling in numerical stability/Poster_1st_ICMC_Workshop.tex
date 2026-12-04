@@ -1,0 +1,365 @@
+\documentclass[final]{beamer} % beamer 3.10: do NOT use option hyperref={pdfpagelabels=false} !
+%\documentclass[final,hyperref={pdfpagelabels=false}]{beamer} % beamer 3.07: get rid of beamer warnings
+\mode<presentation> {  %% check http://www-i6.informatik.rwth-aachen.de/~dreuw/latexbeamerposter.php for examples
+\usetheme{icmc}    %% you should define your own theme e.g. for big headlines using your own logos 
+}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amsmath,amsthm, amssymb, latexsym}
+%\usepackage{times}\usefonttheme{professionalfonts}  % times is obsolete
+\usefonttheme[onlymath]{serif}
+%\boldmath
+%\usepackage[orientation=portrait,size=a0,scale=1.4,debug]{beamerposter}                       % e.g. for DIN-A0 poster
+%\usepackage[orientation=portrait,size=a1,scale=1.4,grid,debug]{beamerposter}                  % e.g. for DIN-A1 poster, with optional grid and debug output
+\usepackage[size=custom,width=90,height=110,scale=1.3]{beamerposter}                     % e.g. for custom size poster
+%\usepackage[size=custom,width=84,height=119,scale=1.3]{beamerposter}     % A0 é o padrão do evento
+%\usepackage[orientation=portrait,size=a0,scale=1.0,printer=rwth-glossy-uv.df]{beamerposter}   % e.g. for DIN-A0 poster with rwth-glossy-uv printer check
+% ...
+\usepackage{epstopdf} 
+\usepackage{epsfig}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{float}
+\setlength{\textheight}{80cm}
+\setlength{\footskip}{10cm}
+
+\geometry{
+    hmargin=2.5cm, % little modification of margins
+}
+
+% Fix footer size due to change of paper size
+%\usepackage{layouts}
+\makeatletter
+\patchcmd{\beamer@calculateheadfoot}{\advance\footheight by 4pt}{\advance\footheight by 6cm}{}{}
+\makeatother
+
+\usepackage{natbib}
+\def\bibfont{\footnotesize}
+\renewcommand{\bibsection}{\subsubsection*{\bibname } }
+
+\renewcommand\figurename{Figura}
+
+ 
+% Comando para calcular tamanho da fonte.   
+\makeatletter
+\newcommand\thefontsize[1]{{#1 The current font size is: \f@size pt\par}}
+\makeatother
+
+\title{Formulações Implícitas para Simulação de Transporte Térmico em Meios Porosos \\}
+\author{Mateus Mitsuo Goto Dakuzaku \quad Victor Matheus da Cunha Santos \quad Fabrício Simeoni de Sousa}
+\institute{Instituto de Ciências Matemáticas e de Computação (ICMC), Universidade de São Paulo (USP)}
+
+\begin{document}
+%   \printinunitsof{cm}{\pagevalues}
+%   \pagediagram
+
+  \begin{frame}{} 
+  \begin{multicols}{3}
+    \section{Introdução}
+    
+    Neste trabalho, comparamos os métodos iterativos de Picard e Newton na simulação do transporte térmico em meios porosos heterogêneos. O modelo considera a equação da energia acoplada ao escoamento descrito pela Lei de Darcy e pela conservação de massa, sendo implementado computacionalmente em FEniCSx.
+
+    O acoplamento entre escoamento e transporte térmico ocorre por meio da densidade, descrita pela aproximação de Boussinesq, e da viscosidade, ambas dependentes da temperatura. Essa dependência torna o problema não linear. 
+
+    O objetivo desta análise é comparar o custo computacional e o comportamento numérico dessas abordagens em diferentes regimes de não linearidade \cite{Dakuzaku2025Modelagem}.
+
+  \vspace*{-0.5cm}
+\section{Formulação Matricial Acoplada}
+
+  O problema de escoamento não-isotérmico em meio poroso, formulada de maneira implícita, no passo de tempo $n+1$, considerando as incógnitas velocidade ($\mathbf{U}$), pressão ($\mathbf{P}$) e temperatura ($\mathbf{T}$), pode ser representado por um sistema algébrico não-linear com estrutura em blocos: 
+  {\small
+    \begin{equation}
+    \label{eq:sistema_global}
+    \begin{bmatrix}
+    \mathbf{M}_{\mu}(\mathbf{T}) & \mathbf{G} & \mathbf{B}_T \\
+    \mathbf{D} & \mathbf{0} & \mathbf{0} \\
+    \mathbf{0} & \mathbf{0} & \mathbf{M}_c + \Delta t \left[ \mathbf{A}(\mathbf{U,T}) + \mathbf{K}_c \right]
+    \end{bmatrix}^{n+1}
+    \begin{bmatrix}
+    \mathbf{U} \\
+    \mathbf{P} \\
+    \mathbf{T}
+    \end{bmatrix}^{n+1} 
+    = 
+    \begin{bmatrix}
+    \mathbf{B}_{T_0} + \mathbf{F}_g \\
+    \mathbf{0} \\
+    \mathbf{M}_c \mathbf{T}^n + \Delta t \ \mathbf{F}_h
+    \end{bmatrix}
+    \end{equation}
+}
+\vspace{0.5cm}
+\noindent Onde definimos os espaços de aproximação discretos:
+\begin{itemize}
+    \item Velocidade: $\mathbf{u}_h = \sum U_j \phi_j$ (Vetorial)
+    \item Pressão: $p_h = \sum P_j \psi_j$ (Escalar)
+    \item Temperatura: $T_h = \sum T_j \omega_j$ (Escalar)
+\end{itemize}
+
+\vspace{-1cm}
+\hspace{1cm}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Figures/DOMINIO.png}
+    \caption{Representação do domínio $\Omega$.}
+    \label{fig:Principal_dominio}
+\end{figure}
+%
+\begin{figure} [H]
+    \centering  
+
+    \hspace{1.8cm}
+    \includegraphics[width=0.8\linewidth]{Figures/Perm.png}
+    \caption{Campo de permeabilidade.}
+    \label{fig:permeabilidade}
+\end{figure}
+\subsubsection{Domínio e fronteira}
+%
+%$\Gamma^{p}_{D}$ é a fronteira onde aplicamos a condição de Dirichlet na pressão($p$). $\Gamma^{\mbf{v}}_{N}$ é a condição de contorno de Neumann típica, onde se prescreve o fluxo ($q$) de fluido no contorno. \mbf{n} é o vetor normal ao contorno.
+
+\vspace{1cm}
+
+    \section{Definição das sub-Matrizes}
+
+%\hspace{1cm} Abaixo descrevemos os termos integrais de cada sub-matriz.
+\subsection{Bloco de Escoamento (Darcy e Massa):}
+\begin{equation*}
+        (M_{\mu})_{ij}(\mathbf{T}) = \int_{\Omega} \frac{\mu(T_h)}{K} \ \phi_i \cdot \phi_j \ d\Omega 
+\end{equation*}
+\begin{align*}
+    %\item \textbf{Matriz de Resistência Viscosa ($\mathbf{M}_{\mu}$):} 
+    %\item \textbf{Matriz de Gradiente ($\mathbf{G}$):} 
+    G_{ij} = & ~ - \int_{\Omega} (\nabla \cdot \phi_i) \ \psi_j \ d\Omega \\
+    %\item \textbf{Matriz de Divergência ($\mathbf{D}$):} 
+    D_{ij} = & ~ \int_{\Omega} \psi_i \ (\nabla \cdot \phi_j) \ d\Omega \\
+    %\item \textbf{Matriz do termo gravitacional - Boussinesq ($\mathbf{B}_T$):}
+    (B_T)_{ij} = & ~ \int_{\Omega} \rho_0 \beta g \ (\nabla z \cdot \boldsymbol{\phi}_i) \ \omega_j \ d\Omega \\
+    %\item \textbf{Vetor do RHS ($\mathbf{F}_{g}$):}
+    (F_{g})_i = & ~ - \int_{\Gamma_D} p_{dir} (\boldsymbol{\phi}_i \cdot \mathbf{n}) d\Gamma \\
+    %\item \textbf{Matriz do termo gravitacional - Boussinesq $(\mathbf{B}_{T_0})$ :}
+    (B_{T_0})_i = & ~ \int_{\Omega} \rho_0 (1 + \beta T_0) g \ (\nabla z \cdot \boldsymbol{\phi}_i) \ d\Omega 
+\end{align*}
+
+
+\section{Propriedades Físicas}
+\begin{align*}
+    \mu(T) = & ~ \dfrac{A}{-1 + BT + CT^2} \\[1ex]
+    \rho(T) = & ~\rho_{ref} \left[ 1 - \beta(T_m - T_{m,ref}) \right] \\[1ex]
+    \rho_mc_{p,m} = & ~\varphi \rho c_p + (1-\varphi)\Tilde{\rho}\Tilde{c}_p \\[1ex]
+    k_m = &  ~ \varphi k + (1-\varphi)\Tilde{k} [1ex]
+\end{align*}
+
+    \noindent onde $A = 2.1850, \ B = 0.04012, \ C = 5.1547e-6$, os parâmetros físicos e os valores dos coeficientes, foram escolhidos conforme em \cite{CANCIAM_2012_COEF_TERMICO, LEMMON_2010_NIST_THERMOPHYSICAL_PROPERTIES, ROBERTSON_1988_THERMAL_PROPERTIES_OF_ROCKS} 
+    
+% \begin{table}[H]
+% \centering
+% \small
+% \caption{Parâmetros físicos e coeficientes utilizados no modelo.}
+% \label{tab:parametros_fisicos}
+% \begin{tabular}{llll}
+% \toprule
+% \textbf{Símbolo} & \textbf{Descrição} & \textbf{Valor} & \textbf{Unidade} \\
+% \midrule
+% $\varphi$ & Porosidade & $0.3$ & -- \\
+% $\rho_{\mathrm{ref}}$ & Densidade de referência do fluido & $998.2$ & $\mathrm{kg/m^3}$ \\
+% $\tilde{\rho}$ & Densidade da rocha & $2700$ & $\mathrm{kg/m^3}$ \\
+% $c_p$ & Calor específico do fluido & $4184.1$ & $\mathrm{J/(kg\,K)}$ \\
+% $\tilde{c}_p$ & Calor específico da rocha & $900$ & $\mathrm{J/(kg\,K)}$ \\
+% $k$ & Condutividade térmica do fluido & $0.598$ & $\mathrm{W/(m\,K)}$ \\
+% $\tilde{k}$ & Condutividade térmica da rocha & $2.3$ & $\mathrm{W/(m\,K)}$ \\
+% $T_{m,\mathrm{ref}}$ & Temperatura de referência & $293.15$ & $\mathrm{K}$ \\
+% $\beta$ & Coeficiente de expansão térmica & $2.07\times 10^{-4}$ & $\mathrm{K^{-1}}$ \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+\section{Método de Picard}
+
+\vspace{-0.3cm}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/fluxograma_Picard.png}
+    \label{fig:fluxograma_Picard}
+\end{figure}
+
+% \subsection{Bloco de Escoamento (Darcy e Massa):}
+
+% \begin{equation}
+% \label{eq:Darcy0}
+% \begin{bmatrix}
+% \mathbf{M}_{\mu}(\mathbf{T}) & \mathbf{G} & \mathbf{B}_T \\
+% \mathbf{D} & \mathbf{0} & \mathbf{0}
+% \end{bmatrix}^{n+1}
+% \begin{bmatrix}
+% \mathbf{U} \\
+% \mathbf{P} \\
+% \mathbf{T}
+% \end{bmatrix}^{n+1}
+% =
+% \begin{bmatrix}
+% \mathbf{B}_{T_0} + \mathbf{F}_g \\
+% \mathbf{0} 
+% \end{bmatrix}
+% \end{equation}
+
+% $\bullet$ Linearização de Picard: as propriedades dependentes da temperatura são avaliadas na iteração anterior.
+%$\bullet$ Na linearização de Picard, os coeficientes dependentes da temperatura são congelados na iteração $\nu$ e utilizados para calcular a solução na iteração seguinte.
+%{\color{red}{Mitsuo, $\nu$ é a iteração, né?! se a gente quiser explicar que a iteração anterior é usada para p cálculo da próxima, a segunda forma de escrever pode ser melhor? pq a primeira só apresenta o tempo } }
+%Sim, \nu é a iteraçao.
+%para o SFI, usei três nomenclaturas, mas aqui acho que não vamos precisar das 3:
+%$\nu$:  Número da iteração (Loop Externo)
+
+%$\nu_D$: Número da iteração do loop interno de Darcy
+
+%$\nu_T$: Número da iteração do loop interno da ``Temperatura'' (Transporte - Energia)
+%Na verdade tanto a primeria quanto a segunda podem ser usadas. Mas na primeira teriamos que adicionar \nu no "expoente". Não sei se é correto matemáticamnete ou se é um abuso de notação, mas acho que podemos usar as duas formas. Recompila para voce ver.
+%Vou verificar qual iteração é a correta. Espera um pouco.
+
+% \begin{equation}
+% \label{eq:sistema_Darcy}
+% \begin{bmatrix}
+% \mathbf{M}_{\mu}(\mathbf{T}^{\nu}) & \mathbf{G} \\
+% \mathbf{D} & \mathbf{0}
+% \end{bmatrix}
+% \begin{bmatrix}
+% \mathbf{U}^{n+1,\nu+1} \\
+% \mathbf{P}^{n+1,\nu+1}
+% \end{bmatrix}
+% =
+% \begin{bmatrix}
+% \mathbf{B}_{T_0} + \mathbf{F}_g - \mathbf{B}_{T}\mathbf{T}^{n+1,\nu}\\
+% \mathbf{0} 
+% \end{bmatrix}.
+% \end{equation}
+
+
+% \subsection{Transporte de Calor (Energia):}
+
+% \begin{equation}
+% \label{eq:sistema_transporte}
+% \left[ \mathbf{M}_c + \Delta t \left( \mathbf{A}(\mathbf{U^{\nu+1},T^{\nu+1}}) + \mathbf{K}_c \right) \right]^{n+1}
+% \mathbf{T}^{n+1, \nu+1}
+% =
+% \mathbf{M}_c \mathbf{T}^n + \Delta t \ \mathbf{F}_h
+% \end{equation}
+
+\vspace{-0.8cm}
+
+\section{Resultados}
+\begin{figure}[H]
+    \centering
+    \captionsetup{aboveskip=2pt, belowskip=0pt}
+
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/sol_temp_t41148000.png}
+        \caption*{\scriptsize (a) Temperatura -- Newton}
+    \end{minipage}
+    \hfill
+    \vspace{-0.2cm}
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/Picard_sol_temp_t41148000.png}
+        \caption*{\scriptsize (b) Temperatura -- Picard}
+    \end{minipage}
+
+    % \caption{Resultados obtidos para os métodos iterativos de Picard e Newton.}
+    % \label{fig:resultados_picard_newton}
+%\end{figure}
+%\begin{figure}[H]
+%    \centering
+    
+
+    % Primeira linha
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/sol_pres_t41148000.png}
+        \caption*{\scriptsize (c) Campo de pressão -- Newton}
+    \end{minipage}
+    \hspace{0.005\linewidth}
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/Picard_sol_pres_t41148000.png}
+        \caption*{\scriptsize (d) Campo de pressão -- Picard}
+    \end{minipage}
+
+    \vspace{-0.3cm}
+
+    % Segunda linha
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/sol_vel_t41148000.png}
+        \caption*{\scriptsize (e) Magnitude da velocidade -- Newton}
+    \end{minipage}
+    \hspace{0.005\linewidth}
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/Picard_sol_vel_t41148000.png}
+        \caption*{\scriptsize (f) Magnitude da velocidade -- Picard}
+    \end{minipage}
+
+    \vspace{-0.2cm}
+
+    \caption{Resultados numéricos obtidos para o transporte térmico em meio poroso heterogêneo com $t=476.25$ dias.}
+    \label{fig:resultados_picard_newton}
+\end{figure}
+
+%%%%%%% RESULTADOS OBTIDOS 29/04/2026  %%%%%%%%%%%%
+\begin{table}[H]
+    \centering
+    \label{tab:tempo_execucao}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Método} & \textbf{Tempo (s)} \\ %& nó 
+        \midrule
+        Acoplado (Newton - LU/MUMPS) &  2094.29 \\ %& r1i4n11
+        Picard (LU/MUMPS)            &  1807.90  \\ %& r1i5n7
+        \bottomrule
+    \end{tabular}
+    %\caption{Comparação do tempo de execução.}
+\end{table}
+
+%n56
+%Acoplado 
+%1374.49
+%1409.26
+%1377.19
+%Picard
+%1391.83
+%1563.31
+%1513.31
+
+%n40
+%Acoplado 
+%2093.40
+%2095.36
+%2094.09
+%Picard
+%1858.59
+%1725.09
+%1840.01
+\\
+Configurações utilizadas para as simulações computacionais o  Cluster Euler:
+1 nó com 2 Processadores Intel Xeon E5-2680v2 de 2.8 GHz (dez núcleos cada) e 128 GB DDR3 1866MHz de memória ram.
+A título de comparação usamos um tempo médio de 3 execuções onde efetuamos 50 passos no tempo com o $\Delta t = 0.9 \Delta t_{CFL}$, além disso a tolerância imposta foi de $tol_{Picard} = 1e-6$.
+
+
+
+\vspace*{0.5cm}
+     \hspace{1cm}
+\section{Conclusões}
+
+    %Os resultados preliminares indicam que o método de Newton apresenta desempenho competitivo em relação ao método de Picard na simulação do transporte térmico em meios porosos heterogêneos. Embora cada iteração de Newton tenha maior custo computacional, sua maior robustez pode favorecer a convergência em problemas com acoplamento não linear mais intenso.
+    Os resultados preliminares indicam que, para o caso analisado, o método de Picard apresentou menor tempo computacional do que o método de Newton, com 1807.90s contra 2094.29s, respectivamente. Ainda assim, o método de Newton permanece relevante por sua maior robustez potencial em problemas com acoplamento não linear mais intenso, de modo que a escolha do método não deve se basear apenas no tempo total de execução.
+
+    \section{Referências}
+    
+    \bibliographystyle{abbrv}
+
+    \bibliography{ICMC_1st_WS.bib}
+
+    \end{multicols}
+\end{frame}
+\end{document}

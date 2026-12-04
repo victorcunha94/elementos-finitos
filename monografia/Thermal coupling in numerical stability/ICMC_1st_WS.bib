@@ -1,0 +1,810 @@
+
+@misc{Dakuzaku2025Modelagem,
+	author = {Dakuzaku, Mateus Mitsuo Goto},
+	year = {2025},
+	month = {mar 10},
+	school = {Universidade Estadual Paulista (Unesp)},
+	title = {Modelagem computacional de escoamentos n{\~ a}o-isot{\' e}rmicos em meios porosos utilizando o m{\' e}todo de elementos finitos com {FEniCSx}},
+	url = {https://hdl.handle.net/11449/295669},
+}
+
+
+@article{Murad2020KI,
+author = {M. A. Murad and et al.},
+journal = {Advances in Water Resource},
+volume = {141},
+pages = {103613},
+year = {2020},
+}
+
+
+@article{Wolfsteiner2003WI,
+author = {C. Wolfsteiner and et al.},
+journal = {Computational Geosciences},
+volume = {7},
+pages = {61–82},
+year = {2003},
+}
+
+@article{ROCHA2022101592,
+title = {A multiscale Robin-coupled implicit method for two-phase flows in high-contrast formations},
+journal = {Journal of Computational Science},
+volume = {60},
+pages = {101592},
+year = {2022},
+issn = {1877-7503},
+doi = {https://doi.org/10.1016/j.jocs.2022.101592},
+url = {https://www.sciencedirect.com/science/article/pii/S1877750322000278},
+author = {Franciane F. Rocha and Fabricio S. Sousa and Roberto F. Ausas and Gustavo C. Buscaglia and Felipe Pereira},
+keywords = {Multiscale Robin Coupled Method, Coupled flow and transport, Sequential implicit solution, High-contrast porous media},
+abstract = {In the presence of strong heterogeneities, it is well known that the use of explicit schemes for the transport of species in a porous medium suffers from severe restrictions on the time step. This has led to the development of implicit schemes that are increasingly favored by practitioners for their computational efficiency. The transport equation requires knowledge of the velocity field, which results from an elliptic problem (Darcy problem) that is the most expensive part of the computation. When considering large reservoirs, a cost-effective way of approximating the Darcy problems is using multiscale domain decomposition (MDD) methods. They allow for the pressure and velocity fields to be computed on coarse meshes (large scale), while detailed basis functions are defined locally, usually in parallel, in a much finer grid (small scale). In this work we adopt the Multiscale Robin Coupled Method (MRCM, Guiraldello et al., 2018; Rocha et al., 2020), which is a generalization of previous MDD methods that allows for great flexibility in the choice of interface spaces. In this article we investigate the combination of the MRCM with implicit transport schemes. A sequentially implicit strategy is proposed, with different trust-region algorithms ensuring the convergence of the transport solver. The method is assessed on several very stringent 2D two-phase problems, demonstrating its stability even for large time steps. It is also shown that the best accuracy is achieved by considering recently introduced non-polynomial interface spaces, since polynomial spaces are not optimal for high-contrast channelized permeability fields.}
+}
+
+@article{https://doi.org/10.1029/91WR00334,
+author = {Paniconi, Claudio and Aldama, Alvaro A. and Wood, Eric F.},
+title = {Numerical evaluation of iterative and noniterative methods for the solution of the nonlinear Richards equation},
+journal = {Water Resources Research},
+volume = {27},
+number = {6},
+pages = {1147-1163},
+doi = {https://doi.org/10.1029/91WR00334},
+url = {https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/91WR00334},
+eprint = {https://agupubs.onlinelibrary.wiley.com/doi/pdf/10.1029/91WR00334},
+abstract = {Several noniterative procedures for solving the nonlinear Richards equation are introduced and compared to the conventional Newton and Picard iteration methods. Noniterative strategies for the numerical solution of transient, nonlinear equations arise from explicit or linear time discretizations, or they can be obtained by linearizing an implicit differencing scheme. We present two first order accurate linearization methods, a second order accurate two-level “implicit factored” scheme, and a second order accurate three-level “Lees” method. The accuracy and computational efficiency of these four schemes and of the Newton and Picard methods are evaluated for a series of test problems simulating one-dimensional flow processes in unsaturated porous media. The results indicate that first order accurate schemes are inefficient compared to second order accurate methods; that second order accurate noniterative schemes can be quite competitive with the iterative Newton and Picard methods; and that the Newton scheme is no less efficient than the Picard method, and for strongly nonlinear problems can outperform the Picard scheme. The two second order accurate noniterative schemes appear to be attractive alternatives to the iterative methods, although there are concerns regarding the stability behavior of the three-level scheme which need to be resolved. We conclude that of the four noniterative strategies presented, the implicit factored scheme is the most promising, and we suggest improved formulations of the method.},
+year = {1991}
+}
+
+%Contém o livro do Leveque
+%Contém refs. da minha dissertação de mestrado
+%Contém refs. de Neural Network: Neural Operator 
+
+@Book{Leveque2007,
+	author    = {Leveque, R. J.},
+	title     = {Finite difference methods for ordinary and partial differential equations},
+        subtitle = {steady-state and time-dependent problems},
+	year      = {2007},
+	address   = {Philadelphia},
+	publisher = {Siam}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Todas essas referências da minha dissertação foram conferidas por uma bibliotecária da FCT-UNESP em 27/02/2025.
+
+@mastersthesis{DAKUZAKU_2025_DISSERTACAO,
+	author = {Dakuzaku, Mateus Mitsuo Goto},
+	year = {2025},
+
+	school = {Universidade Estadual Paulista (Unesp)},
+	title = {Modelagem computacional de escoamentos n{\~ a}o-isot{\' e}rmicos em meios porosos utilizando o m{\' e}todo de elementos finitos com {FEniCSx}},
+	url = {https://hdl.handle.net/11449/295669},
+}	%month = {mar 10},
+
+@misc{ROBERTO2022,
+    AUTHOR = {Ausas, R. F.},
+    TITLE   = {Introduction to the finite element method},
+    SUBTITLE ={theory and applications with the FEniCS(x) platform},
+    SCHOOL  = {ICMC-USP},
+    YEAR    = {2023},
+    type    = {{\bf (Lecture Notes)}},
+    address = {S{\~a}o Carlos, SP}
+}%Recebi este documento via e-mail, portanto não tem link de acesso.
+%#FEM#Elementos Finitos
+
+@mastersthesis{SOUZA-VICTORIA_2023_MRCM-FENICS,
+title   = {Implementação de métodos multiescala para escoamento em meios porosos na plataforma de elementos finitos FEniCS},
+author = {Souza, Maria Victória Paulino de and Ausas, Roberto Federico},
+year = {2023},
+doi = {10.11606/D.55.2023.tde-11092023-135304},
+school = {Universidade de São Paulo}
+}#FEM #FEniCS #MRCM
+
+
+@misc{FEniCSx_dolfinx,
+  author       = {Baratta, Igor A. and
+                  Dean, Joseph P. and
+                  Dokken, Jørgen S. and
+                  Habera, Michal and
+                  Hale, Jack S. and
+                  Richardson, Chris N. and
+                  Rognes, Marie E. and
+                  Scroggs, Matthew W. and
+                  Sime, Nathan and
+                  Wells, Garth N.},
+  title        = {{DOLFINx}},
+  subtitle     = {the next generation {FEniCS} problem solving environment},
+  year         = 2023,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.10447666}  
+}%#FEM#Elementos Finitos#Dolfinx#FEniCSx
+%url = {\text{\url{https://doi.org/10.5281/zenodo.10447666}}},
+%urlaccessdate = {27 out. 2024}
+
+@article{FEniCSx_basics1,
+  title     = {Construction of arbitrary order finite element degree-of-freedom maps on polygonal and polyhedral cell meshes},
+  author    = {Scroggs, Matthew W. and Dokken, J{\o}rgen S. and Richardson, Chris N. and Wells, Garth N.},
+  journal   = {ACM Transactions on Mathematical Software},
+  year      = {2022},
+  volume    = {48},
+  number    = {2},
+  doi       = {10.1145/3524456},
+  pages     = {{18:1--18:23}},
+  articleno = {18},
+  numpages = {23},
+  publisher = {Association for Computing Machinery},
+  address = {New York},
+  url = {\text{\url{https://doi.org/10.1145/3524456}}},
+  urlaccessdate = {27 out. 2024}
+}%issn = {0098-3500},
+%#FEM#Elementos Finitos#Basix#FEniCSx
+
+@article{FEniCSx_basics2,
+  title     = {Basix: a runtime finite element basis evaluation library},
+  author    = {Scroggs, Matthew W. and Baratta, Igor A. and Richardson, Chris N. and Wells, Garth N.},
+  journal   = {The Journal of Open Source Software},
+  publisher = {The Open Journal},
+  year      = {2022},
+  volume    = {7},
+  number    = {73},
+  doi       = {10.21105/joss.03982},
+  url = {\text{\url{https://doi.org/10.21105/joss.03982}}},
+  urlaccessdate = {27 out. 2024},
+  pages     = {3982}
+}%#FEM#Elementos Finitos#Basix#FEniCSx
+
+@article{FEniCSx_ufl,
+  title     = {Unified Form Language},
+  subtitle ={a domain-specific language for weak formulations of partial differential equations},
+  author    = {Aln\ae{}s, Martin S. and Logg, Anders and \O{}lgaard, Kristian B. and Rognes, Marie E. and Wells, Garth N.},
+  journal   = {{ACM} Transactions on Mathematical Software},
+  articleno = {9},
+  numpages = {37},
+  year      = {2014},
+  volume    = {40},
+  number = {2},
+  pages = {1-37},
+  issue_date = {February 2014},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY},
+  url = {\text{\url{https://doi.org/10.1145/2566630}}},
+  urlaccessdate = {27 out. 2024},
+  doi       = {10.1145/2566630},
+}%issn = {0098-3500},
+%#FEM#Elementos Finitos#UFL#FEniCSx
+
+@manual{FEM_ON_COLAB_FIREDRAKE,
+  title = {Firedrake user manual},
+  author = {David A. Ham and Paul H. J. Kelly and Lawrence Mitchell and Colin J. Cotter and Robert C. Kirby and Koki Sagiyama and Nacime Bouziani and Sophia Vorderwuelbecke and Thomas J. Gregory and Jack Betteridge and Daniel R. Shapero and Reuben W. Nixon-Hill and Connor J. Ward and Patrick E. Farrell and Pablo D. Brubeck and India Marsden and Thomas H. Gibson and Miklós Homolya and Tianjiao Sun and Andrew T. T. McRae and Fabio Luporini and Alastair Gregory and Michael Lange and Simon W. Funke and Florian Rathgeber and Gheorghe-Teodor Bercea and Graham R. Markall},
+  organization = {Imperial College London and University of Oxford and Baylor University and University of Washington},
+  edition      = {1},
+  year         = {2023},
+  url = {\text{\url{https://doi.org/10.25561/104839}}},
+  urlaccessdate = {28 out. 2024},
+  doi          = {10.25561/104839},
+}%#FEM#Elementos Finitos#Firedrake
+
+@book{NOMA61,
+  title={Introdu{\c{c}}{\~a}o ao m{\'e}todo de elementos finitos},
+  subtitle ={aplica{\c{c}}{\~a}o em din{\^a}mica dos fluidos},
+  author={Carvalho, M{\'a}rcio Silveira and Val{\'e}rio, Juliana V.},
+  journal={Notas em Matem{\'a}tica Aplicada : S{\~a}o Carlos, Brasil},
+  publisher={SBMAC},
+  series = {Notas em Matemática Aplicada, v. 61},  
+  address = {S{\~a}o Carlos},
+  howpublished = {E-book},
+  url = {\text{\url{https://www.sbmac.org.br/wp-content/uploads/2022/08/livro_61.pdf}}},
+  urlaccessdate = {27 out. 2024},
+  year={2012}
+}%e-ISBN 978-85-8215-012-2
+%#FEM#Elementos Finitos#NOMA
+%corrigir para aparecer da S. e não d.S.
+%Marcio da Silveira Carvalho
+
+@book{NOMA96,
+  title={M{\'e}todos de volumes finitos para modelagem computacional de reservat{\'o}rios de petr{\'o}leo},
+  author={Sousa, Fabricio S and Rocha, F. F.},
+  journal={Notas em Matem{\'a}tica Aplicada : S{\~a}o Carlos, Brasil},
+  publisher={SBMAC},
+  series = {Notas em Matemática Aplicada, v. 96}, 
+  address = {S{\~a}o Carlos, SP},
+  howpublished = {E-book},
+  year={2023}
+}%,
+%  url = {\text{\url{https://www.sbmac.org.br/wp-content/uploads/2023/07/volume96.pdf}}},
+%  urlaccessdate = {27 out. 2024},
+%  year={2023}
+%}%e-ISBN 978-65-86388-17-6
+% ISBN 978-65-86388-18-3
+%e-ISSN 2236-5915
+%#FEM#Elementos Finitos#NOMA
+
+@book{REDDY_1998_FUNCTIONAL_ANALYSIS,
+  title={Introductory functional analysis},  
+  subtitle ={with applications to boundary value problems and finite elements},
+  author={Reddy, B Dayanand},
+  year={1998},
+  series = {Texts in Applied Mathematics, v. 27},
+  address = {New York},
+  publisher={Springer Science \& Business Media}
+}%author={Reddy, B Dayanand},
+%ISBN 978-1-4612-6824-6
+%e-ISBN 978-1-4612-0575-3
+%#FEM#Elementos Finitos#Analise Funcional
+%volume = {27},
+
+@book{BRENNER_2008_MATHEMATICAL,
+  title={The mathematical theory of finite element methods},
+  author={Brenner, Susanne C and Scott, L. Ridgway},
+  edition= {3},
+  series = {Texts in Applied Mathematics, v. 15},
+  year={2008},
+  address = {New York},
+  publisher={Springer}
+}%ISBN 978-0-387-75933-3
+%e-ISBN 978-0-387-75934-0
+%DOI: 10.1007/978-0-387-75934-0
+%#FEM#Elementos Finitos
+
+@book{COELHO_2007_ALGEBRA_LINEAR,
+  title={Um curso de {\'a}lgebra linear},
+  author={Coelho, Fl{\'a}vio Ulhoa and Louren{\c{c}}O, Mary Lilian},
+  edition= {2},
+  year={2007},
+  address = {S{\~a}o Paulo, SP},
+  publisher={EDUSP},
+  howpublished = {reimpress{\~a}o}
+}%ISBN 978-85-314-0594-5
+%Conferir se é 2005 ou 2007
+%#Algebra Linear
+
+@book{ELON_1981_curso,
+  title={Curso de an{\'a}lise},
+  author={Lima, Elon Lages},
+  year={1981},
+  address = {v.2. Rio de Janeiro, RJ},
+  publisher={IMPA}
+}%ISBN 978-85-244-0494-8
+%#Analise Real
+%volume={2},
+
+@book{ODEN1981,
+  title={Finite elements},
+  subtitle={an introduction. v.1},
+  author={Becker, E. B.; Carey G. F.; Oden, J. T.},  
+  year={1981},
+  address = {Englewood Cliffs},
+  publisher= {Prentice Hall}
+}%ISBN-10 : 0133170578
+%ISBN-13 : 978-01-331-7057-3
+%#FEM #Elementos Finitos #Transiente
+%parei aqui. Falta analisar este em diante.
+%volume={1},
+
+@phdthesis{PABLO2021,
+  title={M{\'e}todos de elementos finitos hibridizados aplicados a problemas hidromec{\^a}nicos= Hybridized finite element methods applied to hydro-mechanical problems},
+  author={Carvalho, Pablo Giovanni Silva}, 
+  school={Unicamp},
+  address = {Campinas},
+  year={2021}
+}%#FEM #Elementos Finitos
+
+%phdthesis
+%note ={2021. Tese (Doutorado) --- Unicamp, Campinas, 2021.}
+
+@book{REDDY2010,
+  title={The finite element method in heat transfer and fluid dynamics},
+  author={Reddy, Junuthula Narasimha and Gartling, David K},
+  edition   = {3},
+  year={2010},
+  address = {Boca Raton},
+  publisher={CRC press}
+}%ISBN-13 : 978-1-4200-8599-0 (Ebook-PDF)
+%#FEM #Elementos Finitos
+
+@book{MESSIAS2013,
+  title={Discretiza{\c{c}}{\~a}o de equa{\c{c}}{\~o}es diferenciais parciais},
+  subtitle={t{\'e}cnicas de diferen{\c{c}}as finitas},
+  author={Cuminato, Jos{\'e} Alberto and {Meneguette Junior}, Messias},  
+  year={2013},
+  address = {Rio de Janeiro},
+  publisher={SBM}
+}%ISBN-13: 978-8-5833-7005-5
+%isbn = {9788583370055},
+%series = {Coleção Matemática Aplicada ; 02},
+%#Diferenças Finitas #Estabilidade
+%edition   = {1},
+
+@book{JOHNSON2009,
+  title={Numerical solution of partial differential equations by the finite element method},
+  author={Johnson, Claes},
+  year={2009},
+  address = {Mineola, N.Y.},
+  publisher={Dover Publications, INC}
+}%ISBN-13: 978-0-486-46900-3
+% ISBN-10: 0-486-46900-X
+%#FEM #Elementos Finitos
+
+@book{GOCKENBACH2006,
+  title={Understanding and implementing the finite element method},
+  author={Gockenbach, Mark S},
+  year={2006},
+  address = {Philadelphia},
+  publisher={SIAM}
+}%ISBN-13: 978-0-89871-614-6
+%e-ISBN: 978-0-89871-784-6
+%ISBN-10: 0-89871-614-4
+%#FEM #Elementos Finitos
+
+@mastersthesis{LAMPE2013,
+  title={Modelling fluid flow and heat transport in fractured porous media},
+  author={Lampe, Victor},
+  year={2013},
+  address = {},
+  url = {\text{\url{https://hdl.handle.net/1956/7509}}},
+  urlaccessdate = {27 out. 2024},
+  school={The University of Bergen}
+}%#Volumes Finitos #meio poroso #meios porosos
+
+@book{FENICSTUTORIAL2016,
+  title={Solving PDEs in python},
+  subtitle = {the FEniCS tutorial {I}},
+  author={Langtangen, Hans Petter and Logg, Anders},
+  year={2016},
+  address = {Cham, Switzerland},
+  howpublished = {E-book},
+  url = {\text{\url{https://link.springer.com/book/10.1007/978-3-319-52462-7}}},
+  urlaccessdate = {27 out. 2024},
+  series = {Simula SpringerBriefs on Computing, v. 3},
+  publisher={Springer Nature}
+}%ISBN-13: 978-3-319-52461-0
+%e-ISBN: 978-3-319-52462-7
+%DOI: 10.1007/978-3-319-52462-7
+%#FEM #Elementos Finitos #FEniCSx Tutorial
+
+@book{CUNHA2003,
+  title={M{\'e}todos num{\'e}ricos},
+  author={Cunha, M Cristina C},
+  year={2003},
+  edition   = {2},
+  address = {Campinas, SP},
+  publisher={Editora da Unicamp}
+}%ISBN-10: 85-268-0636-X
+%#Diferenças Finitas
+
+@misc{FEniCS_legacy,
+  title={{Legacy FEniCS}},
+  author={{FENICS PROJECT}},
+  url={\text{\url{https://fenicsproject.org/citing/legacy/}}},
+  urlaccessdate = {7 nov. 2024}
+}%website do legacy FEniCS
+‌%#FEM #Elementos Finitos #FEniCS Legacy
+
+@book{BREZZI2013,
+   title =     {Mixed finite element methods and applications},
+   author =    {Daniele Boffi and Franco Brezzi and Michel Fortin},
+   publisher = {Springer}, 
+   address = {Heidelberg},
+   year =      {2013},
+   series =    {Springer series in computational mathematics, v. 44}
+}
+%isbn =      {9783642365188; 3642365183; 9783642365195; 3642365191},
+%#FEM #MIXED
+
+@book{BREZZI1991,
+   title =     {Mixed and hybrid finite element methods},
+   author =    {Franco Brezzi and Michel Fortin},
+   publisher = {Springer-Verlag}, 
+   address = {New York},
+   year =      {1991},
+   series =    {Springer series in computational mathematics, v. 15}
+}%isbn =      {978-1-4612-7824-5},
+%e-isbn =      {978-1-4612-3172-1},
+%DOI: 10.1007/978-1-4612-3172-1
+%#FEM #MIXED
+
+@book{DONEA_HUERTA2003,
+   title =     {Finite element methods for flow problems},
+   author =    {Jean Donea and Antonio Huerta},
+   publisher = {John Wiley \& Sons}, 
+   address = {Chichester},
+   year =      {2003}   
+}%isbn =      {0-471-49666-9},
+%#FEM #MIXED
+
+@book{LARSON2013,
+  title={The finite element method: theory, implementation, and applications},
+  author={Larson, Mats G and Bengzon, Fredrik},
+  year={2013},
+  series =    {Texts in Computational Science and Engineering, v. 10},
+  address = {Heidelberg},
+  publisher={Springer Science \& Business Media}
+}%ISBN: 978-3-642-33286-9
+%e-ISBN: 978-3-642-33287-6
+%DOI: 10.1007/978-3-642-33287-6
+%#FEM #RT #Raviart-Thomas
+
+@InProceedings{RAVIART_THOMAS1997,
+author="Raviart, P. A.
+and Thomas, J. M.",
+editor="Galligani, Ilio
+and Magenes, Enrico",
+title="A mixed finite element method for 2-nd order elliptic problems",
+booktitle="Mathematical Aspects of Finite Element Methods",
+year="1977",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="292--315"
+}%DOI: https://doi.org/10.1007/BFb0064470
+%isbn="978-3-540-37158-8"
+%#FEM #MIXED #RT #Raviart-Thomas
+
+@book{GIRAULT_RAVIART1986,
+  title={Finite element methods for Navier-Stokes equations},
+  subtitle={theory and algorithms},
+  author={Girault, Vivette and Raviart, Pierre Arnaud},
+  year={1986},
+  series =    {Springer series in computational mathematics, v.5},
+  publisher="Springer Berlin Heidelberg",
+  address="Berlin, Heidelberg"
+}%DOI: https://doi.org/10.1007/978-3-642-61623-5
+%isbn="978-3-642-64888-5"
+%#FEM #MIXED #RT #Raviart-Thomas #RT0-P0
+
+@misc{SPE10,
+  title={SPE comparative solution project},
+  author={{SPE International}},
+  data ={16 maio 2000},
+  url={\text{\url{https://www.spe.org/web/csp/datasets/set02.htm}}},
+  urlaccessdate = {15 jan. 2025}
+}%website da SPE10
+‌%#campo heterogêneo #permeabilidade heterogenea %#porosidade heterogenea #SPE10
+
+@manual{BARATTA_ROBERTO_GITHUB,
+  title={Mixed problem},
+  subtitle ={Darcy's flow in porous media},
+  year={2023. Este repositório contém os scripts python e os notebooks jupyter a serem utilizados no curso FEniCSx a ser realizado no ICMC-USP, São Carlos, SP de 30/01 a 03/02/2023},
+  author={Baratta, Igor A. and Ausas, R. F.},
+  data ={02 fev. 2023},
+  url={\url{https://github.com/IgorBaratta/FEniCSxCourse/blob/main/Problem6_Darcy/Darcy.ipynb}},
+  urlaccessdate = {15 jan. 2025}
+}%github com código para problema de Darcy's.
+%Obs: código não roda na versão atual do FEnicSx 15-01-2025 (o código do Callebe também não roda).
+‌%#FEM #MIXED #RT #Raviart-Thomas #RT0-P0 #campo heterogêneo #permeabilidade heterogenea %#porosidade heterogenea #SPE10
+
+%https://jsdokken.com/dolfinx-tutorial/chapter2/nonlinpoisson_code.html
+
+@manual{DOKKEN_FEniCSx_TUTORIAL,
+  title={The {FEniCSx} tutorial},
+  author={Dokken, J. S.},
+  data ={13 jan. 2025},
+  year ={2023. Esta página da web é uma adaptação do tutorial FEniCS},
+  url={\text{\url{https://jsdokken.com/dolfinx-tutorial/index.html}}},
+  urlaccessdate = {26 jan. 2025}
+}
+
+%TY  - JOUR
+%DA  - 2020/06/01
+%SP  - 1141
+%EP  - 1161
+%VL  - 24
+%IS  - 3
+%SN  - 1573-1499
+
+%MRCM_FABRICIO
+@article{GUIRALDELLO_2020_VELOCITY_MRCM,
+  title     = {Velocity postprocessing schemes for multiscale mixed methods applied to contaminant transport in subsurface flows},
+  author    = {Guiraldello, R.T. and Ausas, R.F. and Sousa, F.S. and et al},
+  journal   = {Computational Geosciences},
+  year      = {2020},
+  volume    = {24},
+  doi       = {10.1007/s10596-019-09930-8},
+  url = {\text{\url{https://doi.org/10.1007/s10596-019-09930-8}}},
+  urlaccessdate = {01 fev. 2025},
+  pages     ="1141--1161"
+}%#FEM#Elementos Finitos#Basix#FEniCSx
+
+@article{GUIRALDELLO_2019_Interface_spaces,
+title = {Interface spaces for the Multiscale Robin Coupled Method in reservoir simulation},
+journal = {Mathematics and Computers in Simulation},
+volume = {164},
+pages = {103-119},
+year = {2019},
+note = {The 7th International Conference on Approximation Methods and Numerical Modelling in Environment and Natural Resources, held in Oujda, Morocco, May 17-20, 2017.},
+issn = {0378-4754},
+doi = {https://doi.org/10.1016/j.matcom.2018.09.027},
+url = {https://www.sciencedirect.com/science/article/pii/S0378475418302842},
+author = {Rafael T. Guiraldello and Roberto F. Ausas and Fabricio S. Sousa and Felipe Pereira and Gustavo C. Buscaglia}
+}%#MRCM %MULTI-SCALE
+
+
+@Article{GUIRALDELLO_2018_MRCM_CREATION,
+title = {The Multiscale Robin Coupled Method for flows in porous media},
+journal = {Journal of Computational Physics},
+volume = {355},
+pages = {1-21},
+year = {2018},
+author = {Rafael T. Guiraldello and Roberto F. Ausas and Fabricio S. Sousa and Felipe Pereira and Gustavo C. Buscaglia}
+}
+%,
+%url = {https://www.sciencedirect.com/science/Article/pii/S002199911730829X},
+%urlaccessdate = {Acesso em: 26 nov. 2024},
+%keywords = {Porous media, Darcy flow, Domain decomposition, Multiscale approximation, Robin boundary conditions, Optimized Schwarz, Two-Lagrange-multiplier method},
+%#MRCM %MULTI-SCALE
+%issn = {0021-9991},
+%doi = {https://doi.org/10.1016/j.jcp.2017.11.002},
+
+@article{ROCHA_2022_MRCM_A_MULTISCALE,
+title = {A multiscale Robin-coupled implicit method for two-phase flows in high-contrast formations},
+journal = {Journal of Computational Science},
+volume = {60},
+pages = {101592},
+year = {2022},
+issn = {1877-7503},
+author = {Franciane F. Rocha and Fabricio S. Sousa and Roberto F. Ausas and Gustavo C. Buscaglia and Felipe Pereira}
+}
+%,
+%}%#MRCM %MULTI-SCALE
+%doi = {https://doi.org/10.1016/j.jocs.2022.101592},
+%url = %{https://www.sciencedirect.com/science/article/pii/S1877750322000278}
+
+@Article{JARAMILLO_2022_MRCM_TOWARDS,
+  author   = {Jaramillo, Alfredo and Guiraldello, Rafael T. and Paz, Stevens and Ausas, Roberto F. and Sousa, Fabricio S. and Pereira, Felipe and Buscaglia, Gustavo C.},
+  title    = {Towards HPC simulations of billion-cell reservoirs by multiscale mixed methods},
+  journal  = {Computational Geosciences},
+  year     = {2022},
+  volume   = {26},
+  number   = {3},
+  pages    = {481--501},
+
+  issn     = {1573-1499},  
+  refid    = {Jaramillo2022}
+}%,
+%  url      = {https://doi.org/10.1007/s10596-022-10131-z},
+  %month    = jun,
+%}%#MRCM %MULTI-SCALE
+
+@article{ROCHA_2022_MRCM_PERTURBATION_METHOD,
+title = {The multiscale perturbation method for two-phase reservoir flow problems},
+journal = {Applied Mathematics and Computation},
+volume = {421},
+pages = {126908},
+year = {2022},
+issn = {0096-3003},
+author = {Franciane F. Rocha and Het Mankad and Fabricio S. Sousa and Felipe Pereira}
+}%,
+%doi = {https://doi.org/10.1016/j.amc.2021.126908},
+%url = {https://www.sciencedirect.com/science/article/pii/S0096300321009917}
+%}%#MRCM %MULTI-SCALE
+
+@article{ABREU_2023_MRCM_RECURSIVE_FORMULATION,
+title = {Recursive formulation and parallel implementation of multiscale mixed methods},
+journal = {Journal of Computational Physics},
+volume = {473},
+pages = {111681},
+year = {2023},
+issn = {0021-9991},
+author = {E. Abreu and P. Ferraz and A.M. {Espírito Santo} and F. Pereira and L.G.C. Santos and F.S. Sousa}
+}%,
+%doi = {https://doi.org/10.1016/j.jcp.2022.111681},
+%url = {https://www.sciencedirect.com/science/article/pii/S0021999122007446}
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%   NEURAL OPERATOR    %%%%%%%%
+
+@article{RAISSI_2019_PINNs,
+title = {Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations},
+journal = {Journal of Computational Physics},
+volume = {378},
+pages = {686-707},
+year = {2019},
+issn = {0021-9991},
+doi = {https://doi.org/10.1016/j.jcp.2018.10.045},
+url = {https://www.sciencedirect.com/science/article/pii/S0021999118307125},
+author = {M. Raissi and P. Perdikaris and G.E. Karniadakis},
+keywords = {Data-driven scientific computing, Machine learning, Predictive modeling, Runge–Kutta methods, Nonlinear dynamics}
+}%Data-driven scientific computing %Machine learning %Predictive modeling %Runge–Kutta methods  %Nonlinear dynamics
+%NEURAL OPERATOR %NO %NEURAL NETWORK
+
+@misc{LI_2020_NEURAL_OPERATOR_GRAPH_KERNEL,
+      title={Neural Operator: Graph Kernel Network for Partial Differential Equations}, 
+      author={Zongyi Li and Nikola Kovachki and Kamyar Azizzadenesheli and Burigede Liu and Kaushik Bhattacharya and Andrew Stuart and Anima Anandkumar},
+      year={2020},
+      eprint={2003.03485},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2003.03485}, 
+}%NEURAL OPERATOR %NO %NEURAL NETWORK
+
+@misc{LI_2021_FNO_original,
+      title={Fourier Neural Operator for Parametric Partial Differential Equations}, 
+      author={Zongyi Li and Nikola Kovachki and Kamyar Azizzadenesheli and Burigede Liu and Kaushik Bhattacharya and Andrew Stuart and Anima Anandkumar},
+      year={2021},
+      eprint={2010.08895},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2010.08895}, 
+}%NEURAL OPERATOR %NO %FNO %FNO_original
+
+@InProceedings{RONNEBERGER_2015_U-Net_original,
+author="Ronneberger, Olaf
+and Fischer, Philipp
+and Brox, Thomas",
+editor="Navab, Nassir
+and Hornegger, Joachim
+and Wells, William M.
+and Frangi, Alejandro F.",
+title="{U-Net}: Convolutional Networks for Biomedical Image Segmentation",
+booktitle="Medical Image Computing and Computer-Assisted Intervention -- MICCAI 2015",
+year="2015",
+publisher="Springer International Publishing",
+address="Cham",
+pages="234--241",
+isbn="978-3-319-24574-4"
+}
+
+@article{JIANG_2024_Fourier-MIONet,
+  title   = {{Fourier-MIONet}: Fourier-enhanced multiple-input neural operators for multiphase modeling of geological carbon sequestration},
+  author  = {Jiang, Zhongyi and Zhu, Min and Lu, Lu},
+  journal = {Reliability Engineering \& System Safety},
+  volume  = {251},
+  pages   = {110392},
+  year    = {2024},
+  doi     = {https://doi.org/10.1016/j.ress.2024.110392}
+}%NEURAL OPERATOR %NO %NEURAL NETWORK %FNO
+
+@article{WEN_2022_U-FNO,
+  title={{U-FNO}--An enhanced Fourier neural operator-based deep-learning model for multiphase flow},
+  author={Wen, Gege and Li, Zongyi and Azizzadenesheli, Kamyar and Anandkumar, Anima and Benson, Sally M},
+  journal={Advances in Water Resources},
+  pages={104180},
+  year={2022},
+  publisher={Elsevier}
+}%NEURAL OPERATOR %NO %NEURAL NETWORK %FNO
+
+@misc{JIN_2022_MIONet,
+      title={{MIONet}: Learning multiple-input operators via tensor product}, 
+      author={Pengzhan Jin and Shuai Meng and Lu Lu},
+      year={2022},
+      eprint={2202.06137},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2202.06137}, 
+}%Neural Network #MIONet #Multiple operators
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+@misc{SILVA_2025_Reative_transport,
+      title={Rapid modelling of reactive transport in porous media using machine learning: limitations and solutions}, 
+      author={Vinicius L S Silva and Geraldine Regnier and Pablo Salinas and Claire E Heaney and Matthew D Jackson and Christopher C Pain},
+      year={2025},
+      eprint={2405.14548},
+      archivePrefix={arXiv},
+      primaryClass={cs.CE},
+      url={https://arxiv.org/abs/2405.14548}, 
+}% #Machine Learning
+
+@Article{DELPISHEH_2024_Leveraging_ML,
+author ="Delpisheh, Mostafa and Ebrahimpour, Benyamin and Fattahi, Abolfazl and Siavashi, Majid and Mir, Hamed and Mashhadimoslem, Hossein and Abdol, Mohammad Ali and Ghorbani, Mina and Shokri, Javad and Niblett, Daniel and Khosravi, Khabat and Rahimi, Shayan and Alirahmi, Seyed Mojtaba and Yu, Haoshui and Elkamel, Ali and Niasar, Vahid and Mamlouk, Mohamed",
+title  ="Leveraging machine learning in porous media",
+journal  ="J. Mater. Chem. A",
+year  ="2024",
+volume  ="12",
+issue  ="32",
+pages  ="20717-20782",
+publisher  ="The Royal Society of Chemistry",
+doi  ="10.1039/D4TA00251B",
+url  ="http://dx.doi.org/10.1039/D4TA00251B"
+} % #Machine Learning #ML
+
+@article{LUO_2023_Review_ML,
+title = {Review of machine learning-based surrogate models of groundwater contaminant modeling},
+journal = {Environmental Research},
+volume = {238},
+pages = {117268},
+year = {2023},
+issn = {0013-9351},
+doi = {https://doi.org/10.1016/j.envres.2023.117268},
+url = {https://www.sciencedirect.com/science/article/pii/S0013935123020728},
+author = {Jiannan Luo and Xi Ma and Yefei Ji and Xueli Li and Zhuo Song and Wenxi Lu},
+keywords = {Machine learning, Surrogate model, Groundwater contaminant transport modeling, Artificial neural network}
+} % #Machine Learning #ML #Surrogate model
+
+@inproceedings{BARROS_2025_Performance_NO_Porous_Media,
+  title={Performance Assessment on Neural Operator Surrogate Models For Porous Media Flows},
+  author={Barros, Gabriel F and Silva, R{\^o}mulo M and Oliveira, Amanda CN and Santos, Ezequiel S and Freitas, Rodolfo SM and Rochinha, Fernando A and Coutinho, Alvaro LGA},
+  booktitle={XLVI Ibero-Latin American Congress on Computational Methods in Engineering},
+  volume={5},
+  year={2025},
+  doi = {https://doi.org/10.55592/cilamce2025.v5i.14290}
+}% #Neural Operator #NO #Porous Media  #Fourier Neural Operators #FNO #Scientific Machine Learning #SciML
+
+@misc{SANTOS_2025_Hybriddeeponet_surrogatesmultiphase,
+      title={Hybrid DeepONet Surrogates for Multiphase Flow in Porous Media}, 
+      author={Ezequiel S. Santos and Gabriel F. Barros and Amanda C. N. Oliveira and Rômulo M. Silva and Rodolfo S. M. Freitas and Dakshina M. Valiveti and Xiao-Hui Wu and Fernando A. Rochinha and Alvaro L. G. A. Coutinho},
+      year={2025},
+      eprint={2511.02962},
+      archivePrefix={arXiv},
+      primaryClass={cs.CE},
+      url={https://arxiv.org/abs/2511.02962}, 
+}% #DeepONet #Multiphase Flow #Porous Media
+
+@article{YAN_2022_Physics-Constrained_Deep_Learning,
+title = {A physics-constrained deep learning model for simulating multiphase flow in 3D heterogeneous porous media},
+journal = {Fuel},
+volume = {313},
+pages = {122693},
+year = {2022},
+issn = {0016-2361},
+doi = {https://doi.org/10.1016/j.fuel.2021.122693},
+url = {https://www.sciencedirect.com/science/article/pii/S001623612102559X},
+author = {Bicheng Yan and Dylan Robert Harp and Bailian Chen and Rajesh Pawar},
+keywords = {Deep learning, U-Net, Continuity-based smoother, Porous-media flow, Geological sequestration}
+}% #Deep Learning #Multiphase #Porous Media
+
+@article{MAGZYMOV_2022_Evaluation_ML,
+title = {Evaluation of machine learning methodologies using simple physics based conceptual models for flow in porous media},
+journal = {Journal of Petroleum Science and Engineering},
+volume = {219},
+pages = {111056},
+year = {2022},
+issn = {0920-4105},
+doi = {https://doi.org/10.1016/j.petrol.2022.111056},
+url = {https://www.sciencedirect.com/science/article/pii/S0920410522009081},
+author = {Daulet Magzymov and Ram R. Ratnakar and Birol Dindoruk and Russell T. Johns}
+}
+
+@misc{YANG_2024_Data-driven_flow_and_transport,
+      title={Data-driven methods for flow and transport in porous media: a review}, 
+      author={Guang Yang and Ran Xu and Yusong Tian and Songyuan Guo and Jingyi Wu and Xu Chu},
+      year={2024},
+      eprint={2406.19939},
+      archivePrefix={arXiv},
+      primaryClass={physics.flu-dyn},
+      url={https://arxiv.org/abs/2406.19939}, 
+}
+
+@Article{MAO_2025_Rapid_CFD_prediction_ML,
+AUTHOR = {Mao, Rui and Lan, Yuer and Liang, Linfeng and Yu, Tao and Mu, Minhao and Leng, Wenjun and Long, Zhengwei},
+TITLE = {Rapid CFD Prediction Based on Machine Learning Surrogate Model in Built Environment: A Review},
+JOURNAL = {Fluids},
+VOLUME = {10},
+YEAR = {2025},
+NUMBER = {8},
+ARTICLE-NUMBER = {193},
+URL = {https://www.mdpi.com/2311-5521/10/8/193},
+ISSN = {2311-5521}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%          TH          %%%%%%%%
+
+@article{LEMMON_2010_NIST_THERMOPHYSICAL_PROPERTIES,
+  title={Thermophysical properties of fluid systems},
+  author={Lemmon, Eric W. and Bell, Ian H. and Huber, Marcia L. and McLinden, Mark O.},
+  journal={NIST chemistry WebBook},
+  year={2026},
+  publisher={National Institute of Standards and Technology},
+  doi = {10.18434/T4D303},
+  url = {\text{\url{https://doi.org/10.18434/T4D303}}},
+  note={recuperadas 23 abril 2026}
+}%#Thermophysical Properties
+
+@techreport{ROBERTSON_1988_THERMAL_PROPERTIES_OF_ROCKS,
+  title={Thermal properties of rocks},
+  author={Robertson, Eugene C},
+  year={1988},
+  institution={US Geological Survey,}
+}%#Thermophysical Properties Rock
+
+@article{CANCIAM_2012_COEF_TERMICO,
+  title={Correla{\c{c}}{\~a}o entre o coeficiente de expans{\~a}o t{\'e}rmica e o teor de s{\'o}lidos totais para o suco de abacaxi (Ananas comusus L. Merril)},
+  author={Canciam, C{\'e}sar Augusto},
+  journal={RETEC-Revista de Tecnologias},
+  volume={5},
+  number={2},
+  year={2012}
+}%Coeficiente de Expansão Térmica agua %Thermophysical Properties
+
