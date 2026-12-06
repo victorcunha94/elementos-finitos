@@ -1,0 +1,4 @@
+Diagramas locais gerados por Symfem 2025.12.0.
+RT1 Firedrake = N1div grau 0 Symfem; RT2 = grau 1.
+CG vetorial é representado pelo diagrama escalar com multiplicidade x2 na legenda do quadro.
+DG não compartilha graus entre células. Numeração e bases não são necessariamente as do Firedrake.

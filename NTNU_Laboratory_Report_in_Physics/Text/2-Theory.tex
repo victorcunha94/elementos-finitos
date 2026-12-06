@@ -1,13 +1,151 @@
-\section{Equações governantes e fundamentação teórica}\label{sec:teoria}
-\subsection{Problema de Darcy de referência}
-\preencher{definir domínio, incógnitas, lei de Darcy linear, conservação de massa, propriedades constantes e condições de contorno.}
-\subsection{Transporte térmico e acoplamento}
-\preencher{apresentar a equação de energia, condições iniciais e de contorno; distinguir transporte sem realimentação de um acoplamento simples a ser definido.}
-\subsection{Formulação variacional e espaços discretos}
-\preencher{deduzir a formulação fraca, definir espaços, normas e o trio de elementos para velocidade, pressão e temperatura. Explicitar a convenção de ordem dos elementos de Raviart--Thomas no Firedrake.}
-\subsection{Condição inf-sup e caracterização espectral}
-\preencher{relacionar a formulação variacional às matrizes e ao problema de autovalores do teste de Brezzi; explicar núcleos e modos espúrios.}
-\subsection{Estabilidade do operador acoplado}
-\preencher{definir a medida de estabilidade do sistema completo e suas normas. Se o operador for não simétrico, justificar o uso de valores singulares ponderados ou de um problema de autovalores equivalente. Para uma Jacobiana, explicitar o estado de linearização.}
-% Referências disponíveis: \cite{BrezziFortin1991},
-% \cite{BoffiBrezziFortin2013} e \cite{ChapelleBathe1993}.
+\section{Darcy misto e estabilidade discreta}\label{sec:teoria}
+\subsection{Modelo de referência e contornos}
+A formulação segue a Seção~10.2.1 da apostila de Ausas
+\cite{Ausas2026}, Eqs.~(10.19)--(10.21). No retângulo
+$\Omega=(0,L_x)\times(0,L_y)$, buscamos a velocidade de Darcy
+$\boldsymbol u$ e a pressão $p$:
+\begin{align}
+ (\mu/K)\boldsymbol u+\nabla p&=\boldsymbol f,\label{eq:darcy}\\
+ \nabla\cdot\boldsymbol u&=g.\label{eq:massa}
+\end{align}
+A densidade é $\rho=1$; $K$ e $\mu$ são constantes positivas.
+Prescrevemos $\boldsymbol u\cdot\boldsymbol n=u_n$ na esquerda,
+no topo e no fundo ($\Gamma_u$), e $p=p_R$ na direita ($\Gamma_p$).
+O demo conserva os parâmetros do bloco Darcy do código de origem:
+$L_x=670{,}56$, $L_y=365{,}76$, $\mu=K=1$, $p_R=0$ e
+$\boldsymbol u=(1,0)$. Assim, $\boldsymbol f=0$, $g=0$ e a
+solução de referência é $p=L_x-x$. A temperatura ainda não participa
+dessas equações.
+
+\subsection{Da forma forte à forma mista}
+Definimos $H(\mathrm{div};\Omega)$ como o espaço dos campos em
+$[L^2(\Omega)]^2$ cuja divergência está em $L^2(\Omega)$, e
+\begin{align*}
+ V_0&=\{\boldsymbol v\in H(\mathrm{div};\Omega):
+       \boldsymbol v\cdot\boldsymbol n=0\text{ em }\Gamma_u\},\\
+ Q&=L^2(\Omega).
+\end{align*}
+A velocidade pertence ao conjunto afim $V_{u_n}$, com o fluxo normal
+prescrito. As perturbações e funções de teste pertencem a $V_0$.
+Multiplicando \eqref{eq:darcy} por $\boldsymbol v$ e integrando por partes,
+\[
+ (\nabla p,\boldsymbol v)
+ =-(p,\nabla\cdot\boldsymbol v)
+   +\langle p,\boldsymbol v\cdot\boldsymbol n\rangle_{\partial\Omega}.
+\]
+O termo de contorno só contribui em $\Gamma_p$. Com
+\begin{align*}
+ a(\boldsymbol u,\boldsymbol v)&=(\mu/K)(\boldsymbol u,\boldsymbol v),\\
+ b(\boldsymbol v,q)&=(\nabla\cdot\boldsymbol v,q),\\
+ \ell(\boldsymbol v)&=(\boldsymbol f,\boldsymbol v)
+      -\langle p_R,\boldsymbol v\cdot\boldsymbol n\rangle_{\Gamma_p},
+\end{align*}
+o problema é encontrar $(\boldsymbol u,p)\in V_{u_n}\times Q$ tal que
+\begin{align}
+ a(\boldsymbol u,\boldsymbol v)-b(\boldsymbol v,p)&=\ell(\boldsymbol v),\\
+ -b(\boldsymbol u,q)&=-(g,q).
+\end{align}
+O sinal negativo na segunda equação conserva a convenção do código e
+produz uma forma global simétrica:
+\begin{equation}
+ c((\boldsymbol u,p),(\boldsymbol v,q))
+ =a(\boldsymbol u,\boldsymbol v)-b(\boldsymbol v,p)-b(\boldsymbol u,q).
+ \label{eq:global}
+\end{equation}
+A pressão na saída fixa seu nível: neste problema não se impõe média
+nula à pressão.
+
+\subsection{Espaços, normas e condições de Brezzi}
+Usamos o par Raviart--Thomas de menor ordem e pressão constante por
+triângulo: $RT_0/P_0^{\mathrm{disc}}$, chamado \texttt{RT1/DG0} na API
+Firedrake. O espaço de teste discreto é $V_{h,0}\times Q_h$, com
+\[
+ \|\boldsymbol v\|_V^2=\|\boldsymbol v\|_0^2+
+              \|\nabla\cdot\boldsymbol v\|_0^2,
+ \qquad \|q\|_Q=\|q\|_0.
+\]
+As condições de Brezzi exigem coercividade de $a$ no núcleo
+$Z_h=\{\boldsymbol v_h:b(\boldsymbol v_h,q_h)=0\ \forall q_h\}$
+e a condição inf-sup \cite[Seções~10.3--10.4]{Ausas2026}:
+\begin{align}
+ \alpha_h&=\inf_{0\ne\boldsymbol z_h\in Z_h}
+       \frac{a(\boldsymbol z_h,\boldsymbol z_h)}{\|\boldsymbol z_h\|_V^2},\\
+ \beta_h&=\inf_{0\ne q_h\in Q_h}\sup_{0\ne\boldsymbol v_h\in V_{h,0}}
+       \frac{b(\boldsymbol v_h,q_h)}{\|\boldsymbol v_h\|_V\|q_h\|_Q}.
+ \label{eq:beta}
+\end{align}
+Como $\nabla\cdot RT_0\subset P_0^{\mathrm{disc}}$, todo elemento de
+$Z_h$ tem divergência nula. Logo, $\alpha_h=\mu/K=1$ neste caso.
+A estabilidade uniforme requer limites inferiores positivos independentes
+de $h$; obter uma constante positiva em uma única malha não basta.
+
+\subsection{Construção do problema de autovalores}
+Sejam $\{\boldsymbol\phi_i\}$ e $\{\psi_j\}$ bases dos espaços livres.
+As matrizes usadas pelo programa são
+\begin{align*}
+ H_{ik}&=a(\boldsymbol\phi_k,\boldsymbol\phi_i),&
+ D_{ji}&=b(\boldsymbol\phi_i,\psi_j),\\
+ (M_V)_{ik}&=(\boldsymbol\phi_k,\boldsymbol\phi_i)_V,&
+ (M_Q)_{jk}&=(\psi_k,\psi_j).
+\end{align*}
+Portanto, o sistema físico e a matriz da norma produto são
+\begin{equation}
+ J=\begin{pmatrix}H&-D^T\\-D&0\end{pmatrix},
+ \qquad M=\begin{pmatrix}M_V&0\\0&M_Q\end{pmatrix}.
+ \label{eq:matrizes}
+\end{equation}
+Note que $H$ contém a resistência de Darcy, enquanto $M_V$ contém
+\emph{também} o produto das divergências.
+
+Para um vetor de coeficientes de pressão $\boldsymbol\eta$ fixo,
+o vetor que realiza o supremo em \eqref{eq:beta} tem direção
+$\boldsymbol\xi=M_V^{-1}D^T\boldsymbol\eta$. Assim,
+\begin{equation}
+ \beta_h^2=\min_{\boldsymbol\eta\ne0}
+ \frac{\boldsymbol\eta^T D M_V^{-1}D^T\boldsymbol\eta}
+      {\boldsymbol\eta^T M_Q\boldsymbol\eta}.
+\end{equation}
+Definindo $S=D M_V^{-1}D^T$, obtemos
+\begin{equation}
+ S\boldsymbol\eta=\lambda M_Q\boldsymbol\eta,
+ \qquad \boxed{\beta_h=\sqrt{\lambda_{\min}}}.
+ \label{eq:espectral}
+\end{equation}
+Essa é a construção de Brezzi--Fortin
+\cite[Seção~II.3.2, Eqs.~(3.20)--(3.23)]{BrezziFortin1991};
+a relação com valores singulares ponderados é discutida em
+\cite[Seção~3.4.3, Proposição~3.4.5]{BoffiBrezziFortin2013}.
+O programa calcula $X$ resolvendo $M_VX=D^T$ e forma $S=DX$,
+sem calcular uma inversa explícita.
+
+O lápis auxiliar usado pelo ASCoT é
+\begin{equation}
+ \begin{pmatrix}M_V&D^T\\D&0\end{pmatrix}
+ \begin{pmatrix}\boldsymbol\xi\\\boldsymbol\eta\end{pmatrix}
+ =\lambda
+ \begin{pmatrix}0&0\\0&-M_Q\end{pmatrix}
+ \begin{pmatrix}\boldsymbol\xi\\\boldsymbol\eta\end{pmatrix}.
+ \label{eq:ascot}
+\end{equation}
+A primeira linha fornece $\boldsymbol\xi=-M_V^{-1}D^T\boldsymbol\eta$;
+substituí-la na segunda recupera \eqref{eq:espectral}.
+Os autovalores infinitos do lápis não entram em $\beta_h$.
+Se houver núcleo de pressão, a constante do espaço completo é zero;
+o menor autovalor positivo fornece apenas a constante no espaço reduzido.
+Não se deve excluir modos nulos para declarar estável o par completo.
+
+\subsection{Constante do operador completo}
+Para distinguir os dois testes, denotamos por $\gamma_h$ a constante
+inf-sup de $c$ na norma produto $M$. Como $J$ é simétrica,
+\begin{equation}
+ J\boldsymbol z=\theta M\boldsymbol z,
+ \qquad \gamma_h=\min_i|\theta_i|.
+ \label{eq:gamma}
+\end{equation}
+O demo verifica esse valor por SVD de $L^{-1}JL^{-T}$, onde $M=LL^T$.
+Os autovalores negativos são esperados no sistema de ponto de sela;
+seu sinal não é um diagnóstico de instabilidade.
+Para um futuro operador não simétrico, o menor módulo dos autovalores
+não substitui a SVD ponderada. As escolhas de norma e de escala física
+fazem parte da definição das constantes; seus valores absolutos não
+podem ser comparados indiscriminadamente entre domínios diferentes.

@@ -1,0 +1,13 @@
+{
+  "celula": "quadrilateral",
+  "familia": "Qdiv",
+  "grau_symfem": 0,
+  "variante": null,
+  "numero_funcoes": 4,
+  "symfem": "2025.12.0",
+  "formatos": [
+    "pdf",
+    "png",
+    "svg"
+  ]
+}

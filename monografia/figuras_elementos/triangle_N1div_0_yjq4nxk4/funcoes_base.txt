@@ -1,0 +1,6 @@
+Célula: triangle; família: N1div; grau Symfem: 0
+Número de funções de base: 3
+
+phi_0 = (-x, 1 - y)
+phi_1 = (x - 1, y)
+phi_2 = (-x, -y)

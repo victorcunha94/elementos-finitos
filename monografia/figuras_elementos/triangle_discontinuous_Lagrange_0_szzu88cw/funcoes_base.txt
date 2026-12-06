@@ -1,0 +1,4 @@
+Célula: triangle; família: discontinuous Lagrange; grau Symfem: 0
+Número de funções de base: 1
+
+phi_0 = 1

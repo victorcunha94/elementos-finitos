@@ -1,0 +1,41 @@
+<svg width='575.0' height='500.0' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'>
+<!--
+This diagram was created using Symfem
+https://github.com/mscroggs/symfem
+https://doi.org/10.21105/joss.03556 (Scroggs, 2021)
+-->
+
+<polygon points='100.0,475.0 550.0,475.0 100.0,25.0' fill='#FFFFFF' opacity='0.5' /><line x1='100.0' y1='475.0' x2='550.0' y2='475.0' stroke='#000000' stroke-width='4.0' stroke-linecap='round' />
+<line x1='100.0' y1='475.0' x2='100.0' y2='25.0' stroke='#000000' stroke-width='4.0' stroke-linecap='round' />
+<line x1='550.0' y1='475.0' x2='100.0' y2='25.0' stroke='#000000' stroke-width='4.0' stroke-linecap='round' />
+<line x1='167.5' y1='456.25' x2='167.5' y2='400.0' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='173.49999999999997' y1='415.0' x2='167.5' y2='400.0' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='161.5' y1='415.0' x2='167.5' y2='400.0' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<circle cx='167.5' cy='456.25' r='20.0' stroke='#000000' stroke-width='4.0' fill='#44AAFF' />
+<text x='167.5' y='456.25' fill='#000000' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">0</text>
+<line x1='482.5' y1='456.25' x2='482.5' y2='400.0' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='488.5' y1='415.0' x2='482.5' y2='400.0' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='476.50000000000006' y1='415.0' x2='482.5' y2='400.0' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<circle cx='482.5' cy='456.25' r='20.0' stroke='#000000' stroke-width='4.0' fill='#44AAFF' />
+<text x='482.5' y='456.25' fill='#000000' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">1</text>
+<line x1='81.25' y1='407.5' x2='25.0' y2='407.5' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='40.0' y1='401.5' x2='25.0' y2='407.5' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='40.0' y1='413.5' x2='25.0' y2='407.5' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<circle cx='81.25' cy='407.5' r='20.0' stroke='#000000' stroke-width='4.0' fill='#44AAFF' />
+<text x='81.25' y='407.5' fill='#000000' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">2</text>
+<line x1='81.25' y1='92.5' x2='25.0' y2='92.5' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='40.0' y1='86.5' x2='25.0' y2='92.5' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='40.0' y1='98.5' x2='25.0' y2='92.5' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<circle cx='81.25' cy='92.5' r='20.0' stroke='#000000' stroke-width='4.0' fill='#44AAFF' />
+<text x='81.25' y='92.5' fill='#000000' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">3</text>
+<line x1='469.2417478527522' y1='420.7582521472478' x2='429.46699141100896' y2='460.53300858899104' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='435.8309524416879' y1='445.6837661840736' x2='429.46699141100896' y2='460.53300858899104' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='444.3162338159264' y1='454.1690475583121' x2='429.46699141100896' y2='460.53300858899104' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<circle cx='469.2417478527522' cy='420.7582521472478' r='20.0' stroke='#000000' stroke-width='4.0' fill='#44AAFF' />
+<text x='469.2417478527522' y='420.7582521472478' fill='#000000' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">4</text>
+<line x1='154.24174785275224' y1='105.75825214724776' x2='114.46699141100893' y2='145.53300858899107' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='120.83095244168786' y1='130.68376618407356' x2='114.46699141100893' y2='145.53300858899107' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<line x1='129.31623381592644' y1='139.16904755831214' x2='114.46699141100893' y2='145.53300858899107' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<circle cx='154.24174785275224' cy='105.75825214724776' r='20.0' stroke='#000000' stroke-width='4.0' fill='#44AAFF' />
+<text x='154.24174785275224' y='105.75825214724776' fill='#000000' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">5</text>
+</svg>

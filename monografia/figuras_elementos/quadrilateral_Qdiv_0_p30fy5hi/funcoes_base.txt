@@ -1,0 +1,7 @@
+Célula: quadrilateral; família: Qdiv; grau Symfem: 0
+Número de funções de base: 4
+
+phi_0 = (0, 1 - y)
+phi_1 = (x - 1, 0)
+phi_2 = (-x, 0)
+phi_3 = (0, y)

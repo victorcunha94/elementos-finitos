@@ -1,0 +1,62 @@
+<svg width='500.0' height='378.12499999999994' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'>
+<!--
+This diagram was created using Symfem
+https://github.com/mscroggs/symfem
+https://doi.org/10.21105/joss.03556 (Scroggs, 2021)
+-->
+
+<line x1='475.0' y1='353.12499999999994' x2='250.0' y2='227.12499999999994' stroke='#AAAAAA' stroke-width='4.0' stroke-linecap='round' />
+<line x1='25.0' y1='317.12499999999994' x2='250.0' y2='227.12499999999994' stroke='#AAAAAA' stroke-width='4.0' stroke-linecap='round' />
+<circle cx='475.0' cy='353.12499999999994' r='20.0' stroke='#DD2299' stroke-width='4.0' fill='#FFFFFF' />
+<text x='475.0' y='353.12499999999994' fill='#DD2299' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">1</text>
+<circle cx='475.0' cy='353.12499999999994' r='20.0' stroke='#DD2299' stroke-width='4.0' fill='#FFFFFF' />
+<text x='475.0' y='353.12499999999994' fill='#DD2299' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">1</text>
+<line x1='25.0' y1='317.12499999999994' x2='475.0' y2='353.12499999999994' stroke='#AAAAAA' stroke-width='4.0' stroke-linecap='round' />
+<path d='M25.0,317.12499999999994 C40.0,311.12499999999994, 55.0,305.12499999999994, 70.0,299.12499999999994' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M70.0,299.12499999999994 C85.0,293.12499999999994, 100.0,287.12499999999994, 115.0,281.12499999999994' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M115.0,281.12499999999994 C130.0,275.12499999999994, 145.0,269.12499999999994, 160.0,263.12499999999994' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.0,263.12499999999994 C175.0,257.12499999999994, 190.0,251.12499999999994, 205.0,245.12499999999994' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,245.12499999999994 C220.0,239.12499999999994, 234.99999999999997,233.12499999999994, 250.0,227.12499999999994' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M115.0,258.69999999999993 C130.0,252.69999999999993, 145.00000000000003,246.69999999999993, 160.00000000000003,240.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.00000000000003,240.69999999999993 C175.00000000000003,234.69999999999993, 190.0,228.69999999999993, 205.0,222.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,222.69999999999993 C220.0,216.69999999999993, 235.0,210.69999999999993, 250.0,204.69999999999996' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,204.69999999999996 C265.0,198.69999999999993, 280.00000000000006,192.69999999999993, 295.00000000000006,186.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,200.27499999999998 C220.00000000000003,194.27499999999992, 235.00000000000003,188.27499999999995, 250.0,182.27499999999995' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,182.27499999999995 C265.00000000000006,176.27499999999995, 280.00000000000006,170.27499999999992, 295.00000000000006,164.27499999999992' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.00000000000006,164.27499999999992 C310.00000000000006,158.27499999999995, 325.00000000000006,152.27499999999992, 340.0,146.27499999999998' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.0,141.85 C310.0,135.85, 325.0,129.84999999999997, 340.0,123.85000000000002' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M340.0,123.85000000000002 C355.0,117.84999999999997, 370.0,111.85, 385.0,105.85' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M385.0,83.42500000000001 C400.00000000000006,77.42499999999995, 415.00000000000006,71.42499999999995, 430.0,65.42500000000001' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M25.0,317.12499999999994 C55.0,297.65, 85.0,278.17499999999995, 115.0,258.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M115.0,258.69999999999993 C145.0,239.22499999999997, 175.0,219.74999999999997, 205.0,200.27499999999998' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,200.27499999999998 C234.99999999999997,180.79999999999998, 265.0,161.325, 295.0,141.85' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.0,141.85 C325.0,122.375, 355.0,102.89999999999995, 385.0,83.42500000000001' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M385.0,83.42500000000001 C415.0,63.950000000000045, 444.99999999999994,44.47500000000002, 475.0,25.0' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M70.0,299.12499999999994 C100.00000000000001,279.65, 130.0,260.17499999999995, 160.00000000000003,240.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M70.0,299.12499999999994 C85.0,285.65, 100.0,272.17499999999995, 115.0,258.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.00000000000003,240.69999999999993 C190.0,221.22499999999994, 220.0,201.74999999999997, 250.0,182.27499999999995' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.00000000000003,240.69999999999993 C175.0,227.22499999999997, 190.0,213.74999999999997, 205.0,200.27499999999998' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,182.27499999999995 C280.0,162.79999999999995, 310.0,143.325, 340.0,123.85000000000002' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,182.27499999999995 C265.0,168.79999999999998, 280.0,155.325, 295.0,141.85' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M340.0,123.85000000000002 C370.0,104.37499999999997, 400.0,84.89999999999998, 430.0,65.42500000000001' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M340.0,123.85000000000002 C355.0,110.37500000000003, 370.0,96.89999999999998, 385.0,83.42500000000001' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M430.0,65.42500000000001 C445.0,51.94999999999999, 459.99999999999994,38.47500000000008, 475.0,25.0' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M115.0,281.12499999999994 C145.00000000000003,261.65, 175.00000000000003,242.17499999999993, 205.0,222.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M115.0,281.12499999999994 C130.0,267.65, 145.0,254.17499999999993, 160.00000000000003,240.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,222.69999999999993 C235.0,203.22499999999994, 265.0,183.74999999999994, 295.00000000000006,164.27499999999992' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,222.69999999999993 C220.0,209.22499999999994, 235.0,195.74999999999994, 250.0,182.27499999999995' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.00000000000006,164.27499999999992 C325.0,144.79999999999998, 355.0,125.32499999999999, 385.0,105.85' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.00000000000006,164.27499999999992 C310.0,150.79999999999998, 325.0,137.325, 340.0,123.85000000000002' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M385.0,105.85 C399.99999999999994,92.375, 415.0,78.89999999999998, 430.0,65.42500000000001' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.0,263.12499999999994 C190.0,243.64999999999995, 220.0,224.17499999999993, 250.0,204.69999999999996' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.0,263.12499999999994 C175.0,249.64999999999992, 190.0,236.17499999999995, 205.0,222.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,204.69999999999996 C280.0,185.22499999999994, 310.0,165.74999999999994, 340.0,146.27499999999998' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,204.69999999999996 C265.0,191.22499999999994, 280.0,177.74999999999997, 295.00000000000006,164.27499999999992' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M340.0,146.27499999999998 C355.0,132.79999999999998, 370.0,119.32499999999999, 385.0,105.85' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,245.12499999999994 C235.00000000000003,225.64999999999992, 265.00000000000006,206.17499999999993, 295.00000000000006,186.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,245.12499999999994 C220.0,231.64999999999992, 235.0,218.17499999999995, 250.0,204.69999999999996' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.00000000000006,186.69999999999993 C310.0,173.22499999999994, 325.0,159.74999999999997, 340.0,146.27499999999998' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,227.12499999999994 C265.0,213.64999999999995, 280.0,200.17499999999993, 295.00000000000006,186.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<circle cx='475.0' cy='353.12499999999994' r='20.0' stroke='#DD2299' stroke-width='4.0' fill='#FFFFFF' />
+<text x='475.0' y='353.12499999999994' fill='#DD2299' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">1</text>
+</svg>

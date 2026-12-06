@@ -1,0 +1,62 @@
+<svg width='500.0' height='454.9999999999999' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'>
+<!--
+This diagram was created using Symfem
+https://github.com/mscroggs/symfem
+https://doi.org/10.21105/joss.03556 (Scroggs, 2021)
+-->
+
+<line x1='475.0' y1='429.9999999999999' x2='250.0' y2='303.9999999999999' stroke='#AAAAAA' stroke-width='4.0' stroke-linecap='round' />
+<line x1='25.0' y1='393.9999999999999' x2='250.0' y2='303.9999999999999' stroke='#44AAFF' stroke-width='4.0' stroke-linecap='round' />
+<circle cx='137.5' cy='348.9999999999999' r='20.0' stroke='#DD2299' stroke-width='4.0' fill='#FFFFFF' />
+<text x='137.5' y='348.9999999999999' fill='#DD2299' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">4</text>
+<circle cx='137.5' cy='348.9999999999999' r='20.0' stroke='#DD2299' stroke-width='4.0' fill='#FFFFFF' />
+<text x='137.5' y='348.9999999999999' fill='#DD2299' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">4</text>
+<line x1='25.0' y1='393.9999999999999' x2='475.0' y2='429.9999999999999' stroke='#AAAAAA' stroke-width='4.0' stroke-linecap='round' />
+<path d='M25.0,393.9999999999999 C40.0,300.4999999999999, 55.0,224.49999999999994, 70.0,165.99999999999994' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M70.0,165.99999999999994 C85.0,107.5, 100.0,66.49999999999994, 115.0,43.0' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M115.0,43.0 C130.0,19.5, 145.0,13.5, 160.0,25.0' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.0,25.0 C175.0,36.5, 190.0,65.50000000000006, 205.0,112.00000000000006' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,112.00000000000006 C220.0,158.50000000000006, 234.99999999999997,222.49999999999977, 250.0,303.9999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M115.0,401.1999999999999 C130.0,325.1999999999999, 145.00000000000003,266.69999999999993, 160.00000000000003,225.69999999999987' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.00000000000003,225.69999999999987 C175.00000000000003,184.69999999999993, 190.0,161.19999999999993, 205.0,155.19999999999987' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,155.19999999999987 C220.0,149.19999999999993, 235.0,160.7, 250.0,189.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,189.69999999999993 C265.0,218.6999999999999, 280.00000000000006,265.19999999999993, 295.00000000000006,329.1999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,408.39999999999986 C220.00000000000003,349.89999999999986, 235.00000000000003,308.8999999999999, 250.0,285.3999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,285.3999999999999 C265.00000000000006,261.9, 280.00000000000006,255.89999999999995, 295.00000000000006,267.3999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.00000000000006,267.3999999999999 C310.00000000000006,278.9, 325.00000000000006,307.9, 340.0,354.39999999999986' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.0,415.5999999999999 C310.0,374.5999999999999, 325.0,351.0999999999999, 340.0,345.0999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M340.0,345.0999999999999 C355.0,339.0999999999999, 370.0,350.59999999999985, 385.0,379.5999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M385.0,422.7999999999999 C400.00000000000006,399.2999999999999, 415.00000000000006,393.29999999999995, 430.0,404.7999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M25.0,393.9999999999999 C55.0,396.39999999999986, 85.0,398.7999999999999, 115.0,401.1999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M115.0,401.1999999999999 C145.0,403.5999999999999, 175.0,405.9999999999999, 205.0,408.39999999999986' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,408.39999999999986 C234.99999999999997,410.7999999999999, 265.0,413.1999999999999, 295.0,415.5999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.0,415.5999999999999 C325.0,417.9999999999999, 355.0,420.39999999999986, 385.0,422.7999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M385.0,422.7999999999999 C415.0,425.1999999999999, 444.99999999999994,427.5999999999999, 475.0,429.9999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M70.0,165.99999999999994 C100.00000000000001,185.89999999999992, 130.0,205.79999999999987, 160.00000000000003,225.69999999999987' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M70.0,165.99999999999994 C85.0,244.39999999999995, 100.0,322.7999999999999, 115.0,401.1999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.00000000000003,225.69999999999987 C190.0,245.59999999999988, 220.0,265.4999999999999, 250.0,285.3999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.00000000000003,225.69999999999987 C175.0,286.5999999999999, 190.0,347.4999999999999, 205.0,408.39999999999986' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,285.3999999999999 C280.0,305.2999999999999, 310.0,325.1999999999999, 340.0,345.0999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,285.3999999999999 C265.0,328.79999999999984, 280.0,372.1999999999999, 295.0,415.5999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M340.0,345.0999999999999 C370.0,364.9999999999999, 400.0,384.8999999999999, 430.0,404.7999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M340.0,345.0999999999999 C355.0,370.9999999999999, 370.0,396.89999999999986, 385.0,422.7999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M430.0,404.7999999999999 C445.0,413.1999999999999, 459.99999999999994,421.5999999999999, 475.0,429.9999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M115.0,43.0 C145.00000000000003,80.39999999999998, 175.00000000000003,117.79999999999984, 205.0,155.19999999999987' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M115.0,43.0 C130.0,103.89999999999998, 145.0,164.7999999999999, 160.00000000000003,225.69999999999987' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,155.19999999999987 C235.0,192.59999999999982, 265.0,229.99999999999994, 295.00000000000006,267.3999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,155.19999999999987 C220.0,198.59999999999988, 235.0,241.99999999999991, 250.0,285.3999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.00000000000006,267.3999999999999 C325.0,304.79999999999995, 355.0,342.19999999999993, 385.0,379.5999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.00000000000006,267.3999999999999 C310.0,293.2999999999999, 325.0,319.1999999999999, 340.0,345.0999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M385.0,379.5999999999999 C399.99999999999994,387.99999999999983, 415.0,396.3999999999999, 430.0,404.7999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.0,25.0 C190.0,79.89999999999992, 220.0,134.79999999999995, 250.0,189.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M160.0,25.0 C175.0,68.39999999999998, 190.0,111.7999999999999, 205.0,155.19999999999987' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,189.69999999999993 C280.0,244.59999999999988, 310.0,299.4999999999999, 340.0,354.39999999999986' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,189.69999999999993 C265.0,215.5999999999999, 280.0,241.49999999999991, 295.00000000000006,267.3999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M340.0,354.39999999999986 C355.0,362.79999999999984, 370.0,371.1999999999999, 385.0,379.5999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,112.00000000000006 C235.00000000000003,184.40000000000012, 265.00000000000006,256.79999999999995, 295.00000000000006,329.1999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M205.0,112.00000000000006 C220.0,137.90000000000003, 235.0,163.7999999999999, 250.0,189.69999999999993' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M295.00000000000006,329.1999999999999 C310.0,337.59999999999985, 325.0,345.99999999999983, 340.0,354.39999999999986' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<path d='M250.0,303.9999999999999 C265.0,312.39999999999975, 280.0,320.79999999999984, 295.00000000000006,329.1999999999999' stroke='#FF8800' stroke-width='4.0' stroke-linecap='round'  fill='none' />
+<circle cx='137.5' cy='348.9999999999999' r='20.0' stroke='#DD2299' stroke-width='4.0' fill='#FFFFFF' />
+<text x='137.5' y='348.9999999999999' fill='#DD2299' font-size='25' style="text-anchor:middle;dominant-baseline:middle;font-family:'Varela Round',sans-serif">4</text>
+</svg>

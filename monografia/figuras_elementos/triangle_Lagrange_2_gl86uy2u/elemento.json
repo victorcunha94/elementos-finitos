@@ -1,0 +1,13 @@
+{
+  "celula": "triangle",
+  "familia": "Lagrange",
+  "grau_symfem": 2,
+  "variante": null,
+  "numero_funcoes": 6,
+  "symfem": "2025.12.0",
+  "formatos": [
+    "pdf",
+    "png",
+    "svg"
+  ]
+}

@@ -1,2 +1,13 @@
-\section{Discussão e limitações}\label{sec:discussao}
-\preencher{relacionar os resultados à teoria, responder às perguntas de pesquisa e separar efeitos da malha, das normas, do passo de tempo e do acoplamento. Evidência numérica em malhas finitas não substitui uma demonstração de estabilidade uniforme. Distinguir estabilidade inf-sup, estabilidade temporal e convergência de Newton.}
+\section{Discussão e limites}\label{sec:discussao}
+A ausência de núcleo de pressão e a pequena variação das constantes
+são evidências numéricas de estabilidade para a família estudada.
+Cinco malhas não constituem uma prova de limite uniforme quando
+$h\to0$. As magnitudes pequenas estão associadas ao domínio e às
+normas adotadas, não à presença de temperatura.
+
+O teste de Brezzi depende de $b$, dos espaços, dos contornos e das
+normas. Com essas escolhas fixas, variar apenas $\mu/K$ modifica
+$H$ e pode modificar $\gamma_h$ e $\alpha_h$, mas não $\beta_h$.
+Essa distinção será essencial ao estudar a realimentação térmica.
+O presente experimento não avalia estabilidade temporal nem
+convergência de uma iteração não linear.

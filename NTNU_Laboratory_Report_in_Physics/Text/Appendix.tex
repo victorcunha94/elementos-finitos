@@ -1,5 +1,21 @@
 \appendix
-\section{Detalhes para reprodução}\label{sec:apendice}
-\preencher{registrar comandos de execução, localização dos códigos e dados, parâmetros completos e derivações auxiliares.}
-% Para incluir código sem shell-escape:
-% \lstinputlisting[language=Python]{Code/Python/experimento.py}
+\section{Reprodução e roteiro de leitura}\label{sec:apendice}
+Ative o ambiente Conda \texttt{firedrake}. Na pasta
+\texttt{monografia/ASCoT\_Firedrake}, execute:
+\begin{lstlisting}[language=bash]
+bash run.sh demo/analise_darcy.py
+\end{lstlisting}
+Cada execução salva uma pasta própria dentro de
+\texttt{resultados\_analise}.
+O arquivo \texttt{resumo.csv} registra constantes e erros;
+\texttt{matrizes\_N4.npz} permite refazer as operações algébricas.
+A validação é serial, com matrizes densas e malhas pequenas.
+
+Para acompanhar a dedução: Ausas \cite{Ausas2026},
+Seções~10.2.1--10.4 (páginas impressas 104--110;
+páginas 110--116 do PDF); Brezzi--Fortin \cite{BrezziFortin1991},
+Seção~II.3.2 (páginas impressas 75--77; páginas 84--86 do PDF);
+e Boffi--Brezzi--Fortin \cite{BoffiBrezziFortin2013},
+Seção~3.4.3 (páginas impressas 164--166; páginas 178--180 do PDF).
+Neste relatório, $\beta_h$ designa a constante de $b$ e $\gamma_h$
+a constante global; a apostila usa outra escolha de letras.

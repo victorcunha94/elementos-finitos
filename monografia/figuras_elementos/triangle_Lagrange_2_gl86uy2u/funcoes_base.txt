@@ -1,0 +1,9 @@
+Célula: triangle; família: Lagrange; grau Symfem: 2
+Número de funções de base: 6
+
+phi_0 = 2*x**2 + 4*x*y - 3*x + 2*y**2 - 3*y + 1
+phi_1 = 2*x**2 - x
+phi_2 = 2*y**2 - y
+phi_3 = -4*x**2 - 4*x*y + 4*x
+phi_4 = -4*x*y - 4*y**2 + 4*y
+phi_5 = 4*x*y

@@ -1,0 +1,21 @@
+{
+  "celula": "prism",
+  "familia": "discontinuous Lagrange",
+  "grau_symfem": 1,
+  "variante": null,
+  "numero_funcoes": 6,
+  "symfem": "2025.12.0",
+  "formatos": [
+    "pdf",
+    "png",
+    "svg"
+  ],
+  "avisos": [
+    "phi_0: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.",
+    "phi_1: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.",
+    "phi_2: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.",
+    "phi_3: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.",
+    "phi_4: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.",
+    "phi_5: gráfico escalar 3D não suportado pelo Symfem; expressão preservada."
+  ]
+}

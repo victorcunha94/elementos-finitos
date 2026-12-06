@@ -1,0 +1,294 @@
+\clearpage
+\onecolumn
+\section*{Pranchas de resultados para o estudo e o pôster}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.27\textheight,keepaspectratio]{Images/02_espectro.pdf}
+\caption{Dois espectros distintos: teste de Brezzi à esquerda e operador completo à direita. O segundo usa escala simétrica logarítmica. Autovalores negativos são esperados no sistema misto.}\label{fig:espectros}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.32\textheight,keepaspectratio]{Images/03_constantes.pdf}
+\caption{Constantes sob refinamento. O tamanho $h$ diminui para a direita. As escalas verticais são distintas: $\beta_h$ mede o par, $\gamma_h$ o operador completo e $\alpha_h$ a coercividade no núcleo.}\label{fig:darcy-constantes}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.32\textheight,keepaspectratio]{Images/04_modos_pressao.pdf}
+\caption{Os dois primeiros modos de pressão do teste de Brezzi, em $N=4$, com norma $L^2=1$ e escala de cores comum. São autovetores globais, não a solução de pressão nem funções de base locais.}\label{fig:modos}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.32\textheight,keepaspectratio]{Images/05_pressao_faixas_N4.pdf}
+\caption{Malha $N=4$: pressão exata, pressão DG0 e erro pontual. As pressões usam intervalos comuns; o erro possui escala própria. Seu padrão por células é compatível com a aproximação de uma função afim por constantes.}\label{fig:faixas4}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.32\textheight,keepaspectratio]{Images/05_pressao_faixas_N10.pdf}
+\caption{Malha $N=10$: a mesma comparação após refinamento. O erro RMS cai de 39,5131 para 15,8053. A escala de pressão é a mesma da figura anterior; a escala do erro muda e está indicada.}\label{fig:pressao-faixas}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.32\textheight,keepaspectratio]{Images/06_pressao_bandas_pb_N4.pdf}
+\caption{Oito faixas alternadas de pressão em $N=4$, com malha sobreposta. Preto e branco identificam intervalos sucessivos, não sinais da pressão.}\label{fig:bandas4}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.32\textheight,keepaspectratio]{Images/06_pressao_bandas_pb_N10.pdf}
+\caption{Faixas em $N=10$, inspiradas nos pressure band-plots de Chapelle--Bathe. As bordas por triângulos resultam da aproximação DG0 sem suavização. Não são, isoladamente, evidência de instabilidade.}\label{fig:pressao-bandas}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=.38\textwidth,height=.25\textheight,keepaspectratio]{Images/rt0_graus.pdf}\hfill
+\includegraphics[width=.38\textwidth,height=.25\textheight,keepaspectratio]{Images/dg0_graus.pdf}
+\caption{Elementos de referência: RT0 à esquerda, com três momentos de fluxo normal nas arestas; DG0 à direita, com um grau de liberdade por célula. Orientações e numeração seguem o Symfem.}\label{fig:rt-dofs}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.31\textwidth]{Images/rt_base_0.pdf}\hfill
+\includegraphics[width=.31\textwidth]{Images/rt_base_1.pdf}\hfill
+\includegraphics[width=.31\textwidth]{Images/rt_base_2.pdf}\hfill
+\caption{Três funções de base vetoriais de RT0 no triângulo de referência, geradas pelo Symfem. As setas laranjas representam os campos; os marcadores destacam o grau de liberdade associado. Sinais e normalizações podem diferir do Firedrake.}\label{fig:basesrt}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=.23\textheight,keepaspectratio]{Images/dg0_base.pdf}
+\caption{Função de base escalar de DG0: valor constante igual a um no elemento de referência. A representação em altura ilustra o valor da função, não uma geometria tridimensional do domínio de Darcy.}\label{fig:basedg}
+\end{figure}
+
+\clearpage
+\section*{Comparação dos pares de Darcy}
+\begin{table}[H]
+\centering
+\caption{Previsões numéricas da condição inf-sup. Diagramas dos espaços locais
+no triângulo, gerados com Symfem. Valores de $\beta_h$ multiplicados por $10^3$;
+$n_0$ é a dimensão do núcleo de pressão em $N=10$.}
+\label{tab:pares-darcy}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccrrrl}
+\toprule
+Par & Velocidade & Pressão & $10^3\beta_2$ & $10^3\beta_{10}$ & $n_0$ & Previsão\\
+\midrule
+RT1--DG0 & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_rt0.pdf}} & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_dg0.pdf}} & 2,34309 & 2,34255 & 0 & Favorável \\[8pt]
+RT2--DG1 & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_rt1.pdf}} & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_dg1.pdf}} & 2,34270 & 2,34251 & 0 & Favorável \\[8pt]
+BDM1--DG0 & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_bdm1.pdf}} & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_dg0.pdf}} & 2,38252 & 2,34411 & 0 & Favorável \\[8pt]
+\shortstack[l]{Taylor--Hood\\CG2--CG1} & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_p2.pdf}} & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_p1.pdf}} & 2,35078 & 2,34258 & 0 & Favorável \\[8pt]
+CG1--DG0 & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_p1.pdf}} & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_dg0.pdf}} & 1,78950 & 0,37488 & 0 & Decaimento \\[8pt]
+CG1--CG1 & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_p1.pdf}} & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_p1.pdf}} & 0 & 0 & 2 & Núcleo \\[8pt]
+RT1--DG1 & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_rt0.pdf}} & \raisebox{-.5\height}{\includegraphics[width=1.35cm,height=1.2cm,keepaspectratio]{Images/quadro_dg1.pdf}} & 0 & 0 & 400 & Núcleo \\[8pt]
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{minipage}{.95\textwidth}\footnotesize
+\textbf{Leitura dos diagramas.} CG1 e CG2 vetoriais usam os diagramas escalares
+$P_1$ e $P_2$ com \textbf{dois graus de liberdade por ponto}, um por componente.
+Nos espaços RT e BDM, os graus são momentos: nas arestas, da componente normal;
+RT2 também possui momentos interiores. Marcadores e numeração seguem Symfem,
+não necessariamente a base interna do Firedrake. Os graus DG são locais à célula,
+sem compartilhamento. RT1 e RT2 seguem a convenção Firedrake e correspondem
+às ordens clássicas RT0 e RT1.
+
+\textbf{Interpretação.} Favorável: sem decaimento significativo nas cinco malhas
+investigadas. Decaimento: tendência de perda da condição uniforme. Núcleo:
+$\beta_h=0$ por modos de pressão invisíveis à divergência. Não se atribui prova
+analítica aos resultados. A coercividade no núcleo não foi testada nesta comparação.
+\end{minipage}
+\end{table}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.81\textheight,width=.85\textwidth,keepaspectratio]{Images/01_comparacao_inf_sup_vertical.pdf}
+\caption{Comparação dos sete pares, com as mesmas normas e condições de contorno.
+O refinamento avança para a direita. O eixo vertical linear inclui os zeros reais;
+as curvas favoráveis quase coincidem e os dois pares com núcleo se sobrepõem em
+zero. Formato vertical para composição do pôster.}\label{fig:comparacao-pares}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.81\textheight,width=.85\textwidth,keepaspectratio]{Images/02_comparacao_reduzida_vertical.pdf}
+\caption{Menor constante positiva após excluir o núcleo. CG1--CG1 e RT1--DG1
+podem aparentar bom comportamento nesta figura, apesar de terem $\beta_h=0$.
+Este diagnóstico não substitui a constante do espaço completo.}\label{fig:comparacao-reduzida}
+\end{figure}
+
+\clearpage
+\section*{Matrizes dos sete pares: figuras independentes}
+Todas as matrizes usam $N=4$, graus livres e o mesmo contorno.
+Os eixos são índices algébricos, não coordenadas espaciais. A posição dos pontos
+é dependente da ordenação e da base. Entradas com módulo menor ou igual a
+$10^{-12}$ não são exibidas. A contagem de pontos não é uma medida de posto.
+Cada figura está disponível em arquivo PDF e PNG próprio.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT1_DG0_J.pdf}
+\caption{RT1--DG0: Operador físico $J=\left[\begin{smallmatrix}H&-D^T\\-D&0\end{smallmatrix}\right]$. As linhas vermelhas separam velocidade e pressão; o bloco inferior direito é nulo.}\label{fig:matrizes}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT1_DG0_Mv.pdf}
+\caption{RT1--DG0: Matriz de Gram $M_V$ da norma $H(\mathrm{div})$. Inclui massa e divergência; não é apenas o bloco físico $H$.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT1_DG0_D.pdf}
+\caption{RT1--DG0: Matriz $D$ da divergência: linhas de pressão e colunas de velocidade. Dependências lineares podem existir mesmo sem linhas nulas visíveis.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT1_DG0_Mq.pdf}
+\caption{RT1--DG0: Matriz de Gram $M_Q$ da norma $L^2$ da pressão. Em DG o acoplamento é local à célula; em CG há compartilhamento entre células. A aparência depende da base.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT2_DG1_J.pdf}
+\caption{RT2--DG1: Operador físico $J=\left[\begin{smallmatrix}H&-D^T\\-D&0\end{smallmatrix}\right]$. As linhas vermelhas separam velocidade e pressão; o bloco inferior direito é nulo.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT2_DG1_Mv.pdf}
+\caption{RT2--DG1: Matriz de Gram $M_V$ da norma $H(\mathrm{div})$. Inclui massa e divergência; não é apenas o bloco físico $H$.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT2_DG1_D.pdf}
+\caption{RT2--DG1: Matriz $D$ da divergência: linhas de pressão e colunas de velocidade. Dependências lineares podem existir mesmo sem linhas nulas visíveis.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT2_DG1_Mq.pdf}
+\caption{RT2--DG1: Matriz de Gram $M_Q$ da norma $L^2$ da pressão. Em DG o acoplamento é local à célula; em CG há compartilhamento entre células. A aparência depende da base.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/BDM1_DG0_J.pdf}
+\caption{BDM1--DG0: Operador físico $J=\left[\begin{smallmatrix}H&-D^T\\-D&0\end{smallmatrix}\right]$. As linhas vermelhas separam velocidade e pressão; o bloco inferior direito é nulo.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/BDM1_DG0_Mv.pdf}
+\caption{BDM1--DG0: Matriz de Gram $M_V$ da norma $H(\mathrm{div})$. Inclui massa e divergência; não é apenas o bloco físico $H$.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/BDM1_DG0_D.pdf}
+\caption{BDM1--DG0: Matriz $D$ da divergência: linhas de pressão e colunas de velocidade. Dependências lineares podem existir mesmo sem linhas nulas visíveis.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/BDM1_DG0_Mq.pdf}
+\caption{BDM1--DG0: Matriz de Gram $M_Q$ da norma $L^2$ da pressão. Em DG o acoplamento é local à célula; em CG há compartilhamento entre células. A aparência depende da base.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG2_CG1_J.pdf}
+\caption{Taylor--Hood CG2--CG1: Operador físico $J=\left[\begin{smallmatrix}H&-D^T\\-D&0\end{smallmatrix}\right]$. As linhas vermelhas separam velocidade e pressão; o bloco inferior direito é nulo.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG2_CG1_Mv.pdf}
+\caption{Taylor--Hood CG2--CG1: Matriz de Gram $M_V$ da norma $H(\mathrm{div})$. Inclui massa e divergência; não é apenas o bloco físico $H$.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG2_CG1_D.pdf}
+\caption{Taylor--Hood CG2--CG1: Matriz $D$ da divergência: linhas de pressão e colunas de velocidade. Dependências lineares podem existir mesmo sem linhas nulas visíveis.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG2_CG1_Mq.pdf}
+\caption{Taylor--Hood CG2--CG1: Matriz de Gram $M_Q$ da norma $L^2$ da pressão. Em DG o acoplamento é local à célula; em CG há compartilhamento entre células. A aparência depende da base.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG1_CG1_J.pdf}
+\caption{CG1--CG1: Operador físico $J=\left[\begin{smallmatrix}H&-D^T\\-D&0\end{smallmatrix}\right]$. As linhas vermelhas separam velocidade e pressão; o bloco inferior direito é nulo.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG1_CG1_Mv.pdf}
+\caption{CG1--CG1: Matriz de Gram $M_V$ da norma $H(\mathrm{div})$. Inclui massa e divergência; não é apenas o bloco físico $H$.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG1_CG1_D.pdf}
+\caption{CG1--CG1: Matriz $D$ da divergência: linhas de pressão e colunas de velocidade. Dependências lineares podem existir mesmo sem linhas nulas visíveis.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG1_CG1_Mq.pdf}
+\caption{CG1--CG1: Matriz de Gram $M_Q$ da norma $L^2$ da pressão. Em DG o acoplamento é local à célula; em CG há compartilhamento entre células. A aparência depende da base.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG1_DG0_J.pdf}
+\caption{CG1--DG0: Operador físico $J=\left[\begin{smallmatrix}H&-D^T\\-D&0\end{smallmatrix}\right]$. As linhas vermelhas separam velocidade e pressão; o bloco inferior direito é nulo.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG1_DG0_Mv.pdf}
+\caption{CG1--DG0: Matriz de Gram $M_V$ da norma $H(\mathrm{div})$. Inclui massa e divergência; não é apenas o bloco físico $H$.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG1_DG0_D.pdf}
+\caption{CG1--DG0: Matriz $D$ da divergência: linhas de pressão e colunas de velocidade. Dependências lineares podem existir mesmo sem linhas nulas visíveis.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/CG1_DG0_Mq.pdf}
+\caption{CG1--DG0: Matriz de Gram $M_Q$ da norma $L^2$ da pressão. Em DG o acoplamento é local à célula; em CG há compartilhamento entre células. A aparência depende da base.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT1_DG1_J.pdf}
+\caption{RT1--DG1: Operador físico $J=\left[\begin{smallmatrix}H&-D^T\\-D&0\end{smallmatrix}\right]$. As linhas vermelhas separam velocidade e pressão; o bloco inferior direito é nulo.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT1_DG1_Mv.pdf}
+\caption{RT1--DG1: Matriz de Gram $M_V$ da norma $H(\mathrm{div})$. Inclui massa e divergência; não é apenas o bloco físico $H$.}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT1_DG1_D.pdf}
+\caption{RT1--DG1: Matriz $D$ da divergência: linhas de pressão e colunas de velocidade. Dependências lineares podem existir mesmo sem linhas nulas visíveis.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,width=.8\textwidth,keepaspectratio]{Images/matrizes_pares/RT1_DG1_Mq.pdf}
+\caption{RT1--DG1: Matriz de Gram $M_Q$ da norma $L^2$ da pressão. Em DG o acoplamento é local à célula; em CG há compartilhamento entre células. A aparência depende da base.}
+\end{figure}

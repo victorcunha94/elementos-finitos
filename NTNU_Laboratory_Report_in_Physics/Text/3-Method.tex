@@ -1,12 +1,39 @@
 \section{Metodologia numérica}\label{sec:metodo}
-\subsection{Implementação e verificação}
-\preencher{descrever Firedrake e ASCoT, versões, montagem das matrizes, tratamento das condições de contorno e verificações independentes.}
-\subsection{Sequência de experimentos}
+O programa \texttt{demo/analise\_darcy.py}, no ASCoT Firedrake,
+usa malhas triangulares $N\times N$, com
+$N\in\{2,4,6,8,10\}$ e diagonal \texttt{right}.
+As dimensões, propriedades e tipos de contorno são os do bloco Darcy
+fornecido; as malhas foram reduzidas para tornar a álgebra densa didática
+viável. Não se trata de reproduzir o estudo térmico do programa de origem.
+A análise é serial e segue o refinamento proposto como teste numérico
+por Chapelle--Bathe \cite{ChapelleBathe1993}.
+
+A montagem e a verificação seguem quatro passos:
 \begin{enumerate}
-\item Estudar o teste espectral no problema misto preparatório.
-\item Implementar e verificar Darcy linear isolado.
-\item Acrescentar o transporte térmico sem realimentação sobre Darcy.
-\item Introduzir um acoplamento controlado e comparar com a referência.
+\item Montar $J$ e $M$ e retirar os graus de liberdade de fluxo normal
+prescrito. As matrizes espectrais descrevem perturbações homogêneas,
+mesmo quando o fluxo físico imposto é não nulo.
+\item Extrair $H,D,M_V,M_Q$; resolver \eqref{eq:espectral} e calcular
+$\beta_h$, $\gamma_h$ e $\alpha_h$. O limiar para classificar
+$\lambda=\beta_h^2$ como zero é $10^{-12}$.
+O padrão $10^{-5}$ do demo anterior seria inadequado para a escala
+geométrica deste problema.
+\item Conferir $\beta_h$ por SVD ponderada, pelo lápis
+\eqref{eq:ascot} resolvido com QZ e pelo ASCoT, além dos resíduos
+espectrais. Conferir $\gamma_h$ por SVD e $\alpha_h$ no núcleo
+numérico de $D$.
+\item Resolver também o problema físico com fluxo imposto e comparar
+com $\boldsymbol u=(1,0)$ e $p=L_x-x$. Verificar divergência,
+fluxos de fronteira e a projeção de $p$ em DG0.
 \end{enumerate}
-\subsection{Parâmetros e critérios de comparação}
-\preencher{registrar malhas, propriedades, parâmetros de acoplamento, passo de tempo quando aplicável, normas, tolerâncias e tratamento dos autovalores nulos.}
+Na chamada de comparação, o ASCoT usa o mesmo limiar $10^{-12}$ e
+LAPACK; as configurações são restauradas ao final. Seus autovalores
+artificiais de contorno, iguais a um, não alteram o mínimo neste caso.
+Eles são ausentes das matrizes livres analisadas pelo novo demo.
+
+O erro de pressão é medido por
+$E_p=\|p-p_h\|_0/\sqrt{|\Omega|}$.
+Para a solução afim e esses triângulos, a projeção DG0 fornece a
+referência independente $E_p=L_x/(N\sqrt{18})$.
+O programa exporta tabelas CSV, matrizes e modos em NPZ e quatro
+figuras em PNG/PDF: matrizes, espectros, constantes e modos de pressão.

@@ -1,0 +1,6 @@
+phi_0: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.
+phi_1: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.
+phi_2: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.
+phi_3: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.
+phi_4: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.
+phi_5: gráfico escalar 3D não suportado pelo Symfem; expressão preservada.

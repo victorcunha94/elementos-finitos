@@ -1,0 +1,9 @@
+Célula: prism; família: discontinuous Lagrange; grau Symfem: 1
+Número de funções de base: 6
+
+phi_0 = x*z - x + y*z - y - z + 1
+phi_1 = -x*z + x
+phi_2 = -y*z + y
+phi_3 = -x*z - y*z + z
+phi_4 = x*z
+phi_5 = y*z

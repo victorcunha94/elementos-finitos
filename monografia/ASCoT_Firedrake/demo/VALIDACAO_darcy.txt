@@ -1,0 +1,50 @@
+
+Number of elements passing the Darcy inf-sup test: 47
+These are:
+Mixed<Vector<2 x CG2(None,?)>, CG1(None,?)>
+Mixed<Vector<2 x CG3(None,?)>, CG1(None,?)>
+Mixed<Vector<2 x CG3(None,?)>, CG2(None,?)>
+Mixed<Vector<2 x CG4(None,?)>, CG1(None,?)>
+Mixed<Vector<2 x CG4(None,?)>, CG2(None,?)>
+Mixed<Vector<2 x CG4(None,?)>, CG3(None,?)>
+Mixed<Vector<2 x CG2(None,?)>, DG0(None,?)>
+Mixed<Vector<2 x CG2(None,?)>, DG1(None,?)>
+Mixed<Vector<2 x CG3(None,?)>, DG0(None,?)>
+Mixed<Vector<2 x CG3(None,?)>, DG1(None,?)>
+Mixed<Vector<2 x CG3(None,?)>, DG2(None,?)>
+Mixed<Vector<2 x CG4(None,?)>, DG0(None,?)>
+Mixed<Vector<2 x CG4(None,?)>, DG1(None,?)>
+Mixed<Vector<2 x CG4(None,?)>, DG2(None,?)>
+Mixed<Vector<2 x CG4(None,?)>, DG3(None,?)>
+Mixed<RT2(None,?), CG1(None,?)>
+Mixed<RT3(None,?), CG1(None,?)>
+Mixed<RT3(None,?), CG2(None,?)>
+Mixed<RT4(None,?), CG1(None,?)>
+Mixed<RT4(None,?), CG2(None,?)>
+Mixed<RT4(None,?), CG3(None,?)>
+Mixed<RT1(None,?), DG0(None,?)>
+Mixed<RT2(None,?), DG0(None,?)>
+Mixed<RT2(None,?), DG1(None,?)>
+Mixed<RT3(None,?), DG0(None,?)>
+Mixed<RT3(None,?), DG1(None,?)>
+Mixed<RT3(None,?), DG2(None,?)>
+Mixed<RT4(None,?), DG0(None,?)>
+Mixed<RT4(None,?), DG1(None,?)>
+Mixed<RT4(None,?), DG2(None,?)>
+Mixed<RT4(None,?), DG3(None,?)>
+Mixed<BDM2(None,?), CG1(None,?)>
+Mixed<BDM3(None,?), CG1(None,?)>
+Mixed<BDM3(None,?), CG2(None,?)>
+Mixed<BDM4(None,?), CG1(None,?)>
+Mixed<BDM4(None,?), CG2(None,?)>
+Mixed<BDM4(None,?), CG3(None,?)>
+Mixed<BDM1(None,?), DG0(None,?)>
+Mixed<BDM2(None,?), DG0(None,?)>
+Mixed<BDM2(None,?), DG1(None,?)>
+Mixed<BDM3(None,?), DG0(None,?)>
+Mixed<BDM3(None,?), DG1(None,?)>
+Mixed<BDM3(None,?), DG2(None,?)>
+Mixed<BDM4(None,?), DG0(None,?)>
+Mixed<BDM4(None,?), DG1(None,?)>
+Mixed<BDM4(None,?), DG2(None,?)>
+Mixed<BDM4(None,?), DG3(None,?)>
