@@ -1,0 +1,269 @@
+\documentclass[final]{beamer}
+\usetheme{icmc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[size=custom,width=84.1,height=118.9,scale=1.1]{beamerposter}
+\geometry{hmargin=2.3cm}
+\definecolor{icmc_blue}{RGB}{25,65,95}
+\definecolor{aprovado}{RGB}{0,100,75}
+\definecolor{reprovado}{RGB}{175,65,25}
+\newcommand{\ponto}[1]{\par\noindent\textcolor{icmc_blue}{\textbullet}\enspace #1\par}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+% Cabeçalho vetorial: texto e moldura preservam nitidez na impressão.
+\newcommand{\cabecalho}{%
+\begin{tikzpicture}
+\node[draw=icmc_blue,line width=3pt,fill=icmc_blue!6,
+      inner xsep=1cm,inner ysep=1cm,
+      text width=\dimexpr\textwidth-2cm-6pt\relax,align=center] {%
+{\color{icmc_blue}\fontsize{56}{63}\selectfont\bfseries\inserttitle\par}
+\vspace{.7cm}
+{\color{black}\fontsize{28}{34}\selectfont\insertauthor\par}
+\vspace{.4cm}
+{\color{icmc_blue}\fontsize{25}{31}\selectfont\insertinstitute\par}
+};
+\end{tikzpicture}\par\vspace{0.4em}}
+\newcommand{\secao}[1]{\par\vspace{.6cm}{\color{icmc_blue}\bfseries\fontsize{33}{38}\selectfont #1\par}\vspace{.2cm}{\color{icmc_blue}\hrule}\vspace{.35cm}}
+\newcommand{\uu}{\boldsymbol{u}}
+\newcommand{\vv}{\boldsymbol{v}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Estabilidade de pares mistos para Darcy:\\da condição inf-sup ao problema de autovalores}
+% Autoria e instituição preservadas do modelo fornecido.
+\author{Victor Matheus da Cunha Santos}
+\institute{Instituto de Ciências Matemáticas e de Computação (ICMC), Universidade de São Paulo (USP)}
+\begin{document}
+\begin{frame}[t]
+\vspace*{1.5cm}
+{\cabecalho}
+\fontsize{28}{34}\selectfont
+\setlength{\abovedisplayskip}{.45cm}
+\setlength{\belowdisplayskip}{.45cm}
+\setlength{\abovedisplayshortskip}{.3cm}
+\setlength{\belowdisplayshortskip}{.3cm}
+\textbf{Objetivo.} Avaliar numericamente a estabilidade de 48 pares de elementos finitos para o problema misto de Darcy, examinando a coercividade no núcleo ($\alpha_h$) e a condição inf-sup ($\beta_h$). Diante da dificuldade de obter cotas analíticas uniformes, usamos o ASCoT adaptado ao Firedrake para investigar as condições de Brezzi por problemas de autovalores generalizados [1].
+\par\vspace{.6cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{.315\textwidth}
+\secao{1. O problema misto de Darcy}
+No quadrado $\Omega=(0,1)^2$, com $K=\mu=1$:
+\[
+\uu+\nabla p=\boldsymbol f,\quad \operatorname{div}\uu=g,
+\quad p|_{\partial\Omega}=0.
+\]
+Escolhemos $V=H(\operatorname{div};\Omega)$ e $Q=L^2(\Omega)$, com
+\[
+\norm{\vv}_V^2=\norm{\vv}_0^2+\norm{\operatorname{div}\vv}_0^2,
+\quad \norm q_Q=\norm q_0.
+\]
+\ponto{Pressão imposta naturalmente; fluxo normal livre em $V$ e pressão sem restrição de média em $Q$.}
+\[
+ a(\uu,\vv)=(\uu,\vv),\quad b(\vv,q)=(\operatorname{div}\vv,q).
+\]
+Encontrar $(\uu,p)\in V\times Q$ tal que
+\[
+\begin{aligned}
+ a(\uu,\vv)-b(\vv,p)&=F(\vv),\\
+ b(\uu,q)&=G(q),
+\end{aligned}\quad\forall(\vv,q)\in V\times Q,
+\]
+com $F(\vv)=(\boldsymbol f,\vv)$ e $G(q)=(g,q)$.
+
+\secao{2. Boa colocação contínua}
+As formas são contínuas por Cauchy--Schwarz. Seja
+\[
+Z=\{\vv\in V:b(\vv,q)=0\quad\forall q\in Q\}.
+\]
+\textbf{Coercividade no núcleo:}
+\[
+a(\vv,\vv)\geq\alpha\norm{\vv}_V^2\quad(\vv\in Z),\quad\alpha>0.
+\]
+\textbf{Condição inf-sup de Brezzi:}
+\[
+\inf_{q\ne0}\sup_{\vv\ne0}
+\frac{b(\vv,q)}{\norm{\vv}_V\norm q_Q}=\beta>0.
+\]
+\textbf{Para Darcy:} $Z=\ker(\operatorname{div})$, logo
+\[
+a(\vv,\vv)=\norm{\vv}_V^2\quad\text{em }Z,\qquad\alpha=1.
+\]
+Tomando $\vv=-\nabla\phi$, com $-\Delta\phi=q$ e $\phi|_{\partial\Omega}=0$, obtemos
+\[
+b(\vv,q)=\norm q_0^2,\qquad
+\norm{\vv}_V\leq\sqrt{1+C_P^2}\norm q_0,
+\]
+onde $C_P$ é a constante de Poincaré. Logo,
+$\beta\geq(1+C_P^2)^{-1/2}>0$. Pelo teorema de Brezzi, o problema é bem posto [2,3].
+\par\medskip
+No quadrado unitário, a constante exata é [4]
+\[
+\beta=\sqrt{\frac{2\pi^2}{1+2\pi^2}}\approx0{,}975593.
+\]
+
+\secao{3. Estrutura de ponto de sela}
+De acordo com [1], reunimos as incógnitas no espaço produto $W=V\times Q$. Definimos
+\[
+\begin{aligned}
+c((\uu,p),(\vv,q))
+&=a(\uu,\vv)-b(\vv,p)-b(\uu,q),\\
+L((\vv,q))&=F(\vv)-G(q).
+\end{aligned}
+\]
+O problema contínuo assume a forma canônica:
+\[
+c((\uu,p),(\vv,q))=L((\vv,q))
+\quad\forall(\vv,q)\in W.
+\]
+Essa forma é simétrica e reúne o termo de velocidade e os dois termos de acoplamento, sem termo pressão--pressão. A coercividade no núcleo e a condição inf-sup asseguram sua boa colocação.
+\par\medskip
+\textbf{Próximo passo:} restringir o mesmo problema a espaços de elementos finitos e verificar se a estabilidade é preservada.
+
+\secao{4. Problema de ponto de sela discreto}
+Escolhemos $W_h=V_h\times Q_h\subset W$. O método de Galerkin procura $(\uu_h,p_h)\in W_h$ tal que
+\[
+c((\uu_h,p_h),(\vv_h,q_h))=L((\vv_h,q_h))
+\quad\forall(\vv_h,q_h)\in W_h.
+\]
+Nas bases de $V_h$ e $Q_h$,
+\[
+\uu_h=\sum_jU_j\phi_j,\qquad p_h=\sum_kP_k\psi_k.
+\]
+Testando com cada função de base, obtemos
+\[
+\underbrace{\begin{bmatrix}A&-B^T\\-B&0\end{bmatrix}}_{J:\ \text{simétrica e indefinida}}
+\begin{bmatrix}U\\P\end{bmatrix}
+=\begin{bmatrix}F\\-G\end{bmatrix},
+\]
+com $A_{ij}=a(\phi_j,\phi_i)$, $B_{kj}=b(\phi_j,\psi_k)$,
+$F_i=F(\phi_i)$ e $G_k=G(\psi_k)$.
+
+\end{column}
+
+\begin{column}{.315\textwidth}
+\setlength{\abovedisplayskip}{.2cm}\setlength{\belowdisplayskip}{.2cm}
+\secao{5. Condições discretas de Brezzi}
+A boa colocação contínua não se transfere automaticamente a $V_h\times Q_h$. Para aplicar as condições de Brezzi [1], definimos o núcleo discreto
+\[
+Z_h=\{\vv_h\in V_h:b(\vv_h,q_h)=0\quad\forall q_h\in Q_h\}
+\]
+e examinamos as duas constantes em conjunto:
+\[
+\alpha_h=\inf_{\vv_h\in Z_h\setminus\{0\}}
+\frac{a(\vv_h,\vv_h)}{\norm{\vv_h}_V^2}
+,
+\]
+\[
+\beta_h=\inf_{q_h\ne0}\sup_{\vv_h\ne0}
+\frac{b(\vv_h,q_h)}{\norm{\vv_h}_V\norm{q_h}_Q}
+.
+\]
+\ponto{\textbf{Malha fixa:} $\alpha_h,\beta_h>0$ garantem boa colocação discreta. No problema homogêneo, a coercividade no núcleo implica $\uu_h=0$ e a condição inf-sup implica $p_h=0$.}
+\ponto{\textbf{Estabilidade uniforme:} $\alpha_h\geq\alpha_0>0$ e $\beta_h\geq\beta_0>0$, com limites independentes de $h$.}
+\par\medskip
+\textbf{Por que testar os espaços?} Obter esses limites analiticamente para cada par e família de malhas pode ser difícil.
+\ponto{Se $\operatorname{div}V_h\subseteq Q_h$, então $\alpha_h=1$ (núcleo não trivial), mas a condição inf-sup ainda precisa ser verificada.}
+\ponto{Modo espúrio exato: $B^TQ=0$ com $Q\ne0$ implica $\beta_h=0$. Também pode haver perda de estabilidade com constantes positivas em cada malha, mas tendendo a zero ao refinar.}
+
+\secao{6. A escolha do par importa}
+Exemplo de pressão inspirado em [1]:
+\[
+p=\sin(\pi x)\sin(\pi y),\quad\uu=-\nabla p,
+\quad g=2\pi^2p,\quad\boldsymbol f=0.
+\]
+\includegraphics[width=\linewidth]{Figures/pressao_darcy.pdf}
+{\fontsize{24}{29}\selectfont
+Pressão computada, $N=16$: CG1--DG0 apresenta oscilações; RT1--DG0 reproduz o perfil suave. Cores normalizadas separadamente: compare os padrões, não as amplitudes. Erros $L^2$ de pressão: $0{,}833$ e $0{,}0327$, respectivamente.\par}
+\medskip
+São soluções do problema forçado, \textbf{não autovetores de autovalor nulo}. As constantes positivas nas malhas testadas não indicaram modos nulos.
+
+\secao{7. Do problema discreto aos autovalores}
+Partimos de $c(w_h,z_h)=L(z_h)$, do item 4. Para estudar a estabilidade, substituímos a carga por um produto interno multiplicado por um autovalor [1].
+\par\medskip
+\textbf{Caracterização global.} Encontrar $\lambda\in\mathbb R$ e $w_h=(\uu_h,p_h)\ne0$ tais que
+\[
+c(w_h,z_h)=\lambda(w_h,z_h)_W
+\qquad\forall z_h\in W_h,
+\]
+com $(w_h,z_h)_W=(\uu_h,\vv_h)_V+(p_h,q_h)_Q$.
+Na notação matricial do item 4, isso corresponde a $Jz=\lambda Mz$, onde $M$ representa esse produto interno. A constante global é $\gamma_h=\min_i|\lambda_i|$.
+\par\medskip
+\textbf{Condições de Brezzi.} Calculamos separadamente $\alpha_h$ e $\beta_h$ [1].
+\par\medskip
+\textbf{1. Coercividade no núcleo.} Encontrar $\theta\in\mathbb R$ e $\uu_h\in Z_h\setminus\{0\}$ tais que
+\[
+a(\uu_h,\vv_h)=\theta(\uu_h,\vv_h)_V
+\qquad\forall\vv_h\in Z_h.
+\]
+Como uma base de $Z_h$ não está diretamente disponível, usamos a formulação aumentada: encontrar um autovalor finito $\theta$ e $(\uu_h,r_h)\ne(0,0)$ em $V_h\times Q_h$ tais que
+\[
+\begin{aligned}
+a(\uu_h,\vv_h)+b(\vv_h,r_h)+b(\uu_h,q_h)
+=\theta(\uu_h,\vv_h)_V
+\end{aligned}
+\]
+para todo $(\vv_h,q_h)\in W_h$. O teste com $\vv_h=0$ impõe $\uu_h\in Z_h$. Quando $\beta_h>0$, o menor autovalor finito relevante fornece, para este Darcy,
+\[
+\alpha_h=\theta_{\min}.
+\]
+\textbf{2. Condição inf-sup.} Encontrar um autovalor finito $\lambda$ e $(\uu_h,r_h)\ne(0,0)$ em $V_h\times Q_h$ tais que
+\[
+\begin{aligned}
+(\uu_h,\vv_h)_V+b(\vv_h,r_h)+b(\uu_h,q_h)
+=-\lambda(r_h,q_h)_Q
+\end{aligned}
+\]
+para todo $(\vv_h,q_h)\in W_h$. Então
+\[
+\beta_h=\sqrt{\lambda_{\min}}.
+\]
+Um autovalor zero corresponde a um modo espúrio de pressão; a raiz do menor positivo fornece a constante reduzida $\widetilde\beta_h$.
+\par\medskip
+\textbf{No ASCoT:} as formas $a,b$ e os produtos internos definem os testes; a montagem nas bases gera os autoproblemas matriciais.
+\par\smallskip
+\textit{Sinais: $r_h$ adota a convenção oposta à pressão em $c$, conforme os testes de [1].}
+\end{column}
+
+\begin{column}{.315\textwidth}
+\secao{8. Estudos computacionais}
+\textbf{ASCoT adaptado ao Firedrake}: formas $a,b$, normas $H(\operatorname{div})\times L^2$ e testes espectrais descritos em [1]. Malhas triangulares com diagonal à direita, $N=2,4,6,8$ e $h=\sqrt2/N$. Selecionamos os sete pares da Tabela~1, entre 48 famílias testadas.
+
+\par\vspace{.6cm}
+{\color{icmc_blue}\bfseries Seleção de pares e resultados}\par\medskip
+\begingroup
+\centering
+\fontsize{23}{28}\selectfont
+\setlength{\tabcolsep}{8pt}
+\resizebox{\linewidth}{!}{\input{quadro_selecao.tex}}\par
+\endgroup
+\smallskip
+{\fontsize{23}{28}\selectfont
+\textbf{Tabela 1.} Sete dos 48 pares. Valores em $N=8$; decisão conjunta do ASCoT sobre $\beta_h$ e $\alpha_h$. Diagramas DefElement; graus Firedrake (CG vetorial na velocidade).\par}
+
+
+\par\medskip
+\includegraphics[width=\linewidth]{Figures/constantes_beta_h.pdf}
+\par
+\includegraphics[width=\linewidth]{Figures/constantes_alpha_h.pdf}\par
+{\fontsize{24}{29}\selectfont
+Eixos log-log; refinamento para a direita. Linha preta: $\beta$ contínuo; triângulo cinza: referência de inclinação $2$ (comportamento proporcional a $h^2$). Traço cheio: aprovação na heurística do ASCoT para ambas as condições de Brezzi; tracejado: reprovação em pelo menos uma. Curvas próximas se sobrepõem. Graus na convenção Firedrake; RT1 é o RT de menor ordem, e CG na velocidade é vetorial.\par}
+\medskip
+\begin{tikzpicture}
+\node[draw=reprovado,line width=2pt,fill=reprovado!6,
+      inner sep=.4cm,text width=\dimexpr\linewidth-.8cm-4pt\relax,align=left] {%
+{\color{reprovado}\bfseries Principais achados}\par\medskip
+\textbf{Testar apenas $\beta_h$ não basta.} Taylor--Hood (CG2--CG1) e RT2--DG0 mantêm $\beta_h$ quase constante, mas reprovam porque $\alpha_h$ apresenta queda compatível com $h^2$ nas malhas testadas.\par\medskip
+CG1--DG0 apresenta queda de $\beta_h$. Os outros quatro pares da tabela são aprovados em ambas as condições.\par\medskip
+\textbf{11 das 48 famílias aprovadas pelo ASCoT.} Quatro malhas fornecem evidência numérica, não prova de estabilidade uniforme.
+};
+\end{tikzpicture}\par
+
+\secao{9. Referências}
+{\fontsize{23}{28}\selectfont
+[1] M. E. Rognes. \emph{Automated testing of saddle point stability conditions}. Cap.~36, pp.~655--669. Em Logg, Mardal e Wells (eds.), \emph{Automated Solution of Differential Equations by the Finite Element Method}. Versão consultada: Simula.simula.962, 2011.\par\smallskip
+[2] F. Brezzi e M. Fortin. \emph{Mixed and Hybrid Finite Element Methods}. Springer, 1991.\par\smallskip
+[3] R. F. Ausas. \emph{Introduction to the Finite Element Method: Theory and Applications with the Firedrake Platform}. Notas de aula EF2026, 2026.\par\smallskip
+[4] D. N. Arnold e M. E. Rognes. \emph{Stability of Lagrange elements for the mixed Laplacian}. Calcolo 46, 245--260, 2009.\par}
+\end{column}
+\end{columns}
+\end{frame}
+\end{document}

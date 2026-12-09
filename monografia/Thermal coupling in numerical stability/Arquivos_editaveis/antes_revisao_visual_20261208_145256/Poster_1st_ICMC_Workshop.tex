@@ -1,0 +1,245 @@
+\documentclass[final]{beamer}
+\usetheme{icmc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[size=custom,width=84.1,height=118.9,scale=1.1]{beamerposter}
+\geometry{hmargin=2.3cm}
+\definecolor{icmc_blue}{RGB}{25,65,95}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+% Cabeçalho vetorial: texto e moldura preservam nitidez na impressão.
+\newcommand{\cabecalho}{%
+\begin{tikzpicture}
+\node[draw=icmc_blue,line width=3pt,fill=icmc_blue!6,
+      inner xsep=1cm,inner ysep=1cm,
+      text width=\dimexpr\textwidth-2cm-6pt\relax,align=center] {%
+{\color{icmc_blue}\fontsize{56}{63}\selectfont\bfseries\inserttitle\par}
+\vspace{.7cm}
+{\color{black}\fontsize{28}{34}\selectfont\insertauthor\par}
+\vspace{.4cm}
+{\color{icmc_blue}\fontsize{25}{31}\selectfont\insertinstitute\par}
+};
+\end{tikzpicture}\par\vspace{.8cm}}
+\newcommand{\secao}[1]{\par\vspace{.6cm}{\color{icmc_blue}\bfseries\fontsize{33}{38}\selectfont #1\par}\vspace{.2cm}{\color{icmc_blue}\hrule}\vspace{.35cm}}
+\newcommand{\uu}{\boldsymbol{u}}
+\newcommand{\vv}{\boldsymbol{v}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Estabilidade de pares mistos para Darcy:\\da condição inf-sup ao problema de autovalores}
+% Autoria e instituição preservadas do modelo fornecido.
+\author{Victor Matheus da Cunha Santos}
+\institute{Instituto de Ciências Matemáticas e de Computação (ICMC), Universidade de São Paulo (USP)}
+\begin{document}
+\begin{frame}[t]
+\vspace*{1.5cm}
+{\cabecalho}
+\fontsize{28}{34}\selectfont
+\textbf{Objetivo.} Examinar a estabilidade de pares velocidade--pressão para Darcy por meio das condições de Brezzi e de problemas de autovalores, seguindo o desenvolvimento do capítulo 36 de Rognes [1].
+\par\vspace{.6cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{.315\textwidth}
+\secao{1. O problema misto de Darcy}
+No quadrado $\Omega=(0,1)^2$, com $K=\mu=1$:
+\[
+\uu+\nabla p=\boldsymbol f,\quad \operatorname{div}\uu=g,
+\quad p|_{\partial\Omega}=0.
+\]
+Escolhemos $V=H(\operatorname{div};\Omega)$ e $Q=L^2(\Omega)$, com
+\[
+\norm{\vv}_V^2=\norm{\vv}_0^2+\norm{\operatorname{div}\vv}_0^2,
+\quad \norm q_Q=\norm q_0.
+\]
+A pressão é imposta naturalmente; não se restringe o fluxo normal em $V$, nem a média de $Q$.
+\[
+ a(\uu,\vv)=(\uu,\vv),\quad b(\vv,q)=(\operatorname{div}\vv,q).
+\]
+Encontrar $(\uu,p)\in V\times Q$ tal que
+\[
+\begin{aligned}
+ a(\uu,\vv)-b(\vv,p)&=F(\vv),\\
+ b(\uu,q)&=G(q),
+\end{aligned}\quad\forall(\vv,q)\in V\times Q,
+\]
+com $F(\vv)=(\boldsymbol f,\vv)$ e $G(q)=(g,q)$.
+
+\secao{2. H1 e H2: boa colocação}
+As formas são contínuas por Cauchy--Schwarz. Seja
+\[
+Z=\{\vv\in V:b(\vv,q)=0\quad\forall q\in Q\}.
+\]
+\textbf{H1 --- Coercividade no núcleo:}
+\[
+a(\vv,\vv)\geq\alpha\norm{\vv}_V^2\quad(\vv\in Z),\quad\alpha>0.
+\]
+\textbf{H2 --- Condição inf-sup de Brezzi:}
+\[
+\inf_{q\ne0}\sup_{\vv\ne0}
+\frac{b(\vv,q)}{\norm{\vv}_V\norm q_Q}=\beta>0.
+\]
+\textbf{Para Darcy:} $Z=\ker(\operatorname{div})$, logo
+\[
+a(\vv,\vv)=\norm{\vv}_V^2\quad\text{em }Z,\qquad\alpha=1.
+\]
+Dado $q$, resolvemos $-\Delta\phi=q$, $\phi|_{\partial\Omega}=0$, e tomamos $\vv=-\nabla\phi$. Então
+\[
+b(\vv,q)=\norm q_0^2,\quad
+\norm{\vv}_V\leq\sqrt{1+C_P^2}\norm q_0,
+\]
+portanto $\beta\geq(1+C_P^2)^{-1/2}>0$, onde $C_P$ é a constante de Poincaré.
+Pelo teorema de Brezzi [2,3], existe solução única, que depende continuamente dos dados. No quadrado unitário [4],
+\[\beta=\sqrt{\frac{2\pi^2}{1+2\pi^2}}\approx0{,}975593.\]
+
+\secao{3. Estrutura de ponto de sela}
+A solução é um ponto estacionário do funcional
+\[
+\mathcal L(\uu,p)=\tfrac12a(\uu,\uu)-F(\uu)
+-b(\uu,p)+G(p).
+\]
+A velocidade minimiza a energia sob a restrição de conservação; a pressão é o multiplicador de Lagrange. Nas bases discretas:
+\[
+\underbrace{\begin{bmatrix}A&-B^T\\-B&0\end{bmatrix}}_{\text{simétrica e indefinida}}
+\begin{bmatrix}U\\P\end{bmatrix}
+=\begin{bmatrix}F\\-G\end{bmatrix}.
+\]
+Aqui $A_{ij}=a(\phi_j,\phi_i)$ e $B_{kj}=b(\phi_j,\psi_k)$.
+
+\secao{4. Boa colocação discreta}
+Para $V_h\subset V$ e $Q_h\subset Q$, definimos
+\[
+ Z_h=\{\vv_h\in V_h:b(\vv_h,q_h)=0\quad\forall q_h\in Q_h\}.
+\]
+A constante de H1 é
+\[
+\alpha_h=\inf_{\vv_h\in Z_h\setminus\{0\}}
+\frac{a(\vv_h,\vv_h)}{\norm{\vv_h}_V^2}.
+\]
+H1 e H2 discretas, com $\alpha_h,\beta_h>0$, garantem unicidade: no problema homogêneo,
+\[
+\uu_h\in Z_h\ \Longrightarrow\ a(\uu_h,\uu_h)=0
+\ \Longrightarrow\ \uu_h=0;
+\]
+H2 implica então $p_h=0$. Como o sistema é quadrado e finito, ele é invertível.
+\par\medskip
+\textbf{Estabilidade uniforme exige mais:}
+$\alpha_h\geq\alpha_0>0$ e $\beta_h\geq\beta_0>0$, com limites independentes de $h$.
+\par\vspace{.6cm}
+{\color{icmc_blue}\bfseries Simetria do operador de Darcy}\par\medskip
+\hspace*{.1\linewidth}\includegraphics[width=.38\linewidth]{Figures/operador_J_CG1-DG0.pdf}\hspace{.02\linewidth}
+\includegraphics[width=.38\linewidth]{Figures/operador_J_RT1-DG0.pdf}\par
+{\fontsize{23}{28}\selectfont
+Operadores $J=\left[\begin{smallmatrix}A&-B^T\\-B&0\end{smallmatrix}\right]$ em $N=4$. Pontos: $|J_{ij}|>10^{-12}$; linhas vermelhas separam velocidade e pressão. O padrão evidencia a simetria e o bloco nulo da pressão. A estabilidade é avaliada pelos autovalores.\par}
+
+\end{column}
+
+\begin{column}{.315\textwidth}
+\secao{5. Por que testar os espaços?}
+A condição contínua não se transfere automaticamente aos subespaços. Precisamos estudar
+\[
+\beta_h=\inf_{q_h\ne0}\sup_{\vv_h\ne0}
+\frac{b(\vv_h,q_h)}{\norm{\vv_h}_V\norm{q_h}_Q}.
+\]
+Estimar esse número analiticamente para cada par e família de malhas pode ser difícil.
+\par\medskip
+Se $\operatorname{div}V_h\subseteq Q_h$, então $Z_h\subseteq Z$ e $\alpha_h=1$ (núcleo não trivial). Essa inclusão, porém, \textbf{não garante H2}.
+\par\medskip
+Um modo espúrio exato satisfaz $q_h\ne0$ e $B^TQ=0$, resultando em $\beta_h=0$. Também pode haver perda de estabilidade com $\beta_h>0$ em cada malha, mas $\beta_h\to0$.
+
+\secao{6. A escolha do par importa}
+Exemplo inspirado na Fig.~36.1 de [1]:
+\[
+p=\sin(\pi x)\sin(\pi y),\quad\uu=-\nabla p,
+\quad g=2\pi^2p,\quad\boldsymbol f=0.
+\]
+\includegraphics[width=\linewidth]{Figures/pressao_darcy.pdf}
+{\fontsize{24}{29}\selectfont
+Pressão computada, $N=16$: CG1--DG0 apresenta oscilações; RT1--DG0 reproduz o perfil suave. Cores normalizadas separadamente: compare os padrões, não as amplitudes. Erros $L^2$ de pressão: $0{,}833$ e $0{,}0327$, respectivamente.\par}
+\medskip
+São soluções do problema forçado, \textbf{não autovetores de autovalor nulo}. As constantes positivas nas malhas testadas não indicaram modos nulos.
+
+\secao{7. Da condição inf-sup aos autovalores}
+Sejam $M_V$ e $M_Q$ as matrizes dos produtos internos de $H(\operatorname{div})$ e $L^2$. Para $q_h$ com coeficientes $Q$,
+\[
+\sup_{\vv_h\ne0}\frac{b(\vv_h,q_h)^2}{\norm{\vv_h}_V^2}
+=Q^TBM_V^{-1}B^TQ.
+\]
+Portanto,
+\[
+\boxed{\beta_h^2=\min_{Q\ne0}
+\frac{Q^TBM_V^{-1}B^TQ}{Q^TM_QQ}.}
+\]
+A caracterização de [1, Eq.~(36.22)] evita formar explicitamente esse complemento:
+\[
+\begin{bmatrix}M_V&B^T\\B&0\end{bmatrix}
+\begin{bmatrix}X\\Q\end{bmatrix}
+=\lambda\begin{bmatrix}0&0\\0&-M_Q\end{bmatrix}
+\begin{bmatrix}X\\Q\end{bmatrix},
+\quad \boxed{\beta_h=\sqrt{\lambda_{\min}}}.
+\]
+Consideram-se os autovalores finitos; um zero corresponde a um modo espúrio. Descartá-lo produz a constante \emph{reduzida}, não a condição completa.
+\par\medskip
+Para H1, quando $\beta_h>0$, usamos [1, Eq.~(36.21)]:
+\[
+\begin{bmatrix}A&B^T\\B&0\end{bmatrix}
+\begin{bmatrix}X\\Q\end{bmatrix}
+=\theta\begin{bmatrix}M_V&0\\0&0\end{bmatrix}
+\begin{bmatrix}X\\Q\end{bmatrix},
+\quad \boxed{\alpha_h=\theta_{\min}}.
+\]
+Para este Darcy, os autovalores finitos relevantes são positivos. Não se extrai raiz quadrada para $\alpha_h$.
+\par\vspace{.6cm}
+{\color{icmc_blue}\bfseries Seleção de pares e resultados}\par\medskip
+\begingroup
+\centering
+\fontsize{23}{28}\selectfont
+\setlength{\tabcolsep}{8pt}
+\resizebox{\linewidth}{!}{\input{quadro_selecao.tex}}\par
+\endgroup
+\smallskip
+{\fontsize{23}{28}\selectfont
+\textbf{Tabela 1.} Seleção de sete dos 48 pares. Valores em $N=8$; decisão conjunta sobre $\beta_h$ e $\alpha_h$, fornecida pelo ASCoT. Diagramas de graus de liberdade dos elementos de referência (DefElement). Graus na convenção Firedrake; CG na velocidade é vetorial.\par}
+
+\end{column}
+
+\begin{column}{.315\textwidth}
+\secao{8. Estudos computacionais}
+\textbf{ASCoT adaptado ao Firedrake}: formas $a,b$, normas $H(\operatorname{div})\times L^2$ e testes espectrais de [1]. Malhas triangulares com diagonal à direita, $N=2,4,6,8$ e $h=\sqrt2/N$. Selecionamos os sete pares da Tabela~1, entre 48 famílias testadas.
+
+\par\medskip
+\begingroup
+\fontsize{25}{30}\selectfont
+\textbf{Algoritmo: teste numérico de Brezzi [1]}\par\smallskip
+\textbf{Entrada:} $a,b$, produtos internos e família $\{V_h\times Q_h\}_h$.\par
+\textbf{Para cada malha $h$:}\par
+\hspace*{.4cm}1. Montar os autoproblemas de H1 e H2.\par
+\hspace*{.4cm}2. Resolver H2: detectar zeros e obter $\beta_h$;\par
+\hspace*{.8cm}dos autovalores positivos, obter $\widetilde\beta_h$.\par
+\hspace*{.4cm}3. Se $\beta_h>0$, obter $\alpha_h$ pelo teste de H1;\par
+\hspace*{.8cm}havendo modos nulos, testar H1 no núcleo $Z_h$.\par
+\textbf{Comparar as constantes ao refinar:}\par
+\hspace*{.4cm}$\alpha_h,\beta_h$ afastadas de zero: estável;\par
+\hspace*{.4cm}somente $\alpha_h,\widetilde\beta_h$: instável, mas estável no espaço reduzido;\par
+\hspace*{.4cm}caso contrário: instável.\par
+\textbf{Saída:} evidência numérica segundo a heurística;\par
+limites uniformes exigem demonstração matemática.\par
+\endgroup
+\par\medskip
+\includegraphics[width=\linewidth,height=19cm,keepaspectratio]{Figures/constantes_beta_h.pdf}
+\par
+\includegraphics[width=\linewidth,height=19cm,keepaspectratio]{Figures/constantes_alpha_h.pdf}\par
+{\fontsize{24}{29}\selectfont
+Ambos os eixos em escala logarítmica; refinamento para a direita. Traço cheio: aprovação na heurística do ASCoT para H1 e H2; tracejado: reprovação em pelo menos uma. Curvas próximas se sobrepõem. Graus na convenção Firedrake; RT1 é o RT de menor ordem, e CG na velocidade é vetorial.\par}
+\medskip
+\textbf{Leitura dos resultados.} CG1--DG0 perde $\beta_h$; Taylor--Hood (CG2--CG1) e RT2--DG0 apresentam queda de $\alpha_h$ aproximadamente como $h^2$, apesar de $\beta_h$ quase constante. RT1--DG0, RT2--DG1, BDM1--DG0 e CG2--DG1 são aprovados nesta sequência de malhas.
+\par\medskip
+\textbf{Síntese:} 11 das 48 famílias foram aprovadas em ambas as condições. Estabilidade depende do par, da norma e da família de malhas. Quatro malhas fornecem evidência numérica, não prova de estabilidade uniforme.
+
+\secao{9. Referências}
+{\fontsize{23}{28}\selectfont
+[1] M. E. Rognes. \emph{Automated testing of saddle point stability conditions}. Cap.~36, pp.~655--669. Em Logg, Mardal e Wells (eds.), \emph{Automated Solution of Differential Equations by the Finite Element Method}. Versão consultada: Simula.simula.962, 2011.\par\smallskip
+[2] F. Brezzi e M. Fortin. \emph{Mixed and Hybrid Finite Element Methods}. Springer, 1991.\par\smallskip
+[3] R. F. Ausas. \emph{Introduction to the Finite Element Method: Theory and Applications with the Firedrake Platform}. Notas EF2026, Teorema 10.3.1.\par\smallskip
+[4] D. N. Arnold e M. E. Rognes. \emph{Stability of Lagrange elements for the mixed Laplacian}. Calcolo 46, 245--260, 2009.\par}
+\end{column}
+\end{columns}
+\end{frame}
+\end{document}

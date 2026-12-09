@@ -1,0 +1,89 @@
+\clearpage
+\section*{Resultados do ASCoT no quadrado unitário}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=.8\textheight,width=.9\textwidth,keepaspectratio]{Images/rognes_figura_36_1.pdf}
+\caption{Reprodução numérica inspirada na Figura~36.1 de Rognes
+\cite{Rognes2011ASCoT}, com as formas de Darcy e $N=16$.
+Pressão DG0 sem suavização: CG1--DG0 acima e RT1--DG0 abaixo.
+Ambos os painéis usam a mesma escala, incluindo os valores negativos e os
+excessos de CG1--DG0. A solução exata é $\sin(\pi x)\sin(\pi y)$.
+A figura mostra soluções físicas, não modos espectrais.}
+\label{fig:rognes-solucao}
+\end{figure}
+\clearpage
+\begin{table}[H]
+\centering
+\caption{Seleção de sete dos 48 pares. Valores em $N=8$; decisão conjunta
+sobre $\beta_h$ e $\alpha_h$, fornecida pelo ASCoT.}
+\label{tab:ascot-atual}
+\small
+\input{Images/ascot_quadro_selecao.tex}
+
+\medskip
+\begin{minipage}{.95\textwidth}\footnotesize
+Diagramas locais gerados com Symfem. CG vetorial usa dois graus por ponto,
+um por componente. RT e BDM usam momentos; os graus DG são locais à célula.
+RT1 e RT2 seguem a convenção Firedrake, correspondendo às ordens clássicas
+RT0 e RT1. A seleção pertence integralmente aos graus $j<i$ do demo atual.
+CG1--CG1 e RT1--DG1 não pertencem aos graus $j<i$ desta varredura.
+\end{minipage}
+\end{table}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.8\textheight,width=.9\textwidth,keepaspectratio]{Images/ascot_selecao_beta_h.pdf}
+\caption{Constante inf-sup do ASCoT para os sete pares selecionados, em escala log--log.
+O traço cheio indica aprovação conjunta em Brezzi; o tracejado inclui pares
+que podem ter bom comportamento de $\beta_h$, mas falhar em $\alpha_h$.}
+\label{fig:ascot-beta}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.8\textheight,width=.9\textwidth,keepaspectratio]{Images/ascot_selecao_alpha_h.pdf}
+\caption{Coercividade no núcleo calculada pelo ASCoT. Ambos os eixos em escala logarítmica (log--log). A queda de
+$\alpha_h$ distingue pares que passariam no teste inf-sup isolado.}
+\label{fig:ascot-alpha}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,keepaspectratio]{Images/atual_par_00_J.pdf}
+\caption{Darcy, CG2--CG1, $N=4$: operador $J$ montado com as formas de \texttt{darcy.py}. Pontos indicam entradas com módulo maior que $10^{-12}$; linhas vermelhas separam velocidade e pressão. A imagem não é um teste de estabilidade.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,keepaspectratio]{Images/atual_par_06_J.pdf}
+\caption{Darcy, CG1--DG0, $N=4$: operador $J$ montado com as formas de \texttt{darcy.py}. Pontos indicam entradas com módulo maior que $10^{-12}$; linhas vermelhas separam velocidade e pressão. A imagem não é um teste de estabilidade.}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,keepaspectratio]{Images/atual_par_08_J.pdf}
+\caption{Darcy, CG2--DG1, $N=4$: operador $J$ montado com as formas de \texttt{darcy.py}. Pontos indicam entradas com módulo maior que $10^{-12}$; linhas vermelhas separam velocidade e pressão. A imagem não é um teste de estabilidade.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,keepaspectratio]{Images/atual_par_22_J.pdf}
+\caption{Darcy, RT1--DG0, $N=4$: operador $J$ montado com as formas de \texttt{darcy.py}. Pontos indicam entradas com módulo maior que $10^{-12}$; linhas vermelhas separam velocidade e pressão. A imagem não é um teste de estabilidade.}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,keepaspectratio]{Images/atual_par_23_J.pdf}
+\caption{Darcy, RT2--DG0, $N=4$: operador $J$ montado com as formas de \texttt{darcy.py}. Pontos indicam entradas com módulo maior que $10^{-12}$; linhas vermelhas separam velocidade e pressão. A imagem não é um teste de estabilidade.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,keepaspectratio]{Images/atual_par_24_J.pdf}
+\caption{Darcy, RT2--DG1, $N=4$: operador $J$ montado com as formas de \texttt{darcy.py}. Pontos indicam entradas com módulo maior que $10^{-12}$; linhas vermelhas separam velocidade e pressão. A imagem não é um teste de estabilidade.}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[height=.36\textheight,keepaspectratio]{Images/atual_par_38_J.pdf}
+\caption{Darcy, BDM1--DG0, $N=4$: operador $J$ montado com as formas de \texttt{darcy.py}. Pontos indicam entradas com módulo maior que $10^{-12}$; linhas vermelhas separam velocidade e pressão. A imagem não é um teste de estabilidade.}
+\end{figure}

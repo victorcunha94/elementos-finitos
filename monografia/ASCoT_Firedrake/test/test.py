@@ -40,7 +40,7 @@ def main(argv=None):
     # O demo gráfico tem saídas próprias e verificações numéricas internas.
     demos = sorted(p for p in (ROOT/'demo').glob('*.py')
                    if p.name not in {'analise_mixedlaplace.py', 'analise_darcy.py',
-                                     'comparacao_pares_darcy.py', 'plotar_matrizes_pares.py', 'darcy.py'})
+                                     'comparacao_pares_darcy.py', 'plotar_matrizes_pares.py', 'plotar_comparacao_darcy.py', 'darcy.py', 'solucao_darcy_rognes.py'})
     programs = demos + [ROOT/'test'/'test_numerics.py', ROOT/'test'/'book.py']
     for program in programs:
         name = program.stem

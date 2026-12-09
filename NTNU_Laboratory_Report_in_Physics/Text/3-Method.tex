@@ -1,39 +1,77 @@
-\section{Metodologia numérica}\label{sec:metodo}
-O programa \texttt{demo/analise\_darcy.py}, no ASCoT Firedrake,
-usa malhas triangulares $N\times N$, com
-$N\in\{2,4,6,8,10\}$ e diagonal \texttt{right}.
-As dimensões, propriedades e tipos de contorno são os do bloco Darcy
-fornecido; as malhas foram reduzidas para tornar a álgebra densa didática
-viável. Não se trata de reproduzir o estudo térmico do programa de origem.
-A análise é serial e segue o refinamento proposto como teste numérico
-por Chapelle--Bathe \cite{ChapelleBathe1993}.
+\section{Metodologia e correspondência com o código}\label{sec:metodo}
+\texttt{darcy.py} define as formas \eqref{eq:a}--\eqref{eq:b}, as normas
+e os espaços. \texttt{comparacao\_pares\_darcy.py} importa essas mesmas
+definições e chama \texttt{test\_stability}, passando $(a,b)$,
+os produtos internos e a família de espaços em cada sequência de malhas.
+O programa calcula $\beta_h$, calcula $\alpha_h$ se não detectar
+singularidade em $\beta_h$, e classifica a família pelas duas condições.
 
-A montagem e a verificação seguem quatro passos:
-\begin{enumerate}
-\item Montar $J$ e $M$ e retirar os graus de liberdade de fluxo normal
-prescrito. As matrizes espectrais descrevem perturbações homogêneas,
-mesmo quando o fluxo físico imposto é não nulo.
-\item Extrair $H,D,M_V,M_Q$; resolver \eqref{eq:espectral} e calcular
-$\beta_h$, $\gamma_h$ e $\alpha_h$. O limiar para classificar
-$\lambda=\beta_h^2$ como zero é $10^{-12}$.
-O padrão $10^{-5}$ do demo anterior seria inadequado para a escala
-geométrica deste problema.
-\item Conferir $\beta_h$ por SVD ponderada, pelo lápis
-\eqref{eq:ascot} resolvido com QZ e pelo ASCoT, além dos resíduos
-espectrais. Conferir $\gamma_h$ por SVD e $\alpha_h$ no núcleo
-numérico de $D$.
-\item Resolver também o problema físico com fluxo imposto e comparar
-com $\boldsymbol u=(1,0)$ e $p=L_x-x$. Verificar divergência,
-fluxos de fronteira e a projeção de $p$ em DG0.
-\end{enumerate}
-Na chamada de comparação, o ASCoT usa o mesmo limiar $10^{-12}$ e
-LAPACK; as configurações são restauradas ao final. Seus autovalores
-artificiais de contorno, iguais a um, não alteram o mínimo neste caso.
-Eles são ausentes das matrizes livres analisadas pelo novo demo.
+São construídas novas malhas uniformes triangulares do quadrado unitário,
+com diagonal \texttt{right} e $N=2,4,6,8$ subdivisões por direção.
+Não há refinamento adaptativo nem exigência de malhas encaixadas.
+O diâmetro máximo é $h=\sqrt{2}/N$.
+A fábrica combina CG vetorial, RT e BDM com pressão CG/DG,
+com graus $1\le i\le4$ e $0\le j<i$. Omitidas as combinações não
+suportadas pela fábrica, são retornadas 48 famílias, totalizando
+192 combinações par/malha. RT1 na API Firedrake é RT0 na convenção clássica.
+Não se impõe condição essencial nem se remove a média da pressão.
 
-O erro de pressão é medido por
-$E_p=\|p-p_h\|_0/\sqrt{|\Omega|}$.
-Para a solução afim e esses triângulos, a projeção DG0 fornece a
-referência independente $E_p=L_x/(N\sqrt{18})$.
-O programa exporta tabelas CSV, matrizes e modos em NPZ e quatro
-figuras em PNG/PDF: matrizes, espectros, constantes e modos de pressão.
+Mantêm-se os parâmetros de \texttt{darcy.py}. O modo
+\texttt{only\_stable} está ativado. O limiar é $\varepsilon=10^{-5}$
+e o parâmetro \texttt{magic\_rate} vale $0{,}1$. Solicita-se um autovalor.
+Para \eqref{eq:ascot}, o backend usa SLEPc/Krylov--Schur,
+com transformação \emph{shift-and-invert} e deslocamento $-0{,}1$.
+Para \eqref{eq:alpha-pencil}, usa LAPACK/QZ e obtém o espectro completo
+do lápis. O filtro descarta autovalores não finitos ou de módulo
+maior ou igual a $10^{10}$ e considera zero quando o módulo é
+menor que $\varepsilon$. No teste de $\beta_h$, esse corte atua sobre
+$\lambda=\beta_h^2$, antes da raiz; no de $\alpha_h$, atua sobre $\theta$.
+O backend mantém a seleção de autovalores reais da implementação ASCoT.
+Esses parâmetros são parte do teste numérico, não do teorema de Brezzi.
+
+Para uma sequência de constantes reduzidas $c_k^+$, a coleção do ASCoT
+calcula taxas
+\[
+ r_k=\frac{\log c_k^+-\log c_{k+1}^+}{\log h_k-\log h_{k+1}}.
+\]
+A regra implementada considera ausência de decaimento se todas as taxas
+forem menores que $0{,}1$, ou se forem estritamente decrescentes e todas
+menores que um. Uma taxa final maior ou igual a um indica decaimento;
+os demais casos também são classificados como decaimento. Uma singularidade
+detectada reprova a condição. \texttt{StabilityResult} exige aprovação
+em ambas as condições. Trata-se de uma heurística sobre quatro malhas.
+
+O JSON salva constantes, taxas, parâmetros e decisões do ASCoT sem
+arredondamento de apresentação. O pós-processamento gera CSV, figuras e
+tabelas LaTeX; não resolve autovalores, não calcula SVD nem reclassifica
+os pares por um critério próprio. A montagem adicional de $J$, $M_V$, $D$
+e $M_Q$ em $N=4$ serve somente às figuras de matrizes.
+A varredura de estabilidade não calcula campos de pressão, erros de solução,
+autovetores ou uma constante global. A solução física é um experimento
+complementar separado, descrito a seguir. A validação verifica concordância com
+a execução separada de \texttt{darcy.py}, não com um segundo solver independente.
+
+\subsection{Reprodução ilustrativa da Figura 36.1}
+O script \texttt{solucao\_darcy\_rognes.py} usa as mesmas formas $a$ e $b$,
+mas resolve um problema com carga conhecida. No capítulo,
+\begin{align*}
+ u_{\rm livro}&=\sin(\pi x)\sin(\pi y),\\
+ \sigma&=\nabla u_{\rm livro},\qquad
+ \operatorname{div}\sigma=-2\pi^2u_{\rm livro}.
+\end{align*}
+Na nossa convenção de Darcy, tomamos
+\[
+ p=\sin(\pi x)\sin(\pi y),\qquad \boldsymbol u=-\nabla p,
+ \qquad g=2\pi^2p.
+\]
+Portanto $p=u_{\rm livro}$ e $\boldsymbol u=-\sigma$; a pressão é a mesma,
+mas a velocidade e a fonte de divergência mudam de sinal.
+Usa-se $\boldsymbol f=0$ e $p_D=0$ em toda a fronteira, naturalmente.
+
+Comparamos CG1--DG0 e RT1--DG0 em $N=8,16,32$; a figura usa $N=16$.
+São resoluções auxiliares da solução física, não novos refinamentos do teste
+de constantes. Firedrake/MUMPS resolve o sistema; ASCoT permanece responsável
+pelas constantes. Verificam-se os erros $L^2$ contra a solução exata e
+$\|\operatorname{div}u_h-\Pi_{DG0}g\|_0$, inferior a $10^{-7}$ nos seis casos.
+A figura exibe DG0 sem suavização, com escala de cores comum e explícita.
+É uma reprodução do experimento, não uma cópia pixel a pixel da imagem publicada.

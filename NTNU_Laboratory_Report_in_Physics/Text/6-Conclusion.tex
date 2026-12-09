@@ -1,6 +1,11 @@
-\section{Conclusões e próxima etapa}\label{sec:conclusoes}
-O demo estabelece uma referência verificável de Darcy linear e liga
-sua formulação mista às matrizes, ao quociente de Rayleigh e aos testes
-espectrais. O estudo do transporte térmico e de sua realimentação
-permanece como próxima etapa, exigindo a definição das normas e da
-medida de estabilidade do operador acoplado.
+\section{Conclusões}\label{sec:conclusoes}
+A formulação mista de Darcy conduz a dois testes espectrais:
+a raiz do menor autovalor relevante fornece $\beta_h$, e o menor autovalor
+no núcleo fornece $\alpha_h$. Os lápis usados pelo ASCoT representam
+essas duas condições sem necessidade de implementar outro solver no demo.
+
+Dos 48 pares avaliados em quatro malhas, 11 foram aprovados nas duas
+condições pela heurística do ASCoT. A comparação identifica famílias
+com decaimento de inf-sup ou de coercividade, mostrando a importância
+de avaliar ambas. O estudo fornece uma base isotérmica para investigações
+posteriores, incluindo refinamentos adicionais e eventual acoplamento térmico.

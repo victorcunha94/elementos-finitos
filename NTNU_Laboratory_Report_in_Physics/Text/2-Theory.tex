@@ -1,151 +1,195 @@
-\section{Darcy misto e estabilidade discreta}\label{sec:teoria}
-\subsection{Modelo de referência e contornos}
-A formulação segue a Seção~10.2.1 da apostila de Ausas
-\cite{Ausas2026}, Eqs.~(10.19)--(10.21). No retângulo
-$\Omega=(0,L_x)\times(0,L_y)$, buscamos a velocidade de Darcy
-$\boldsymbol u$ e a pressão $p$:
+\section{Darcy misto e condições de Brezzi}\label{sec:teoria}
+\subsection{Modelo, espaços e contorno do teste}
+No domínio $\Omega=(0,1)^2$, consideramos Darcy com viscosidade e
+permeabilidade unitárias:
 \begin{align}
- (\mu/K)\boldsymbol u+\nabla p&=\boldsymbol f,\label{eq:darcy}\\
+ \boldsymbol u+\nabla p&=\boldsymbol f,\label{eq:darcy}\\
  \nabla\cdot\boldsymbol u&=g.\label{eq:massa}
 \end{align}
-A densidade é $\rho=1$; $K$ e $\mu$ são constantes positivas.
-Prescrevemos $\boldsymbol u\cdot\boldsymbol n=u_n$ na esquerda,
-no topo e no fundo ($\Gamma_u$), e $p=p_R$ na direita ($\Gamma_p$).
-O demo conserva os parâmetros do bloco Darcy do código de origem:
-$L_x=670{,}56$, $L_y=365{,}76$, $\mu=K=1$, $p_R=0$ e
-$\boldsymbol u=(1,0)$. Assim, $\boldsymbol f=0$, $g=0$ e a
-solução de referência é $p=L_x-x$. A temperatura ainda não participa
-dessas equações.
+Na formulação mista, a velocidade pertence a
+$V=H(\mathrm{div};\Omega)$ e a pressão a $Q=L^2(\Omega)$.
+O demo não impõe condições essenciais ao fluxo normal. Portanto,
+não usa $H_0(\mathrm{div};\Omega)$ nem retira graus de liberdade de contorno.
+A interpretação variacional correspondente é pressão prescrita naturalmente
+em toda a fronteira, e não fluxo normal nulo nas paredes
+\cite[Seção~10.2.1]{Ausas2026}.
 
-\subsection{Da forma forte à forma mista}
-Definimos $H(\mathrm{div};\Omega)$ como o espaço dos campos em
-$[L^2(\Omega)]^2$ cuja divergência está em $L^2(\Omega)$, e
-\begin{align*}
- V_0&=\{\boldsymbol v\in H(\mathrm{div};\Omega):
-       \boldsymbol v\cdot\boldsymbol n=0\text{ em }\Gamma_u\},\\
- Q&=L^2(\Omega).
-\end{align*}
-A velocidade pertence ao conjunto afim $V_{u_n}$, com o fluxo normal
-prescrito. As perturbações e funções de teste pertencem a $V_0$.
-Multiplicando \eqref{eq:darcy} por $\boldsymbol v$ e integrando por partes,
+Para explicitar essa interpretação, um dado de pressão $p_D$ entra no
+funcional de carga após integrar o gradiente por partes. Pode-se tomar
+$p_D=0$ no problema homogêneo. O demo de estabilidade, porém, não monta
+cargas nem resolve uma solução física: testa apenas as formas e os espaços.
+Não se impõe média nula à pressão. As constantes de pressão não são
+automaticamente modos nulos, pois $V$ admite fluxo normal não nulo:
+por exemplo, $b((x,0),1)=|\Omega|\ne0$.
+
+\subsection{Formas bilineares e normas}
+A integração por partes fornece
 \[
- (\nabla p,\boldsymbol v)
- =-(p,\nabla\cdot\boldsymbol v)
-   +\langle p,\boldsymbol v\cdot\boldsymbol n\rangle_{\partial\Omega}.
+ (\nabla p,\boldsymbol v)=-(p,\nabla\cdot\boldsymbol v)
+ +\langle p,\boldsymbol v\cdot\boldsymbol n\rangle_{\partial\Omega}.
 \]
-O termo de contorno só contribui em $\Gamma_p$. Com
-\begin{align*}
- a(\boldsymbol u,\boldsymbol v)&=(\mu/K)(\boldsymbol u,\boldsymbol v),\\
- b(\boldsymbol v,q)&=(\nabla\cdot\boldsymbol v,q),\\
- \ell(\boldsymbol v)&=(\boldsymbol f,\boldsymbol v)
-      -\langle p_R,\boldsymbol v\cdot\boldsymbol n\rangle_{\Gamma_p},
-\end{align*}
-o problema é encontrar $(\boldsymbol u,p)\in V_{u_n}\times Q$ tal que
+Definindo
 \begin{align}
- a(\boldsymbol u,\boldsymbol v)-b(\boldsymbol v,p)&=\ell(\boldsymbol v),\\
- -b(\boldsymbol u,q)&=-(g,q).
+ a(\boldsymbol u,\boldsymbol v)&=(\boldsymbol u,\boldsymbol v)_0,\label{eq:a}\\
+ b(\boldsymbol v,q)&=(\nabla\cdot\boldsymbol v,q)_0,\label{eq:b}
 \end{align}
-O sinal negativo na segunda equação conserva a convenção do código e
-produz uma forma global simétrica:
-\begin{equation}
- c((\boldsymbol u,p),(\boldsymbol v,q))
- =a(\boldsymbol u,\boldsymbol v)-b(\boldsymbol v,p)-b(\boldsymbol u,q).
- \label{eq:global}
-\end{equation}
-A pressão na saída fixa seu nível: neste problema não se impõe média
-nula à pressão.
-
-\subsection{Espaços, normas e condições de Brezzi}
-Usamos o par Raviart--Thomas de menor ordem e pressão constante por
-triângulo: $RT_0/P_0^{\mathrm{disc}}$, chamado \texttt{RT1/DG0} na API
-Firedrake. O espaço de teste discreto é $V_{h,0}\times Q_h$, com
+o problema misto é encontrar $(\boldsymbol u,p)\in V\times Q$ tal que
+\begin{align}
+ a(\boldsymbol u,\boldsymbol v)-b(\boldsymbol v,p)&=\ell(\boldsymbol v),\label{eq:mista1}\\
+ -b(\boldsymbol u,q)&=-(g,q),\label{eq:mista2}
+\end{align}
+com $\ell(\boldsymbol v)=(\boldsymbol f,\boldsymbol v)_0
+-\langle p_D,\boldsymbol v\cdot\boldsymbol n\rangle_{\partial\Omega}$.
+O sinal da segunda equação foi escolhido para obter o operador simétrico
+usado nas figuras; não altera a constante inf-sup.
+As normas, produzidas por \texttt{create\_inner\_products}, são
 \[
  \|\boldsymbol v\|_V^2=\|\boldsymbol v\|_0^2+
-              \|\nabla\cdot\boldsymbol v\|_0^2,
- \qquad \|q\|_Q=\|q\|_0.
+ \|\nabla\cdot\boldsymbol v\|_0^2,\qquad \|q\|_Q=\|q\|_0.
 \]
-As condições de Brezzi exigem coercividade de $a$ no núcleo
-$Z_h=\{\boldsymbol v_h:b(\boldsymbol v_h,q_h)=0\ \forall q_h\}$
-e a condição inf-sup \cite[Seções~10.3--10.4]{Ausas2026}:
+Nessas normas, $|a(u,v)|\le\|u\|_V\|v\|_V$ e
+$|b(v,q)|\le\|v\|_V\|q\|_Q$.
+
+\subsection{Coercividade: núcleo contínuo e núcleo discreto}
+O núcleo contínuo é
+\[
+ Z=\{v\in V:b(v,q)=0\ \text{para todo }q\in Q\}.
+\]
+Como $\nabla\cdot v\in Q$, podemos escolher $q=\nabla\cdot v$.
+Logo, $v\in Z$ implica $\nabla\cdot v=0$ e
+\begin{equation}
+ a(v,v)=\|v\|_0^2=\|v\|_V^2\quad(v\in Z).
+ \label{eq:coercividade}
+\end{equation}
+Assim, $a$ é coerciva em $Z$ com constante um. Isso não afirma
+coercividade em todo $H(\mathrm{div})$: o produto $L^2$ não controla,
+em geral, a norma da divergência.
+
+Para $V_h\subset V$ e $Q_h\subset Q$, o núcleo discreto é
+\[
+ Z_h=\{v_h\in V_h:b(v_h,q_h)=0\ \text{para todo }q_h\in Q_h\}.
+\]
+Em geral, $Z_h$ não está contido em $Z$: a divergência pode ser não nula,
+mas ortogonal a todas as pressões discretas. Definimos
 \begin{align}
- \alpha_h&=\inf_{0\ne\boldsymbol z_h\in Z_h}
-       \frac{a(\boldsymbol z_h,\boldsymbol z_h)}{\|\boldsymbol z_h\|_V^2},\\
- \beta_h&=\inf_{0\ne q_h\in Q_h}\sup_{0\ne\boldsymbol v_h\in V_{h,0}}
-       \frac{b(\boldsymbol v_h,q_h)}{\|\boldsymbol v_h\|_V\|q_h\|_Q}.
- \label{eq:beta}
+ \alpha_h&=\inf_{0\ne z_h\in Z_h}
+       \frac{a(z_h,z_h)}{\|z_h\|_V^2},\label{eq:alpha}\\
+ \beta_h&=\inf_{0\ne q_h\in Q_h}\sup_{0\ne v_h\in V_h}
+       \frac{b(v_h,q_h)}{\|v_h\|_V\|q_h\|_Q}.\label{eq:beta}
 \end{align}
-Como $\nabla\cdot RT_0\subset P_0^{\mathrm{disc}}$, todo elemento de
-$Z_h$ tem divergência nula. Logo, $\alpha_h=\mu/K=1$ neste caso.
-A estabilidade uniforme requer limites inferiores positivos independentes
-de $h$; obter uma constante positiva em uma única malha não basta.
+Se $\nabla\cdot V_h\subseteq Q_h$, o mesmo argumento de
+\eqref{eq:coercividade} vale em $Z_h$, dando $\alpha_h=1$
+quando esse núcleo é não trivial. Nos triângulos, essa inclusão vale para
+RT$i$/DG$(i-1)$ e BDM$i$/DG$(i-1)$, na convenção Firedrake,
+e para CG$i$ vetorial/DG$(i-1)$.
+A inclusão, sozinha, não demonstra a condição inf-sup.
+Para Taylor--Hood CG2/CG1, a divergência é linear por célula, mas pode
+ser descontínua; portanto a inclusão na pressão CG1 não vale.
+Não se pode transferir automaticamente a coerção contínua para esse núcleo discreto.
 
-\subsection{Construção do problema de autovalores}
-Sejam $\{\boldsymbol\phi_i\}$ e $\{\psi_j\}$ bases dos espaços livres.
-As matrizes usadas pelo programa são
+\subsection{Por que as duas condições garantem boa colocação}
+A teoria de Brezzi exige $\alpha_h>0$ e $\beta_h>0$
+\cite[Seções~10.3--10.4]{Ausas2026}.
+No problema discreto homogêneo, \eqref{eq:mista2} dá $u_h\in Z_h$.
+Escolhendo $v_h=u_h$ em \eqref{eq:mista1}, obtemos
+$a(u_h,u_h)=b(u_h,p_h)=0$. A coercividade implica $u_h=0$.
+A primeira equação passa a ser $b(v_h,p_h)=0$ para todo $v_h$;
+a condição inf-sup implica $p_h=0$. O sistema discreto quadrado tem,
+portanto, núcleo trivial e solução única para qualquer carga.
+
+Essa demonstração estabelece existência e unicidade em cada malha.
+Para estabilidade uniforme e estimativas de erro independentes de $h$,
+as duas constantes devem admitir cotas inferiores positivas independentes
+da malha. Positividade em uma malha não basta. Como $a$ é um produto
+$L^2$, a coerção é positiva em cada núcleo discreto finito não trivial,
+mas sua constante na norma $H(\mathrm{div})$ pode tender a zero.
+
+\subsection{Das formas às matrizes}
+Sejam $\{\phi_i\}$ e $\{\psi_j\}$ bases de $V_h$ e $Q_h$.
+As matrizes são
 \begin{align*}
- H_{ik}&=a(\boldsymbol\phi_k,\boldsymbol\phi_i),&
- D_{ji}&=b(\boldsymbol\phi_i,\psi_j),\\
- (M_V)_{ik}&=(\boldsymbol\phi_k,\boldsymbol\phi_i)_V,&
- (M_Q)_{jk}&=(\psi_k,\psi_j).
+ H_{ik}&=a(\phi_k,\phi_i),&D_{ji}&=b(\phi_i,\psi_j),\\
+ (M_V)_{ik}&=(\phi_k,\phi_i)_V,&(M_Q)_{jk}&=(\psi_k,\psi_j)_0.
 \end{align*}
-Portanto, o sistema físico e a matriz da norma produto são
+$M_V$ e $M_Q$ são matrizes de Gram positivas definidas.
+O operador físico representado nas figuras é
 \begin{equation}
- J=\begin{pmatrix}H&-D^T\\-D&0\end{pmatrix},
- \qquad M=\begin{pmatrix}M_V&0\\0&M_Q\end{pmatrix}.
- \label{eq:matrizes}
+ J=\begin{pmatrix}H&-D^T\\-D&0\end{pmatrix}.\label{eq:matrizes}
 \end{equation}
-Note que $H$ contém a resistência de Darcy, enquanto $M_V$ contém
-\emph{também} o produto das divergências.
+$H$ contém somente massa; $M_V$ inclui também o produto das divergências.
+O experimento não calcula autovalores de $J$. As figuras matriciais mostram apenas
+sua esparsidade, e não a magnitude das entradas ou o posto dos blocos.
 
-Para um vetor de coeficientes de pressão $\boldsymbol\eta$ fixo,
-o vetor que realiza o supremo em \eqref{eq:beta} tem direção
-$\boldsymbol\xi=M_V^{-1}D^T\boldsymbol\eta$. Assim,
+\subsection{Da condição inf-sup ao autovalor}
+Escrevendo $v_h=\sum_i\xi_i\phi_i$ e $q_h=\sum_j\eta_j\psi_j$,
+temos $b(v_h,q_h)=\eta^TD\xi$. Para $\eta$ fixo,
+Cauchy--Schwarz no produto definido por $M_V$ fornece
+\[
+ \sup_{\xi\ne0}\frac{\eta^TD\xi}{\sqrt{\xi^TM_V\xi}}
+ =\sqrt{\eta^TDM_V^{-1}D^T\eta}.
+\]
+Se $D^T\eta\ne0$, a igualdade ocorre na direção
+$\xi=M_V^{-1}D^T\eta$; se $D^T\eta=0$, o supremo é zero.
+Logo,
 \begin{equation}
- \beta_h^2=\min_{\boldsymbol\eta\ne0}
- \frac{\boldsymbol\eta^T D M_V^{-1}D^T\boldsymbol\eta}
-      {\boldsymbol\eta^T M_Q\boldsymbol\eta}.
+ \beta_h^2=\min_{\eta\ne0}
+ \frac{\eta^TDM_V^{-1}D^T\eta}{\eta^TM_Q\eta}.
 \end{equation}
-Definindo $S=D M_V^{-1}D^T$, obtemos
+Pelo quociente de Rayleigh generalizado,
 \begin{equation}
- S\boldsymbol\eta=\lambda M_Q\boldsymbol\eta,
- \qquad \boxed{\beta_h=\sqrt{\lambda_{\min}}}.
- \label{eq:espectral}
+ DM_V^{-1}D^T\eta=\lambda M_Q\eta,
+ \qquad \beta_h=\sqrt{\lambda_{\min}}.\label{eq:espectral}
 \end{equation}
-Essa é a construção de Brezzi--Fortin
+Essa equivalência é apresentada por Brezzi--Fortin
 \cite[Seção~II.3.2, Eqs.~(3.20)--(3.23)]{BrezziFortin1991};
-a relação com valores singulares ponderados é discutida em
-\cite[Seção~3.4.3, Proposição~3.4.5]{BoffiBrezziFortin2013}.
-O programa calcula $X$ resolvendo $M_VX=D^T$ e forma $S=DX$,
-sem calcular uma inversa explícita.
-
-O lápis auxiliar usado pelo ASCoT é
+a relação com valores singulares generalizados também aparece em
+\cite[Seção~3.4.3]{BoffiBrezziFortin2013}.
+A dedução não descreve uma formação explícita do complemento de Schur
+no demo atual. O ASCoT resolve diretamente o lápis auxiliar da Eq.~(36.22) de
+Rognes \cite[Seção~36.4]{Rognes2011ASCoT}, também tratado no
+Lema~3.1 de Arnold--Rognes \cite{ArnoldRognes2009}:
 \begin{equation}
  \begin{pmatrix}M_V&D^T\\D&0\end{pmatrix}
- \begin{pmatrix}\boldsymbol\xi\\\boldsymbol\eta\end{pmatrix}
- =\lambda
- \begin{pmatrix}0&0\\0&-M_Q\end{pmatrix}
- \begin{pmatrix}\boldsymbol\xi\\\boldsymbol\eta\end{pmatrix}.
- \label{eq:ascot}
+ \begin{pmatrix}\xi\\\eta\end{pmatrix}
+ =\lambda\begin{pmatrix}0&0\\0&-M_Q\end{pmatrix}
+ \begin{pmatrix}\xi\\\eta\end{pmatrix}.\label{eq:ascot}
 \end{equation}
-A primeira linha fornece $\boldsymbol\xi=-M_V^{-1}D^T\boldsymbol\eta$;
-substituí-la na segunda recupera \eqref{eq:espectral}.
-Os autovalores infinitos do lápis não entram em $\beta_h$.
-Se houver núcleo de pressão, a constante do espaço completo é zero;
-o menor autovalor positivo fornece apenas a constante no espaço reduzido.
-Não se deve excluir modos nulos para declarar estável o par completo.
+A primeira linha dá $\xi=-M_V^{-1}D^T\eta$;
+a segunda recupera \eqref{eq:espectral}.
+O sinal desta variável auxiliar não deve ser confundido com a direção
+que maximiza o quociente. Os autovalores finitos correspondem ao teste de
+pressão; a matriz singular à direita também admite autovalores infinitos,
+que são descartados pelo programa.
 
-\subsection{Constante do operador completo}
-Para distinguir os dois testes, denotamos por $\gamma_h$ a constante
-inf-sup de $c$ na norma produto $M$. Como $J$ é simétrica,
+Se $\ker D^T\ne\{0\}$, a constante do espaço completo é zero.
+A menor constante positiva pertence ao problema reduzido e não autoriza
+classificar o par completo como estável. A execução atual não detectou
+zeros; isso não equivale a uma contagem completa de todos os modos.
+
+\subsection{Autovalores da coercividade no núcleo}
+A rotina \texttt{compute\_brezzi\_coercivity} resolve a formulação
+da Eq.~(36.21) de Rognes \cite{Rognes2011ASCoT} e do
+Lema~3.2 de Arnold--Rognes \cite{ArnoldRognes2009}:
 \begin{equation}
- J\boldsymbol z=\theta M\boldsymbol z,
- \qquad \gamma_h=\min_i|\theta_i|.
- \label{eq:gamma}
+ \begin{pmatrix}H&D^T\\D&0\end{pmatrix}
+ \begin{pmatrix}\xi\\\eta\end{pmatrix}
+ =\theta\begin{pmatrix}M_V&0\\0&0\end{pmatrix}
+ \begin{pmatrix}\xi\\\eta\end{pmatrix}.\label{eq:alpha-pencil}
 \end{equation}
-O demo verifica esse valor por SVD de $L^{-1}JL^{-T}$, onde $M=LL^T$.
-Os autovalores negativos são esperados no sistema de ponto de sela;
-seu sinal não é um diagnóstico de instabilidade.
-Para um futuro operador não simétrico, o menor módulo dos autovalores
-não substitui a SVD ponderada. As escolhas de norma e de escala física
-fazem parte da definição das constantes; seus valores absolutos não
-podem ser comparados indiscriminadamente entre domínios diferentes.
+A segunda linha impõe $D\xi=0$. Multiplicando a primeira por $\xi^T$,
+o multiplicador de pressão desaparece e obtemos
+\[
+ \theta=\frac{\xi^TH\xi}{\xi^TM_V\xi},\qquad \xi\in\ker D.
+\]
+Quando $D$ tem posto de linha completo, os autovalores finitos desse lápis
+representam a restrição ao núcleo, e seu menor valor é $\alpha_h$.
+\textbf{Não se toma raiz quadrada para $\alpha_h$}; ela é necessária
+apenas para $\beta_h$ em \eqref{eq:espectral}.
+O ASCoT omite esta etapa se detectar singularidade na condição inf-sup.
+Assim, os dois testes usam lápis auxiliares diferentes de $J$.
+Não se calcula uma constante global $\gamma_h$ neste experimento.
+
+A notação de $\alpha_h$ no capítulo é um inf-sup de $a$ restrito ao núcleo.
+Para o produto $L^2$ simétrico positivo aqui usado, esse valor coincide com
+o mínimo do quociente de Rayleigh em \eqref{eq:alpha}. A Eq.~(36.19) do
+capítulo trata da constante global; ela não é calculada na nossa varredura.

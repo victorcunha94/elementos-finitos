@@ -1,0 +1,57 @@
+Pôster Darcy — 8 de dezembro de 2026
+
+Entrada: Poster_1st_ICMC_Workshop.tex
+Compilação, nesta pasta:
+  pdflatex -interaction=nonstopmode -halt-on-error Poster_1st_ICMC_Workshop.tex
+  pdflatex -interaction=nonstopmode -halt-on-error Poster_1st_ICMC_Workshop.tex
+
+Dimensões: A0 retrato, 841 x 1189 mm (84,1 x 118,9 cm). Autoria e instituição preservadas
+na entrada LaTeX; a versão inglesa anterior não foi alterada.
+
+Estrutura: Darcy misto; boa colocação contínua; ponto de sela; Galerkin e núcleo
+discreto; condições discretas de Brezzi; oscilações de pressão; caracterização
+espectral; resultados; referências. Base conceitual: capítulo 36 de Rognes,
+equações 36.19–36.22. O problema global de Babuška é uma ponte teórica;
+os resultados apresentados calculam alpha_h e beta_h, não gamma_h.
+
+Gráficos: python plotar_constantes_poster.py (ambiente com matplotlib).
+O script somente lê os dados do ASCoT e gera Figures/constantes_*.pdf e .png.
+Não calcula constantes e não modifica resultados nem gráficos do relatório.
+Fonte: ../ASCoT_Firedrake/resultados_analise/darcy_ascot_4srxgxm6/resultados.json
+Seleção: RT1-DG0, RT2-DG1, BDM1-DG0, CG2-CG1, CG1-DG0, RT2-DG0, CG2-DG1.
+Ambos os eixos logarítmicos, legenda interna, sem deslocar dados sobrepostos.
+Classificação: heurística salva pelo ASCoT, ambas as condições de Brezzi.
+
+Pressão: Figures/pressao_darcy.pdf é cópia da figura gerada por
+../darcy_problem.py, em ../resultados_darcy_problem/figura_36_1.pdf.
+Malha N=16, mesma solução manufaturada. Cores normalizadas separadamente.
+Esses campos são soluções do problema de Darcy, não autovetores de autovalor zero.
+
+Validação: 48 famílias, 11 aprovadas; seleção conferida com o quadro do relatório;
+SHA256 do JSON inalterado após geração das figuras:
+02641cba10ee8043e24f6745735f323f7a27cf91ace821b4adda1249f43ee1c9
+PDF compilado em uma página e inspecionado visualmente. Nenhuma simulação
+foi repetida para esta edição. Os testes em quatro malhas não são prova
+assintótica de estabilidade.
+
+Rastreabilidade e limites da classificação (dados salvos, sem novo cálculo):
+- Malhas N=2,4,6,8; h=sqrt(2)/N; diagonal right; nenhuma BC essencial.
+- Normas H(div) x L2; a(u,v)=(u,v), b(v,q)=(div(v),q).
+- eps=1e-5; number_of_eigenvalues=1; only_stable=True; magic_rate=0.1.
+- Solver beta: krylov-schur; solver alpha: lapack.
+- A tolerância eps é aplicada aos autovalores antes da transformação em
+  constantes (raiz quadrada para beta). Não é uma tolerância diretamente em beta.
+- Heurística de decaimento em ascot/infsup.py: taxas todas menores que 0.1
+  são aceitas; caso contrário, última taxa >=1 reprova; nos demais casos,
+  taxas estritamente decrescentes e todas menores que 1 são aceitas.
+  Fora desses casos, a coleção é classificada como decrescente.
+  A classificação de estabilidade também verifica singularidades.
+- A aprovação conjunta exige aprovação das duas condições. Não equivale
+  a uma prova de estabilidade uniforme nem se generaliza a outras malhas/normas.
+- Autovalores nulos não detectados nos testes N=2,4,6,8 não são uma contagem
+  completa do núcleo nem um diagnóstico espectral adicional da malha N=16.
+- A referência beta contínua não é limiar universal para aprovação de beta_h.
+
+Material para disponibilização junto ao futuro QR code: este documento,
+resultados.json, demos darcy.py e comparacao_pares_darcy.py e implementação
+ASCoT/Firedrake correspondente. Nenhum endereço público foi presumido.

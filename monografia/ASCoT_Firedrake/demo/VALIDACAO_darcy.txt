@@ -1,50 +1,398 @@
-
-Number of elements passing the Darcy inf-sup test: 47
-These are:
 Mixed<Vector<2 x CG2(None,?)>, CG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.9762, 0.97566, 0.97561, 0.9756]
+rates = 	 [0.000791, 0.000138, 3.12e-05]
+InfSupCollection: alpha_h
+values = 	 [0.0019201, 0.00050112, 0.00022453, 0.00012659]
+rates = 	 [1.94, 1.98, 1.99]
 Mixed<Vector<2 x CG3(None,?)>, CG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97628, 0.97567, 0.97561, 0.9756]
+rates = 	 [0.000902, 0.000149, 3.41e-05]
+InfSupCollection: alpha_h
+values = 	 [0.00069833, 0.00017895, 7.9909e-05, 4.5008e-05]
+rates = 	 [1.96, 1.99, 2]
 Mixed<Vector<2 x CG3(None,?)>, CG2(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97559, 0.97559, 0.97559]
+rates = 	 [3.83e-05, 1.95e-06, 2.9e-07]
+InfSupCollection: alpha_h
+values = 	 [0.00071293, 0.00018249, 8.1519e-05, 4.5935e-05]
+rates = 	 [1.97, 1.99, 1.99]
 Mixed<Vector<2 x CG4(None,?)>, CG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97628, 0.97567, 0.97561, 0.9756]
+rates = 	 [0.000909, 0.000149, 3.41e-05]
+InfSupCollection: alpha_h
+values = 	 [0.00031478, 8.0308e-05, 3.5814e-05, 2.0161e-05]
+rates = 	 [1.97, 1.99, 2]
 Mixed<Vector<2 x CG4(None,?)>, CG2(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97559, 0.97559, 0.97559]
+rates = 	 [4.18e-05, 2.02e-06, 2.97e-07]
+InfSupCollection: alpha_h
+values = 	 [0.00032556, 8.1994e-05, 3.6496e-05, 2.0539e-05]
+rates = 	 [1.99, 2, 2]
 Mixed<Vector<2 x CG4(None,?)>, CG3(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97559, 0.97559, 0.97559, 0.97559]
+rates = 	 [1.44e-06, 1.23e-08, 6.4e-10]
+InfSupCollection: alpha_h
+values = 	 [0.00033605, 8.5431e-05, 3.8103e-05, 2.1456e-05]
+rates = 	 [1.98, 1.99, 2]
+Mixed<Vector<2 x CG1(None,?)>, DG0(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.96443, 0.84717, 0.71668, 0.60558]
+rates = 	 [0.187, 0.413, 0.586]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [3.46e-14, 3.29e-14, 2.26e-13]
 Mixed<Vector<2 x CG2(None,?)>, DG0(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.98074, 0.97717, 0.97632, 0.97601]
+rates = 	 [0.00526, 0.00214, 0.00112]
+InfSupCollection: alpha_h
+values = 	 [0.0023217, 0.00062789, 0.00028454, 0.00016123]
+rates = 	 [1.89, 1.95, 1.97]
 Mixed<Vector<2 x CG2(None,?)>, DG1(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.97603, 0.97563, 0.9756, 0.9756]
+rates = 	 [0.000597, 6.7e-05, 1.66e-05]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [2.1e-13, 4.03e-13, 1.31e-12]
 Mixed<Vector<2 x CG3(None,?)>, DG0(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.98086, 0.97718, 0.97633, 0.97601]
+rates = 	 [0.00542, 0.00217, 0.00112]
+InfSupCollection: alpha_h
+values = 	 [0.0008589, 0.00022015, 9.8188e-05, 5.5315e-05]
+rates = 	 [1.96, 1.99, 1.99]
 Mixed<Vector<2 x CG3(None,?)>, DG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97608, 0.97563, 0.9756, 0.9756]
+rates = 	 [0.000664, 7.36e-05, 1.82e-05]
+InfSupCollection: alpha_h
+values = 	 [0.0011807, 0.00030101, 0.00013392, 7.5343e-05]
+rates = 	 [1.97, 2, 2]
 Mixed<Vector<2 x CG3(None,?)>, DG2(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97224, 0.9673, 0.96485]
+rates = 	 [0.005, 0.0126, 0.00885]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [6.14e-13, 2.7e-12, 5.7e-12]
 Mixed<Vector<2 x CG4(None,?)>, DG0(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.98087, 0.97718, 0.97633, 0.97601]
+rates = 	 [0.00543, 0.00217, 0.00112]
+InfSupCollection: alpha_h
+values = 	 [0.00036986, 9.4086e-05, 4.2037e-05, 2.3701e-05]
+rates = 	 [1.97, 1.99, 1.99]
 Mixed<Vector<2 x CG4(None,?)>, DG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97608, 0.97563, 0.9756, 0.9756]
+rates = 	 [0.000667, 7.38e-05, 1.82e-05]
+InfSupCollection: alpha_h
+values = 	 [0.00045363, 0.00011655, 5.2111e-05, 2.9344e-05]
+rates = 	 [1.96, 1.99, 2]
 Mixed<Vector<2 x CG4(None,?)>, DG2(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97559, 0.97559, 0.97559]
+rates = 	 [3.58e-05, 1.05e-06, 1.21e-07]
+InfSupCollection: alpha_h
+values = 	 [0.00072932, 0.00018246, 8.1103e-05, 4.5622e-05]
+rates = 	 [2, 2, 2]
 Mixed<Vector<2 x CG4(None,?)>, DG3(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.97559, 0.97559, 0.97559, 0.97559]
+rates = 	 [1.08e-06, 8.08e-09, 4.28e-10]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [2.8e-12, 7.55e-12, 1.41e-11]
 Mixed<RT2(None,?), CG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97605, 0.97565, 0.9756, 0.9756]
+rates = 	 [0.00059, 0.00012, 2.66e-05]
+InfSupCollection: alpha_h
+values = 	 [0.0023065, 0.00058228, 0.00025723, 0.00014419]
+rates = 	 [1.99, 2.01, 2.01]
 Mixed<RT3(None,?), CG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97626, 0.97567, 0.97561, 0.9756]
+rates = 	 [0.000884, 0.000148, 3.4e-05]
+InfSupCollection: alpha_h
+values = 	 [0.00084222, 0.00020735, 9.0918e-05, 5.0824e-05]
+rates = 	 [2.02, 2.03, 2.02]
 Mixed<RT3(None,?), CG2(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97559, 0.97559, 0.97559]
+rates = 	 [3.13e-05, 1.71e-06, 2.61e-07]
+InfSupCollection: alpha_h
+values = 	 [0.00089677, 0.00021069, 9.1691e-05, 5.1092e-05]
+rates = 	 [2.09, 2.05, 2.03]
 Mixed<RT4(None,?), CG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97628, 0.97567, 0.97561, 0.9756]
+rates = 	 [0.000907, 0.000149, 3.41e-05]
+InfSupCollection: alpha_h
+values = 	 [0.00038915, 9.8191e-05, 4.3605e-05, 2.4489e-05]
+rates = 	 [1.99, 2, 2.01]
 Mixed<RT4(None,?), CG2(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97559, 0.97559, 0.97559]
+rates = 	 [4.15e-05, 2.01e-06, 2.96e-07]
+InfSupCollection: alpha_h
+values = 	 [0.00040323, 9.9645e-05, 4.3878e-05, 2.4583e-05]
+rates = 	 [2.02, 2.02, 2.01]
 Mixed<RT4(None,?), CG3(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97559, 0.97559, 0.97559, 0.97559]
+rates = 	 [1.29e-06, 1.11e-08, 5.78e-10]
+InfSupCollection: alpha_h
+values = 	 [0.00044018, 0.00010429, 4.552e-05, 2.54e-05]
+rates = 	 [2.08, 2.04, 2.03]
 Mixed<RT1(None,?), DG0(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.97682, 0.97597, 0.97577, 0.97569]
+rates = 	 [0.00126, 0.000508, 0.000265]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [2.74e-14, 2.47e-13, 2.6e-13]
 Mixed<RT2(None,?), DG0(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.98049, 0.97715, 0.97632, 0.97601]
+rates = 	 [0.00492, 0.00211, 0.00111]
+InfSupCollection: alpha_h
+values = 	 [0.0022041, 0.00055706, 0.0002477, 0.00013935]
+rates = 	 [1.98, 2, 2]
 Mixed<RT2(None,?), DG1(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.97587, 0.97561, 0.9756, 0.97559]
+rates = 	 [0.000373, 4.2e-05, 1.04e-05]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [5.85e-13, 1.13e-12, 3.17e-12]
 Mixed<RT3(None,?), DG0(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.98085, 0.97718, 0.97633, 0.97601]
+rates = 	 [0.0054, 0.00217, 0.00112]
+InfSupCollection: alpha_h
+values = 	 [0.0010889, 0.00027249, 0.00012113, 6.8137e-05]
+rates = 	 [2, 2, 2]
 Mixed<RT3(None,?), DG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97607, 0.97563, 0.9756, 0.9756]
+rates = 	 [0.000649, 7.32e-05, 1.81e-05]
+InfSupCollection: alpha_h
+values = 	 [0.0011887, 0.00029832, 0.0001327, 7.4668e-05]
+rates = 	 [1.99, 2, 2]
 Mixed<RT3(None,?), DG2(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.97561, 0.97559, 0.97559, 0.97559]
+rates = 	 [2.56e-05, 7.52e-07, 8.64e-08]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [2.26e-12, 9.4e-12, 1.28e-11]
 Mixed<RT4(None,?), DG0(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.98087, 0.97718, 0.97633, 0.97601]
+rates = 	 [0.00542, 0.00217, 0.00112]
+InfSupCollection: alpha_h
+values = 	 [0.00039999, 0.0001015, 4.5165e-05, 2.5407e-05]
+rates = 	 [1.98, 2, 2]
 Mixed<RT4(None,?), DG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97608, 0.97563, 0.9756, 0.9756]
+rates = 	 [0.000666, 7.38e-05, 1.82e-05]
+InfSupCollection: alpha_h
+values = 	 [0.00062575, 0.00015663, 6.9622e-05, 3.9164e-05]
+rates = 	 [2, 2, 2]
 Mixed<RT4(None,?), DG2(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97559, 0.97559, 0.97559]
+rates = 	 [3.55e-05, 1.05e-06, 1.21e-07]
+InfSupCollection: alpha_h
+values = 	 [0.00071831, 0.00018047, 8.0338e-05, 4.5225e-05]
+rates = 	 [1.99, 2, 2]
 Mixed<RT4(None,?), DG3(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.97559, 0.97559, 0.97559, 0.97559]
+rates = 	 [9.23e-07, 6.86e-09, 3.63e-10]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [6.47e-12, 1.72e-11, 6.32e-11]
 Mixed<BDM2(None,?), CG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97624, 0.97566, 0.97561, 0.9756]
+rates = 	 [0.000858, 0.000145, 3.31e-05]
+InfSupCollection: alpha_h
+values = 	 [0.0017432, 0.00044268, 0.00019681, 0.00011071]
+rates = 	 [1.98, 2, 2]
 Mixed<BDM3(None,?), CG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97628, 0.97567, 0.97561, 0.9756]
+rates = 	 [0.000906, 0.000149, 3.41e-05]
+InfSupCollection: alpha_h
+values = 	 [0.00067156, 0.00016919, 7.5217e-05, 4.2311e-05]
+rates = 	 [1.99, 2, 2]
 Mixed<BDM3(None,?), CG2(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97559, 0.97559, 0.97559]
+rates = 	 [3.99e-05, 1.96e-06, 2.91e-07]
+InfSupCollection: alpha_h
+values = 	 [0.00068042, 0.00017083, 7.5943e-05, 4.2719e-05]
+rates = 	 [1.99, 2, 2]
 Mixed<BDM4(None,?), CG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97628, 0.97567, 0.97561, 0.9756]
+rates = 	 [0.000909, 0.000149, 3.41e-05]
+InfSupCollection: alpha_h
+values = 	 [0.00030918, 7.7624e-05, 3.4502e-05, 1.9408e-05]
+rates = 	 [1.99, 2, 2]
 Mixed<BDM4(None,?), CG2(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97559, 0.97559, 0.97559]
+rates = 	 [4.18e-05, 2.02e-06, 2.97e-07]
+InfSupCollection: alpha_h
+values = 	 [0.00031548, 7.9179e-05, 3.5194e-05, 1.9797e-05]
+rates = 	 [1.99, 2, 2]
 Mixed<BDM4(None,?), CG3(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97559, 0.97559, 0.97559, 0.97559]
+rates = 	 [1.45e-06, 1.24e-08, 6.43e-10]
+InfSupCollection: alpha_h
+values = 	 [0.00032498, 8.1464e-05, 3.6209e-05, 2.0368e-05]
+rates = 	 [2, 2, 2]
 Mixed<BDM1(None,?), DG0(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.98034, 0.97708, 0.97629, 0.97599]
+rates = 	 [0.0048, 0.00202, 0.00106]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [4.37e-14, 2.88e-13, 3.97e-13]
 Mixed<BDM2(None,?), DG0(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.98083, 0.97718, 0.97632, 0.97601]
+rates = 	 [0.00537, 0.00216, 0.00112]
+InfSupCollection: alpha_h
+values = 	 [0.0019951, 0.00050682, 0.00022559, 0.00012692]
+rates = 	 [1.98, 2, 2]
 Mixed<BDM2(None,?), DG1(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.97605, 0.97563, 0.9756, 0.9756]
+rates = 	 [0.000622, 6.98e-05, 1.73e-05]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [9.15e-13, 9.61e-13, 5.08e-12]
 Mixed<BDM3(None,?), DG0(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.98087, 0.97718, 0.97633, 0.97601]
+rates = 	 [0.00542, 0.00217, 0.00112]
+InfSupCollection: alpha_h
+values = 	 [0.00074349, 0.00018598, 8.2665e-05, 4.6501e-05]
+rates = 	 [2, 2, 2]
 Mixed<BDM3(None,?), DG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97608, 0.97563, 0.9756, 0.9756]
+rates = 	 [0.000665, 7.37e-05, 1.82e-05]
+InfSupCollection: alpha_h
+values = 	 [0.00095206, 0.00024311, 0.00010813, 6.083e-05]
+rates = 	 [1.97, 2, 2]
 Mixed<BDM3(None,?), DG2(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97559, 0.97559, 0.97559]
+rates = 	 [3.39e-05, 9.97e-07, 1.15e-07]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [1.98e-12, 1.08e-11, 1.59e-11]
 Mixed<BDM4(None,?), DG0(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.98087, 0.97718, 0.97633, 0.97601]
+rates = 	 [0.00543, 0.00217, 0.00112]
+InfSupCollection: alpha_h
+values = 	 [0.00033218, 8.3088e-05, 3.6933e-05, 2.0776e-05]
+rates = 	 [2, 2, 2]
 Mixed<BDM4(None,?), DG1(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97608, 0.97563, 0.9756, 0.9756]
+rates = 	 [0.000667, 7.38e-05, 1.82e-05]
+InfSupCollection: alpha_h
+values = 	 [0.00042335, 0.00010688, 4.7514e-05, 2.6727e-05]
+rates = 	 [1.99, 2, 2]
 Mixed<BDM4(None,?), DG2(None,?)>
+[1;37;31mDiscretization family is: Unstable. [0m
+InfSupCollection: beta_h
+values = 	 [0.97562, 0.97559, 0.97559, 0.97559]
+rates = 	 [3.58e-05, 1.05e-06, 1.21e-07]
+InfSupCollection: alpha_h
+values = 	 [0.00059874, 0.00015245, 6.8043e-05, 3.8311e-05]
+rates = 	 [1.97, 1.99, 2]
+Mixed<BDM4(None,?), DG3(None,?)>
+[1;37;32mDiscretization family is: Stable.[0m
+InfSupCollection: beta_h
+values = 	 [0.97559, 0.97559, 0.97559, 0.97559]
+rates = 	 [1.09e-06, 8.1e-09, 4.28e-10]
+InfSupCollection: alpha_h
+values = 	 [1, 1, 1, 1]
+rates = 	 [7.98e-12, 3.03e-11, 8.88e-11]
+
+Number of elements passing the Darcy Brezzi tests: 11
+These are:
+Mixed<Vector<2 x CG2(None,?)>, DG1(None,?)>
+Mixed<Vector<2 x CG3(None,?)>, DG2(None,?)>
+Mixed<Vector<2 x CG4(None,?)>, DG3(None,?)>
+Mixed<RT1(None,?), DG0(None,?)>
+Mixed<RT2(None,?), DG1(None,?)>
+Mixed<RT3(None,?), DG2(None,?)>
+Mixed<RT4(None,?), DG3(None,?)>
+Mixed<BDM1(None,?), DG0(None,?)>
+Mixed<BDM2(None,?), DG1(None,?)>
+Mixed<BDM3(None,?), DG2(None,?)>
 Mixed<BDM4(None,?), DG3(None,?)>

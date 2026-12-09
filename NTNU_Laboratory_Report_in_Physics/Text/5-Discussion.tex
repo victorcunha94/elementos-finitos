@@ -1,13 +1,31 @@
 \section{Discussão e limites}\label{sec:discussao}
-A ausência de núcleo de pressão e a pequena variação das constantes
-são evidências numéricas de estabilidade para a família estudada.
-Cinco malhas não constituem uma prova de limite uniforme quando
-$h\to0$. As magnitudes pequenas estão associadas ao domínio e às
-normas adotadas, não à presença de temperatura.
+Taylor--Hood mostra por que não basta testar $b$: a constante $\beta_h$
+permanece aproximadamente constante enquanto $\alpha_h$ diminui.
+Isso é compatível com a distinção entre núcleo discreto e núcleo contínuo.
+CG1--DG0 mostra a situação complementar: a inclusão da divergência na
+pressão dá $\alpha_h=1$, mas a sequência de $\beta_h$ é reprovada.
 
-O teste de Brezzi depende de $b$, dos espaços, dos contornos e das
-normas. Com essas escolhas fixas, variar apenas $\mu/K$ modifica
-$H$ e pode modificar $\gamma_h$ e $\alpha_h$, mas não $\beta_h$.
-Essa distinção será essencial ao estudar a realimentação térmica.
-O presente experimento não avalia estabilidade temporal nem
-convergência de uma iteração não linear.
+As 11 aprovações são previsões numéricas para o domínio, contornos,
+normas, malhas e limiares usados. Não são provas de cotas uniformes
+quando $h\to0$. Nesta execução, os 192 valores de $\beta_h$ e os 192 de
+$\alpha_h$ foram positivos; não foram detectados modos nulos.
+As reprovações ocorreram pelo critério de decaimento.
+O menor $\alpha_h$ retornado foi aproximadamente $1{,}94\times10^{-5}$,
+próximo do corte $10^{-5}$; refinamentos adicionais exigiriam examinar
+a sensibilidade à tolerância, em vez de interpretar um zero filtrado
+como prova automática de um núcleo exato.
+
+A contagem de zeros retornados não determina a dimensão total do núcleo
+quando só parte do espectro foi solicitada. Imagens de esparsidade
+não revelam, por si sós, posto ou estabilidade. A concordância dos dois
+demos verifica consistência da implementação e do tratamento dos dados,
+mas ambos usam o mesmo ASCoT e não constituem validações espectrais independentes.
+Temperatura, estabilidade temporal e convergência de solvers não lineares
+não foram avaliadas.
+
+Arnold--Rognes \cite{ArnoldRognes2009} investigam outras famílias de malhas
+e graus, além da malha diagonal. Suas conclusões sobre estabilidade reduzida
+não devem ser generalizadas como estabilidade do espaço completo em qualquer
+triangulação. Nosso resultado CG$i$/DG$(i-1)$ nas malhas diagonais é coerente
+com o comportamento descrito para graus baixos; o estudo atual não reproduz
+a análise de todas as malhas do artigo.

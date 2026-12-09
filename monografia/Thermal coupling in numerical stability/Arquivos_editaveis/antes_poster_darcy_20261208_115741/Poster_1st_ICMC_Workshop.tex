@@ -1,0 +1,125 @@
+\documentclass[final]{beamer} % beamer 3.10: do NOT use option hyperref={pdfpagelabels=false} !
+%\documentclass[final,hyperref={pdfpagelabels=false}]{beamer} % beamer 3.07: get rid of beamer warnings
+\mode<presentation> {  %% check http://www-i6.informatik.rwth-aachen.de/~dreuw/latexbeamerposter.php for examples
+\usetheme{icmc}    %% you should define your own theme e.g. for big headlines using your own logos 
+}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amsmath,amsthm, amssymb, latexsym}
+%\usepackage{times}\usefonttheme{professionalfonts}  % times is obsolete
+\usefonttheme[onlymath]{serif}
+%\boldmath
+%\usepackage[orientation=portrait,size=a0,scale=1.4,debug]{beamerposter}                       % e.g. for DIN-A0 poster
+%\usepackage[orientation=portrait,size=a1,scale=1.4,grid,debug]{beamerposter}                  % e.g. for DIN-A1 poster, with optional grid and debug output
+\usepackage[size=custom,width=90,height=110,scale=1.3]{beamerposter}                     % e.g. for custom size poster
+%\usepackage[size=custom,width=84,height=119,scale=1.3]{beamerposter}     % A0 é o padrão do evento
+%\usepackage[orientation=portrait,size=a0,scale=1.0,printer=rwth-glossy-uv.df]{beamerposter}   % e.g. for DIN-A0 poster with rwth-glossy-uv printer check
+% ...
+\usepackage{epstopdf} 
+\usepackage{epsfig}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{float}
+\setlength{\textheight}{80cm}
+\setlength{\footskip}{10cm}
+
+\geometry{
+    hmargin=2.5cm, % little modification of margins
+}
+
+% Fix footer size due to change of paper size
+%\usepackage{layouts}
+\makeatletter
+\patchcmd{\beamer@calculateheadfoot}{\advance\footheight by 4pt}{\advance\footheight by 6cm}{}{}
+\makeatother
+
+\usepackage{natbib}
+\def\bibfont{\footnotesize}
+\renewcommand{\bibsection}{\subsubsection*{\bibname } }
+
+\renewcommand\figurename{Figura}
+
+ 
+% Comando para calcular tamanho da fonte.   
+\makeatletter
+\newcommand\thefontsize[1]{{#1 The current font size is: \f@size pt\par}}
+\makeatother
+
+\title{Formulações Implícitas para Simulação de Transporte Térmico em Meios Porosos \\}
+\author{Mateus Mitsuo Goto Dakuzaku \quad Victor Matheus da Cunha Santos \quad Fabrício Simeoni de Sousa}
+\institute{Instituto de Ciências Matemáticas e de Computação (ICMC), Universidade de São Paulo (USP)}
+
+\begin{document}
+%   \printinunitsof{cm}{\pagevalues}
+%   \pagediagram
+
+  \begin{frame}{} 
+  \begin{multicols}{3}
+    \section{Introdução}
+    
+    Neste trabalho, comparamos os métodos iterativos de Picard e Newton na simulação do transporte térmico em meios porosos heterogêneos. O modelo considera a equação da energia acoplada ao escoamento descrito pela Lei de Darcy e pela conservação de massa, sendo implementado computacionalmente em FEniCSx.
+
+    O acoplamento entre escoamento e transporte térmico ocorre por meio da densidade, descrita pela aproximação de Boussinesq, e da viscosidade, ambas dependentes da temperatura. Essa dependência torna o problema não linear. 
+
+    O objetivo desta análise é comparar o custo computacional e o comportamento numérico dessas abordagens em diferentes regimes de não linearidade \cite{Dakuzaku2025Modelagem}.
+
+  \vspace*{-0.5cm}
+\section{Formulação Matricial Acoplada}
+
+  O problema de escoamento não-isotérmico em meio poroso, formulada de maneira implícita, no passo de tempo $n+1$, considerando as incógnitas velocidade ($\mathbf{U}$), pressão ($\mathbf{P}$) e temperatura ($\mathbf{T}$), pode ser representado por um sistema algébrico não-linear com estrutura em blocos: 
+  {\small
+    \begin{equation}
+    \label{eq:sistema_global}
+    \begin{bmatrix}
+    \mathbf{M}_{\mu}(\mathbf{T}) & \mathbf{G} & \mathbf{B}_T \\
+    \mathbf{D} & \mathbf{0} & \mathbf{0} \\
+    \mathbf{0} & \mathbf{0} & \mathbf{M}_c + \Delta t \left[ \mathbf{A}(\mathbf{U,T}) + \mathbf{K}_c \right]
+    \end{bmatrix}^{n+1}
+    \begin{bmatrix}
+    \mathbf{U} \\
+    \mathbf{P} \\
+    \mathbf{T}
+    \end{bmatrix}^{n+1} 
+    = 
+    \begin{bmatrix}
+    \mathbf{B}_{T_0} + \mathbf{F}_g \\
+    \mathbf{0} \\
+    \mathbf{M}_c \mathbf{T}^n + \Delta t \ \mathbf{F}_h
+    \end{bmatrix}
+    \end{equation}
+}
+\vspace{0.5cm}
+\noindent Onde definimos os espaços de aproximação discretos:
+\begin{itemize}
+    \item Velocidade: $\mathbf{u}_h = \sum U_j \phi_j$ (Vetorial)
+    \item Pressão: $p_h = \sum P_j \psi_j$ (Escalar)
+    \item Temperatura: $T_h = \sum T_j \omega_j$ (Escalar)
+\end{itemize}
+
+\vspace{-1cm}
+\hspace{1cm}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Figures/DOMINIO.png}
+    \caption{Representação do domínio $\Omega$.}
+    \label{fig:Principal_dominio}
+\end{figure}
+%
+
+\section{Conclusões}
+
+    %Os resultados preliminares indicam que o método de Newton apresenta desempenho competitivo em relação ao método de Picard na simulação do transporte térmico em meios porosos heterogêneos. Embora cada iteração de Newton tenha maior custo computacional, sua maior robustez pode favorecer a convergência em problemas com acoplamento não linear mais intenso.
+    Os resultados preliminares indicam que, para o caso analisado, o método de Picard apresentou menor tempo computacional do que o método de Newton, com 1807.90s contra 2094.29s, respectivamente. Ainda assim, o método de Newton permanece relevante por sua maior robustez potencial em problemas com acoplamento não linear mais intenso, de modo que a escolha do método não deve se basear apenas no tempo total de execução.
+
+    \section{Referências}
+    
+    \bibliographystyle{abbrv}
+
+    \bibliography{ICMC_1st_WS.bib}
+
+    \end{multicols}
+\end{frame}
+
+
+\end{document}

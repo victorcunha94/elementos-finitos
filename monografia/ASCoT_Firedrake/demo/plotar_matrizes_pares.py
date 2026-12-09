@@ -3,6 +3,7 @@ Uso: python demo/plotar_matrizes_pares.py resultados_analise/pares_darcy_...
 """
 from pathlib import Path
 import numpy as np
+import re
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -17,6 +18,9 @@ def plotar(pasta):
     for arquivo in sorted(pasta.glob('matrizes_*_N4.npz')):
         with np.load(arquivo) as dados:
             nome = str(dados['nome'])
+            partes = re.findall(r'(CG|DG|RT|BDM)(\d+)', nome)
+            if len(partes) == 2:
+                nome = '-'.join(f'{familia}{grau}' for familia, grau in partes)
             nv = int(dados['nv'])
             par = arquivo.stem.removeprefix('matrizes_').removesuffix('_N4')
             for chave, titulo in titulos.items():

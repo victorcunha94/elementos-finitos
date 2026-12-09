@@ -1,157 +1,59 @@
-\section{Resultados da referência linear}\label{sec:resultados}
-A Tabela~\ref{tab:darcy} apresenta as duas constantes inf-sup.
-Em todas as malhas, $\ker D^T=\{0\}$ e $\alpha_h=1$ dentro da
-precisão numérica. O menor autovalor de Brezzi é aproximadamente
-$5{,}49\times10^{-6}$, confirmando que um limiar absoluto de
-$10^{-5}$ classificaria incorretamente esse modo como nulo.
+\section{Resultados numéricos}\label{sec:resultados}
+No quadrado unitário, as 48 famílias em quatro malhas totalizam 192 combinações
+par/malha. O comparativo reproduziu as classificações do demo mínimo:
+\textbf{11 famílias aprovadas nas duas condições de Brezzi}.
+São elas CG2--DG1, CG3--DG2, CG4--DG3; RT1--DG0 até RT4--DG3;
+e BDM1--DG0 até BDM4--DG3, sempre com grau da pressão uma unidade menor.
+A aprovação é a previsão numérica do ASCoT para estas malhas e parâmetros,
+não uma prova de estabilidade uniforme.
+
+A Tabela~\ref{tab:ascot-atual} seleciona sete pares desse conjunto.
+As Figuras~\ref{fig:ascot-beta} e \ref{fig:ascot-alpha} apresentam as duas
+constantes. Taylor--Hood CG2--CG1 mantém $\beta_h$ próximo de $0{,}976$,
+mas $\alpha_h$ cai de $1{,}9201\times10^{-3}$ para $1{,}2659\times10^{-4}$,
+com taxa próxima de dois. Assim, a aprovação do teste de pressão isolado
+não se mantém quando a coercividade no núcleo é incluída.
+
+CG1--DG0 ilustra o comportamento complementar: $\alpha_h=1$, mas
+$\beta_h$ diminui de $0{,}96443$ para $0{,}60558$. A heurística do ASCoT
+identifica decaimento e reprova a família. Os pares RT/DG e BDM/DG de graus
+compatíveis têm $\alpha_h=1$ dentro da precisão numérica e constantes inf-sup
+sem decaimento significativo nesse intervalo.
+
+Todas as constantes, taxas e decisões vêm de \texttt{test\_stability}.
+A conferência entre os dois executáveis comparou as 48 classificações e as
+constantes com a saída arredondada do demo mínimo, com tolerância relativa
+$5\times10^{-5}$. O JSON conserva os valores sem arredondamento de apresentação;
+os gráficos e tabelas são produzidos somente por leitura desse arquivo.
+
+
+\subsection{Conferência com Rognes e solução oscilatória}
+Na Seção~36.6.1 do capítulo \cite{Rognes2011ASCoT}, os valores publicados
+para CG1--DG0 e RT1--DG0 coincidem com os nossos em $N=2,4,6,8$,
+com diferença absoluta inferior a $5\times10^{-6}$, compatível com o
+arredondamento a cinco casas decimais. O capítulo inclui ainda $N=10$,
+que não pertence à varredura atual. Essa é uma conferência externa limitada
+a esses dois pares e aos dígitos publicados.
+
+A Figura~\ref{fig:rognes-solucao} reproduz o contraste da Figura~36.1:
+CG1--DG0 produz oscilações na pressão e RT1--DG0 acompanha a solução suave.
+Em $N=16$, a solução exata varia entre zero e um; CG1--DG0 alcança
+aproximadamente $-0{,}916$ e $2{,}410$, enquanto RT1--DG0 permanece entre
+$0{,}00318$ e $0{,}99253$.
 \begin{table}[H]
 \centering
-\caption{Darcy RT1/DG0: constantes calculadas com normas fixas.
-$\beta_h$ é a constante do par; $\gamma_h$, a do operador completo.}
-\label{tab:darcy}
+\caption{Erro $L^2$ de pressão no experimento complementar da Figura~36.1.}
 \begin{tabular}{rrr}
 \toprule
-$N$ & $10^3\beta_h$ & $10^6\gamma_h$\\
+$N$ & CG1--DG0 & RT1--DG0\\
 \midrule
-2  & 2,343089 & 5,490066\\
-4  & 2,342748 & 5,488468\\
-6  & 2,342622 & 5,487877\\
-8  & 2,342573 & 5,487650\\
-10 & 2,342550 & 5,487541\\
+8 & 0,409233 & 0,065174\\
+16 & 0,832837 & 0,032690\\
+32 & 1,676432 & 0,016358\\
 \bottomrule
 \end{tabular}
 \end{table}
-
-A variação relativa de $\beta_h$ entre a primeira e a última malha
-é inferior a $0{,}024\%$. Os resíduos relativos do lápis espectral
-ficaram abaixo de $5\times10^{-16}$; SVD, QZ e ASCoT concordaram
-nas tolerâncias verificadas pelo programa.
-Na solução física, os erros RMS de velocidade e de pressão em relação
-à projeção DG0 ficaram abaixo de $5\times10^{-15}$ e
-$1{,}2\times10^{-12}$, respectivamente.
-O erro de pressão em relação à função afim exata, porém, não é nulo:
-$E_p$ decresceu de $79{,}0263$ para $15{,}8053$, de acordo com a
-referência $L_x/(N\sqrt{18})$. Isso distingue erro algébrico de erro
-de aproximação. Os fluxos integrados foram $-365{,}76$ na entrada,
-$365{,}76$ na saída e zero nas paredes.
-
-\subsection{Pressão calculada e representação em faixas}
-As Figuras~\ref{fig:pressao-faixas} e \ref{fig:pressao-bandas} mostram
-os campos físicos para $N=10$, em apresentação inspirada nos
-\emph{pressure band-plots} de Chapelle--Bathe \cite{ChapelleBathe1993}.
-Diferentemente dos modos espectrais, estas imagens representam a solução
-do problema com fluxo imposto. Os limites das faixas de pressão são
-idênticos nos campos exato e calculado.
-
-A pressão exata $p=L_x-x$ apresenta faixas verticais. A aproximação DG0
-é constante em cada triângulo e coincide, neste experimento, com a média
-da pressão exata na célula. Por isso, suas faixas têm bordas alinhadas
-às arestas da malha. Esses degraus são próprios da aproximação e não
-constituem, isoladamente, evidência de instabilidade.
-
-O erro pontual $p_h-p$ varia linearmente dentro de cada célula e muda
-de sinal em torno da média local. Ele é representado em DG1, sem
-suavização entre elementos; os extremos da escala são avaliados nos
-vértices locais. Para $N=10$, o erro RMS é $15{,}8053$ e o maior
-módulo do erro é aproximadamente $44{,}704$. Para $N=4$, os valores
-correspondentes são $39{,}5131$ e $111{,}760$. A redução acompanha a
-ordem um esperada para a aproximação constante da pressão afim.
-
-\subsection{Graus de liberdade e tipo de célula}
-O diagrama da Figura~\ref{fig:rt-dofs}, gerado com Symfem, representa
-os três graus de liberdade do elemento RT0 clássico no triângulo de
-referência: momentos do fluxo normal nas arestas. As setas indicam as
-orientações adotadas pelo gerador; não são velocidades calculadas.
-A pressão DG0 acrescenta um grau de liberdade por célula.
-Sinais, ordem e normalização da base do Symfem podem diferir dos usados
-pelo Firedrake, embora representem o mesmo espaço local.
-A troca por quadriláteros exige a família correspondente, como
-RTCF1/DQ0 no Firedrake. Ela altera as bases, a quantidade de graus de
-liberdade e as matrizes. Uma comparação deve manter domínio, contornos,
-propriedades e normas e avaliar erro e estabilidade sob refinamento.
-Essa comparação ainda não foi executada; os resultados aqui apresentados
-são exclusivamente triangulares.
-
-\subsection{Leitura das matrizes, espectros e modos}
-Na Figura~\ref{fig:matrizes}, cada ponto indica uma entrada não nula,
-e não sua magnitude. As linhas vermelhas separam velocidade e pressão
-no operador físico $J$. O bloco de pressão de $J$ é nulo; o acoplamento
-é produzido pela divergência $D$. A matriz $M_V$ define a norma
-$H(\mathrm{div})$ e não deve ser confundida com o bloco físico $H$.
-Todos os gráficos usam apenas graus de liberdade livres.
-
-A Figura~\ref{fig:espectros} distingue dois problemas. À esquerda,
-os autovalores positivos de $S\eta=\lambda M_Q\eta$ fornecem
-$\beta_h=\sqrt{\lambda_{\min}}$. À direita, o operador simétrico de
-Darcy tem autovalores positivos e negativos; o menor módulo fornece
-$\gamma_h$. A escala simétrica logarítmica permite ver os valores
-negativos pequenos sem descartá-los. O sinal negativo é próprio do
-ponto de sela, não um critério de instabilidade.
-
-A Figura~\ref{fig:modos} mostra os dois primeiros modos de pressão do
-teste de Brezzi. Ambos têm norma $L^2$ unitária; o sinal global é
-arbitrário. Eles identificam direções de pressão segundo a intensidade
-do acoplamento com a velocidade e não representam a solução física.
-Neste experimento não são modos nulos. As imagens das funções de base
-locais, por sua vez, descrevem o elemento de referência e não esses
-modos globais.
-
-As figuras foram reunidas ao final em largura ampliada, com versões
-vetoriais PDF para seleção e composição posterior do pôster. As malhas
-$N=4$ e $N=10$ permitem comparar aproximação e refinamento sem confundir
-mudanças de escala do erro com alterações da pressão física.
-
-
-\subsection{Comparação de sete pares velocidade--pressão}
-A Tabela~\ref{tab:pares-darcy} e a Figura~\ref{fig:comparacao-pares}
-reúnem 35 testes: sete pares nas mesmas cinco malhas triangulares.
-Preservaram-se domínio, norma $H(\mathrm{div})\times L^2$ e componente normal
-nula das perturbações à esquerda, no fundo e no topo. Para os espaços CG vetoriais,
-impôs-se somente $u_x=0$ à esquerda e $u_y=0$ no fundo e no topo,
-sem restringir a componente tangencial. A saída de pressão à direita
-permaneceu natural; não se removeu a média de pressão.
-
-RT1--DG0, RT2--DG1, BDM1--DG0 e Taylor--Hood CG2--CG1 apresentaram
-$\beta_h$ próximo de $2{,}34\times10^{-3}$, sem decaimento significativo.
-CG1--DG0 caiu de $1{,}78950\times10^{-3}$ para $3{,}74880\times10^{-4}$,
-uma redução de aproximadamente 79\%, com tendência aproximadamente linear
-em $h$ nas malhas mais finas. Esse par não apresentou núcleo exato nas malhas
-testadas: ausência de autovalores nulos não garante uma cota uniforme positiva.
-
-CG1--CG1 apresentou dois modos nulos em cada malha; RT1--DG1 apresentou
-$4N^2$ modos nulos, chegando a 400 em $N=10$. Neste último par,
-a divergência de RT1 é constante por triângulo, enquanto DG1 tem três graus
-por célula. Dois modos locais de média nula ficam invisíveis ao acoplamento.
-Consequentemente, ambos os pares têm $\beta_h=0$.
-A Figura~\ref{fig:comparacao-reduzida} mostra por que usar apenas o menor
-valor positivo esconderia essa falha.
-
-Todos os espectros foram confrontados com os quadrados dos valores singulares
-ponderados. A contagem do núcleo também foi verificada por uma tolerância
-relativa de posto, independente do corte absoluto $10^{-12}$ em $\lambda$.
-Os resíduos relativos ficaram abaixo de $5{,}1\times10^{-16}$;
-o traço normal das bases livres foi verificado nos lados prescritos.
-RT1--DG0 reproduziu a referência anterior.
-
-Estas previsões se referem exclusivamente à condição inf-sup investigada,
-não à estabilidade completa de Darcy. Para Taylor--Hood, em particular,
-$\operatorname{div}V_h$ não está contido na pressão contínua $Q_h$:
-o núcleo discreto pode conter velocidades com divergência não nula.
-Ainda é necessário estudar a coercividade no núcleo. O bom resultado do teste
-de pressão e a estabilidade conhecida para Stokes não substituem essa análise.
-
-\subsection{Estrutura das matrizes dos sete pares}
-As pranchas finais apresentam separadamente $J$, $M_V$, $D$ e $M_Q$ para cada
-par em $N=4$. Embora a malha seja comum, as dimensões variam com os espaços e
-os graus de liberdade eliminados no contorno. RT e BDM representam fluxos
-normais por momentos; os espaços CG usam componentes nodais compartilhadas.
-Por isso, a forma visual do padrão não pode ser comparada como se todos os
-pares tivessem a mesma base ou ordenação.
-
-Em todos os casos, $J$ mantém a estrutura de ponto de sela, com bloco de
-pressão nulo e acoplamentos $-D$ e $-D^T$. As matrizes de Gram são positivas
-definidas, inclusive nos pares com modos espúrios de pressão. A falha inf-sup
-nesses pares está no núcleo de $D^T$, e não na singularidade de $M_Q$.
-As imagens de esparsidade complementam o teste espectral: não revelam por si
-só dependências lineares nem demonstram estabilidade. Para CG1--DG0,
-a queda de $\beta_h$ ocorre mesmo sem núcleo exato nos testes realizados.
+A conservação discreta é satisfeita em ambos os pares, com discrepância
+inferior a $9\times10^{-13}$; isso não impede as oscilações do par instável.
+O erro de RT1--DG0 diminui com o refinamento, enquanto o erro de CG1--DG0
+cresce neste exemplo. A imagem ilustra o diagnóstico espectral, sem substituí-lo.

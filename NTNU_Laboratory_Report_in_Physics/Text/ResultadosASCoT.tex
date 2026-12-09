@@ -1,0 +1,28 @@
+\section{Resultados atuais: comparação integral pelo ASCoT}
+No quadrado unitário, as 48 famílias em quatro malhas totalizam 192 combinações
+par/malha. O comparativo reproduziu as classificações do demo mínimo:
+\textbf{11 famílias aprovadas nas duas condições de Brezzi}.
+São elas CG2--DG1, CG3--DG2, CG4--DG3; RT1--DG0 até RT4--DG3;
+e BDM1--DG0 até BDM4--DG3, sempre com grau da pressão uma unidade menor.
+A aprovação é a previsão numérica do ASCoT para estas malhas e parâmetros,
+não uma prova de estabilidade uniforme.
+
+A Tabela~\ref{tab:ascot-atual} seleciona sete pares desse conjunto.
+As Figuras~\ref{fig:ascot-beta} e \ref{fig:ascot-alpha} apresentam as duas
+constantes. Taylor--Hood CG2--CG1 mantém $\beta_h$ próximo de $0{,}976$,
+mas $\alpha_h$ cai de $1{,}9201\times10^{-3}$ para $1{,}2659\times10^{-4}$,
+com taxa próxima de dois. Assim, a aprovação do teste de pressão isolado
+não se mantém quando a coercividade no núcleo é incluída.
+
+CG1--DG0 ilustra o comportamento complementar: $\alpha_h=1$, mas
+$\beta_h$ diminui de $0{,}96443$ para $0{,}60558$. A heurística do ASCoT
+identifica decaimento e reprova a família. Os pares RT/DG e BDM/DG de graus
+compatíveis têm $\alpha_h=1$ dentro da precisão numérica e constantes inf-sup
+sem decaimento significativo nesse intervalo.
+
+Todas as constantes, taxas e decisões vêm de \texttt{test\_stability}.
+A conferência entre os dois executáveis comparou as 48 classificações e as
+constantes com a saída arredondada do demo mínimo, com tolerância relativa
+$5\times10^{-5}$. O JSON conserva os valores sem arredondamento de apresentação;
+os gráficos e tabelas são produzidos somente por leitura desse arquivo.
+Os dados anteriores no retângulo não são utilizados nesta comparação.

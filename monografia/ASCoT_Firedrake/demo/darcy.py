@@ -23,18 +23,19 @@ W = create_inner_products(specifications["spaces"])
 
 ascot_parameters["only_stable"] = True
 
-stable_elements = []
-for W_hs in spaces:
-    result = test_stability((a, b), W, W_hs)
-    print(W_hs[0].ufl_element().shortstr(), flush=True)
-    print(result, flush=True)
-    for condition in result.conditions:
-        print(condition, flush=True)
-    if result.is_stable():
-        stable_elements += [W_hs[0].ufl_element()]
-
-print()
-print("Number of elements passing the Darcy Brezzi tests: %d" % len(stable_elements))
-print("These are:")
-for element in stable_elements:
-    print(element.shortstr())
+if __name__ == "__main__":
+    stable_elements = []
+    for W_hs in spaces:
+        result = test_stability((a, b), W, W_hs)
+        print(W_hs[0].ufl_element().shortstr(), flush=True)
+        print(result, flush=True)
+        for condition in result.conditions:
+            print(condition, flush=True)
+        if result.is_stable():
+            stable_elements += [W_hs[0].ufl_element()]
+    
+    print()
+    print("Number of elements passing the Darcy Brezzi tests: %d" % len(stable_elements))
+    print("These are:")
+    for element in stable_elements:
+        print(element.shortstr())

@@ -1,365 +1,271 @@
-\documentclass[final]{beamer} % beamer 3.10: do NOT use option hyperref={pdfpagelabels=false} !
-%\documentclass[final,hyperref={pdfpagelabels=false}]{beamer} % beamer 3.07: get rid of beamer warnings
-\mode<presentation> {  %% check http://www-i6.informatik.rwth-aachen.de/~dreuw/latexbeamerposter.php for examples
-\usetheme{icmc}    %% you should define your own theme e.g. for big headlines using your own logos 
-}
+\documentclass[final]{beamer}
+\usetheme{icmc}
 \usepackage[utf8]{inputenc}
-
-\usepackage{amsmath,amsthm, amssymb, latexsym}
-%\usepackage{times}\usefonttheme{professionalfonts}  % times is obsolete
-\usefonttheme[onlymath]{serif}
-%\boldmath
-%\usepackage[orientation=portrait,size=a0,scale=1.4,debug]{beamerposter}                       % e.g. for DIN-A0 poster
-%\usepackage[orientation=portrait,size=a1,scale=1.4,grid,debug]{beamerposter}                  % e.g. for DIN-A1 poster, with optional grid and debug output
-\usepackage[size=custom,width=90,height=110,scale=1.3]{beamerposter}                     % e.g. for custom size poster
-%\usepackage[size=custom,width=84,height=119,scale=1.3]{beamerposter}     % A0 é o padrão do evento
-%\usepackage[orientation=portrait,size=a0,scale=1.0,printer=rwth-glossy-uv.df]{beamerposter}   % e.g. for DIN-A0 poster with rwth-glossy-uv printer check
-% ...
-\usepackage{epstopdf} 
-\usepackage{epsfig}
-\usepackage{tikz}
-\usepackage{booktabs}
-\usepackage{float}
-\setlength{\textheight}{80cm}
-\setlength{\footskip}{10cm}
-
-\geometry{
-    hmargin=2.5cm, % little modification of margins
-}
-
-% Fix footer size due to change of paper size
-%\usepackage{layouts}
-\makeatletter
-\patchcmd{\beamer@calculateheadfoot}{\advance\footheight by 4pt}{\advance\footheight by 6cm}{}{}
-\makeatother
-
-\usepackage{natbib}
-\def\bibfont{\footnotesize}
-\renewcommand{\bibsection}{\subsubsection*{\bibname } }
-
-\renewcommand\figurename{Figura}
-
- 
-% Comando para calcular tamanho da fonte.   
-\makeatletter
-\newcommand\thefontsize[1]{{#1 The current font size is: \f@size pt\par}}
-\makeatother
-
-\title{Formulações Implícitas para Simulação de Transporte Térmico em Meios Porosos \\}
-\author{Mateus Mitsuo Goto Dakuzaku \quad Victor Matheus da Cunha Santos \quad Fabrício Simeoni de Sousa}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[size=custom,width=84.1,height=118.9,scale=1.1]{beamerposter}
+\geometry{hmargin=2.3cm}
+\definecolor{icmc_blue}{RGB}{25,65,95}
+\definecolor{aprovado}{RGB}{0,100,75}
+\definecolor{reprovado}{RGB}{175,65,25}
+\newcommand{\ponto}[1]{\par\noindent\textcolor{icmc_blue}{\textbullet}\enspace #1\par}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+% Cabeçalho vetorial: texto e moldura preservam nitidez na impressão.
+\newcommand{\cabecalho}{%
+\begin{tikzpicture}
+\node[draw=icmc_blue,line width=3pt,fill=icmc_blue!6,
+      inner xsep=1cm,inner ysep=1cm,
+      text width=\dimexpr\textwidth-2cm-6pt\relax,align=center] {%
+{\color{icmc_blue}\fontsize{56}{63}\selectfont\bfseries\inserttitle\par}
+\vspace{.7cm}
+{\color{black}\fontsize{28}{34}\selectfont\insertauthor\par}
+\vspace{.4cm}
+{\color{icmc_blue}\fontsize{25}{31}\selectfont\insertinstitute\par}
+};
+\end{tikzpicture}\par\vspace{0.4em}}
+\newcommand{\secao}[1]{\par\vspace{.6cm}{\color{icmc_blue}\bfseries\fontsize{33}{38}\selectfont #1\par}\vspace{.2cm}{\color{icmc_blue}\hrule}\vspace{.35cm}}
+\newcommand{\uu}{\boldsymbol{u}}
+\newcommand{\vv}{\boldsymbol{v}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Estabilidade de pares mistos para Darcy:\\da condição inf-sup ao problema de autovalores}
+% Autoria e instituição preservadas do modelo fornecido.
+\author{Victor Matheus da Cunha Santos}
 \institute{Instituto de Ciências Matemáticas e de Computação (ICMC), Universidade de São Paulo (USP)}
-
 \begin{document}
-%   \printinunitsof{cm}{\pagevalues}
-%   \pagediagram
+\begin{frame}[t]
+\vspace*{1.5cm}
+{\cabecalho}
+\fontsize{28}{34}\selectfont
+\setlength{\abovedisplayskip}{.45cm}
+\setlength{\belowdisplayskip}{.45cm}
+\setlength{\abovedisplayshortskip}{.3cm}
+\setlength{\belowdisplayshortskip}{.3cm}
+\textbf{Objetivo.} Avaliar numericamente a estabilidade de 48 pares de elementos finitos para o problema misto de Darcy, examinando a coercividade no núcleo ($\alpha_h$) e a condição inf-sup ($\beta_h$). Diante da dificuldade de obter cotas analíticas uniformes, usamos o ASCoT adaptado ao Firedrake para investigar as condições de Brezzi por problemas de autovalores generalizados [1].
+\par\vspace{.6cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{.315\textwidth}
+\secao{1. O problema misto de Darcy}
+Velocidade de Darcy $\uu$ e pressão $p$ no quadrado $\Omega=(0,1)^2$, com $K=\mu=1$:
+\[
+\uu+\nabla p=\boldsymbol f,\quad \operatorname{div}\uu=g,
+\quad p|_{\partial\Omega}=0.
+\]
+Escolhemos $V=H(\operatorname{div};\Omega)$ e $Q=L^2(\Omega)$, com
+\[
+\norm{\vv}_V^2=\norm{\vv}_0^2+\norm{\operatorname{div}\vv}_0^2,
+\quad \norm q_Q=\norm q_0.
+\]
+\ponto{Pressão imposta naturalmente; fluxo normal livre em $V$ e pressão sem restrição de média em $Q$.}
+\[
+ a(\uu,\vv)=(\uu,\vv),\quad b(\vv,q)=(\operatorname{div}\vv,q).
+\]
+Encontrar $(\uu,p)\in V\times Q$ tal que
+\[
+\begin{aligned}
+ a(\uu,\vv)-b(\vv,p)&=F(\vv),\\
+ b(\uu,q)&=G(q),
+\end{aligned}\quad\forall(\vv,q)\in V\times Q,
+\]
+com $F(\vv)=(\boldsymbol f,\vv)$ e $G(q)=(g,q)$. Aqui, $(\cdot,\cdot)$ e $\norm{\cdot}_0$ são o produto interno e a norma de $L^2$.
 
-  \begin{frame}{} 
-  \begin{multicols}{3}
-    \section{Introdução}
-    
-    Neste trabalho, comparamos os métodos iterativos de Picard e Newton na simulação do transporte térmico em meios porosos heterogêneos. O modelo considera a equação da energia acoplada ao escoamento descrito pela Lei de Darcy e pela conservação de massa, sendo implementado computacionalmente em FEniCSx.
+\secao{2. Boa colocação contínua}
+As formas são contínuas por Cauchy--Schwarz. Seja
+\[
+Z=\{\vv\in V:b(\vv,q)=0\quad\forall q\in Q\}.
+\]
+\textbf{Coercividade no núcleo:}
+\[
+a(\vv,\vv)\geq\alpha\norm{\vv}_V^2\quad(\vv\in Z),\quad\alpha>0.
+\]
+\textbf{Condição inf-sup de Brezzi:}
+\[
+\inf_{q\ne0}\sup_{\vv\ne0}
+\frac{b(\vv,q)}{\norm{\vv}_V\norm q_Q}=\beta>0.
+\]
+\textbf{Para Darcy:} $Z=\ker(\operatorname{div})$, logo
+\[
+a(\vv,\vv)=\norm{\vv}_V^2\quad\text{em }Z,\qquad\alpha=1.
+\]
+Tomando $\vv=-\nabla\phi$, com $-\Delta\phi=q$ e $\phi|_{\partial\Omega}=0$, obtemos
+\[
+b(\vv,q)=\norm q_0^2,\qquad
+\norm{\vv}_V\leq\sqrt{1+C_P^2}\norm q_0,
+\]
+onde $C_P$ é a constante de Poincaré. Logo,
+$\beta\geq(1+C_P^2)^{-1/2}>0$. Pelo teorema de Brezzi, o problema é bem posto [2,3].
+\par\medskip
+A estimativa acima prova positividade. O valor exato, obtido por caracterização espectral no quadrado unitário, é [4]
+\[
+\beta=\sqrt{\frac{2\pi^2}{1+2\pi^2}}\approx0{,}975593.
+\]
 
-    O acoplamento entre escoamento e transporte térmico ocorre por meio da densidade, descrita pela aproximação de Boussinesq, e da viscosidade, ambas dependentes da temperatura. Essa dependência torna o problema não linear. 
+\secao{3. Estrutura de ponto de sela}
+De acordo com [1], reunimos as incógnitas no espaço produto $W=V\times Q$. Definimos
+\[
+\begin{aligned}
+c((\uu,p),(\vv,q))
+&=a(\uu,\vv)-b(\vv,p)-b(\uu,q),\\
+L((\vv,q))&=F(\vv)-G(q).
+\end{aligned}
+\]
+O problema contínuo assume a forma canônica:
+\[
+c((\uu,p),(\vv,q))=L((\vv,q))
+\quad\forall(\vv,q)\in W.
+\]
+A forma $c$ é simétrica: reúne a massa da velocidade e o acoplamento, sem termo pressão--pressão.
+\par\medskip
+\textbf{Próximo passo:} restringir o mesmo problema a espaços de elementos finitos e verificar se a estabilidade é preservada.
 
-    O objetivo desta análise é comparar o custo computacional e o comportamento numérico dessas abordagens em diferentes regimes de não linearidade \cite{Dakuzaku2025Modelagem}.
+\secao{4. Problema de ponto de sela discreto}
+Escolhemos $W_h=V_h\times Q_h\subset W$. O método de Galerkin procura $(\uu_h,p_h)\in W_h$ tal que
+\[
+c((\uu_h,p_h),(\vv_h,q_h))=L((\vv_h,q_h))
+\quad\forall(\vv_h,q_h)\in W_h.
+\]
+Nas bases de $V_h$ e $Q_h$,
+\[
+\uu_h=\sum_jU_j\phi_j,\qquad p_h=\sum_kP_k\psi_k.
+\]
+Testando com cada função de base, obtemos
+\[
+\underbrace{\begin{bmatrix}A&-B^T\\-B&0\end{bmatrix}}_{J:\ \text{simétrica e indefinida}}
+\begin{bmatrix}U\\P\end{bmatrix}
+=\begin{bmatrix}F\\-G\end{bmatrix},
+\]
+com $A_{ij}=a(\phi_j,\phi_i)$, $B_{kj}=b(\phi_j,\psi_k)$,
+$F_i=F(\phi_i)$ e $G_k=G(\psi_k)$.
 
-  \vspace*{-0.5cm}
-\section{Formulação Matricial Acoplada}
+\par\medskip
+\textbf{O núcleo também muda ao discretizar:}
+\[
+Z_h=\{\vv_h\in V_h:b(\vv_h,q_h)=0\quad\forall q_h\in Q_h\}.
+\]
+No contínuo, $Z=\ker(\operatorname{div})$. No discreto, a pressão em $Q_h$ pode não detectar uma divergência não nula: em geral, $Z_h\not\subset Z$.
+\par\medskip
+\textbf{Como verificar se a estabilidade é preservada ao refinar a malha?} Examinamos as duas constantes do item 5.
 
-  O problema de escoamento não-isotérmico em meio poroso, formulada de maneira implícita, no passo de tempo $n+1$, considerando as incógnitas velocidade ($\mathbf{U}$), pressão ($\mathbf{P}$) e temperatura ($\mathbf{T}$), pode ser representado por um sistema algébrico não-linear com estrutura em blocos: 
-  {\small
-    \begin{equation}
-    \label{eq:sistema_global}
-    \begin{bmatrix}
-    \mathbf{M}_{\mu}(\mathbf{T}) & \mathbf{G} & \mathbf{B}_T \\
-    \mathbf{D} & \mathbf{0} & \mathbf{0} \\
-    \mathbf{0} & \mathbf{0} & \mathbf{M}_c + \Delta t \left[ \mathbf{A}(\mathbf{U,T}) + \mathbf{K}_c \right]
-    \end{bmatrix}^{n+1}
-    \begin{bmatrix}
-    \mathbf{U} \\
-    \mathbf{P} \\
-    \mathbf{T}
-    \end{bmatrix}^{n+1} 
-    = 
-    \begin{bmatrix}
-    \mathbf{B}_{T_0} + \mathbf{F}_g \\
-    \mathbf{0} \\
-    \mathbf{M}_c \mathbf{T}^n + \Delta t \ \mathbf{F}_h
-    \end{bmatrix}
-    \end{equation}
-}
-\vspace{0.5cm}
-\noindent Onde definimos os espaços de aproximação discretos:
-\begin{itemize}
-    \item Velocidade: $\mathbf{u}_h = \sum U_j \phi_j$ (Vetorial)
-    \item Pressão: $p_h = \sum P_j \psi_j$ (Escalar)
-    \item Temperatura: $T_h = \sum T_j \omega_j$ (Escalar)
-\end{itemize}
+\end{column}
 
-\vspace{-1cm}
-\hspace{1cm}
+\begin{column}{.315\textwidth}
+\setlength{\abovedisplayskip}{.2cm}\setlength{\belowdisplayskip}{.2cm}
+\secao{5. Condições discretas de Brezzi}
+A boa colocação contínua não garante estabilidade uniforme dos espaços discretos [1]. Para o núcleo $Z_h$ do item 4, definimos
+\[
+\alpha_h=\inf_{\vv_h\in Z_h\setminus\{0\}}
+\frac{a(\vv_h,\vv_h)}{\norm{\vv_h}_V^2},\qquad
+\beta_h=\inf_{q_h\ne0}\sup_{\vv_h\ne0}
+\frac{b(\vv_h,q_h)}{\norm{\vv_h}_V\norm{q_h}_Q}.
+\]
+Como $a$ é simétrica e positiva, a caracterização de $\alpha_h$ por esse quociente equivale à condição de Rognes [1]. Para Darcy,
+\[
+\alpha_h=\inf_{\vv_h\in Z_h\setminus\{0\}}
+\frac{\norm{\vv_h}_0^2}
+{\norm{\vv_h}_0^2+\norm{\operatorname{div}\vv_h}_0^2}.
+\]
+Uma divergência não detectada por $Q_h$ pode reduzir $\alpha_h$. Se $\operatorname{div}V_h\subseteq Q_h$, então $Z_h\subset Z$ e $\alpha_h=1$ (núcleo não trivial).
+\ponto{\textbf{Singularidade:} $\beta_h=0$; existe pressão não nula com $B^TP=0$, um modo espúrio exato.}
+\ponto{\textbf{Malha fixa:} $\alpha_h,\beta_h>0$ garantem boa colocação; ainda pode haver perda de estabilidade ao refinar.}
+\ponto{\textbf{Estabilidade uniforme:} $\alpha_h\geq\alpha_0>0$ e $\beta_h\geq\beta_0>0$, com cotas independentes de $h$. Aprovação em poucas malhas é evidência numérica dessa propriedade.}
+\textbf{Por que testar?} Obter essas cotas analiticamente para cada família pode ser difícil.
 
-\begin{figure} [H]
-    \centering
-    \includegraphics[width=1.0\linewidth]{Figures/DOMINIO.png}
-    \caption{Representação do domínio $\Omega$.}
-    \label{fig:Principal_dominio}
-\end{figure}
-%
-\begin{figure} [H]
-    \centering  
+\secao{6. Oscilações de pressão motivam o teste}
+Exemplo de pressão inspirado em [1]:
+\[
+p=\sin(\pi x)\sin(\pi y),\quad\uu=-\nabla p,
+\quad g=2\pi^2p,\quad\boldsymbol f=0.
+\]
+\includegraphics[width=\linewidth]{Figures/pressao_darcy.pdf}
+{\fontsize{24}{29}\selectfont
+Pressão computada, $N=16$: CG1--DG0 apresenta oscilações; RT1--DG0 reproduz o perfil suave. Cores normalizadas separadamente: compare os padrões, não as amplitudes. Erros $L^2$ de pressão: $0{,}833$ e $0{,}0327$, respectivamente.\par}
+\medskip
+São soluções do problema de Darcy, \textbf{não autovetores de autovalor nulo}. Nos testes espectrais com $N=2,4,6,8$, não foram detectados autovalores nulos.
 
-    \hspace{1.8cm}
-    \includegraphics[width=0.8\linewidth]{Figures/Perm.png}
-    \caption{Campo de permeabilidade.}
-    \label{fig:permeabilidade}
-\end{figure}
-\subsubsection{Domínio e fronteira}
-%
-%$\Gamma^{p}_{D}$ é a fronteira onde aplicamos a condição de Dirichlet na pressão($p$). $\Gamma^{\mbf{v}}_{N}$ é a condição de contorno de Neumann típica, onde se prescreve o fluxo ($q$) de fluido no contorno. \mbf{n} é o vetor normal ao contorno.
+\secao{7. Do problema discreto aos autovalores}
+ À mesma forma discreta $c$, associamos um autoproblema generalizado [1]: encontrar $\lambda\in\mathbb R$ e $w_h\ne0$ em $W_h$ tais que
+\[
+c(w_h,z_h)=\lambda(w_h,z_h)_W
+\quad\forall z_h\in W_h.
+\]
+O produto interno de $W$ induz a norma
+$\norm{(\vv,q)}_W^2=\norm{\vv}_V^2+\norm q_Q^2$.
+Nas bases do item 4, obtemos $J\boldsymbol x=\lambda M\boldsymbol x$: $\boldsymbol x$ contém os coeficientes de $w_h$ e $M$ representa esse produto interno.
+A constante de Babuška é $\gamma_h=\min_i|\lambda_i|$.
+\par\medskip
+\textbf{Neste estudo, calculamos separadamente as condições de Brezzi, não $\gamma_h$.} As incógnitas abaixo são modos espectrais, distintos da solução de Darcy.
+\par\medskip
+\textbf{1. Coercividade no núcleo.} Encontrar $\theta\in\mathbb R$ e $\widehat{\uu}_h\in Z_h\setminus\{0\}$ tais que
+\[
+a(\widehat{\uu}_h,\vv_h)=\theta(\widehat{\uu}_h,\vv_h)_V
+\quad\forall\vv_h\in Z_h.
+\]
+Para evitar construir uma base de $Z_h$, se $\beta_h>0$, usamos a formulação aumentada: encontrar um autovalor finito $\theta$ e $(\widehat{\uu}_h,r_h)\ne0$ em $W_h$ tais que
+\[
+a(\widehat{\uu}_h,\vv_h)+b(\vv_h,r_h)+b(\widehat{\uu}_h,q_h)
+=\theta(\widehat{\uu}_h,\vv_h)_V
+\]
+para todo $(\vv_h,q_h)\in W_h$. O teste $\vv_h=0$ impõe $\widehat{\uu}_h\in Z_h$. Para este Darcy,
+\[
+\alpha_h=\theta_{\min}\quad\text{(menor autovalor finito)}.
+\]
+\textbf{2. Condição inf-sup.} Encontrar um autovalor finito $\lambda\in\mathbb R$ e $(\widehat{\uu}_h,r_h)\ne0$ em $W_h$ tais que
+\[
+(\widehat{\uu}_h,\vv_h)_V+b(\vv_h,r_h)+b(\widehat{\uu}_h,q_h)
+=-\lambda(r_h,q_h)_Q
+\]
+para todo $(\vv_h,q_h)\in W_h$. Então
+\[
+\beta_h=\sqrt{\lambda_{\min}}.
+\]
+Autovalor zero indica modo espúrio de pressão. A raiz do menor positivo define a constante reduzida $\widetilde\beta_h$.
+\par\medskip
+\textbf{No ASCoT:} montamos esses dois testes a partir de $a,b$ e dos produtos internos; acompanhamos $\alpha_h,\beta_h$ ao refinar.
+\par\smallskip
+\textit{Sinais: os termos $+b$ usam uma convenção equivalente à de $c$, invertendo os sinais das componentes de pressão de tentativa e teste.}
+\end{column}
 
-\vspace{1cm}
+\begin{column}{.315\textwidth}
+\secao{8. Estudos computacionais}
+\textbf{ASCoT adaptado ao Firedrake}: formas $a,b$, normas $H(\operatorname{div})\times L^2$ e testes espectrais descritos em [1]. Malhas triangulares com diagonal à direita, $N=2,4,6,8$ e $h=\sqrt2/N$. Selecionamos os sete pares da Tabela~1, entre 48 famílias testadas.
 
-    \section{Definição das sub-Matrizes}
-
-%\hspace{1cm} Abaixo descrevemos os termos integrais de cada sub-matriz.
-\subsection{Bloco de Escoamento (Darcy e Massa):}
-\begin{equation*}
-        (M_{\mu})_{ij}(\mathbf{T}) = \int_{\Omega} \frac{\mu(T_h)}{K} \ \phi_i \cdot \phi_j \ d\Omega 
-\end{equation*}
-\begin{align*}
-    %\item \textbf{Matriz de Resistência Viscosa ($\mathbf{M}_{\mu}$):} 
-    %\item \textbf{Matriz de Gradiente ($\mathbf{G}$):} 
-    G_{ij} = & ~ - \int_{\Omega} (\nabla \cdot \phi_i) \ \psi_j \ d\Omega \\
-    %\item \textbf{Matriz de Divergência ($\mathbf{D}$):} 
-    D_{ij} = & ~ \int_{\Omega} \psi_i \ (\nabla \cdot \phi_j) \ d\Omega \\
-    %\item \textbf{Matriz do termo gravitacional - Boussinesq ($\mathbf{B}_T$):}
-    (B_T)_{ij} = & ~ \int_{\Omega} \rho_0 \beta g \ (\nabla z \cdot \boldsymbol{\phi}_i) \ \omega_j \ d\Omega \\
-    %\item \textbf{Vetor do RHS ($\mathbf{F}_{g}$):}
-    (F_{g})_i = & ~ - \int_{\Gamma_D} p_{dir} (\boldsymbol{\phi}_i \cdot \mathbf{n}) d\Gamma \\
-    %\item \textbf{Matriz do termo gravitacional - Boussinesq $(\mathbf{B}_{T_0})$ :}
-    (B_{T_0})_i = & ~ \int_{\Omega} \rho_0 (1 + \beta T_0) g \ (\nabla z \cdot \boldsymbol{\phi}_i) \ d\Omega 
-\end{align*}
-
-
-\section{Propriedades Físicas}
-\begin{align*}
-    \mu(T) = & ~ \dfrac{A}{-1 + BT + CT^2} \\[1ex]
-    \rho(T) = & ~\rho_{ref} \left[ 1 - \beta(T_m - T_{m,ref}) \right] \\[1ex]
-    \rho_mc_{p,m} = & ~\varphi \rho c_p + (1-\varphi)\Tilde{\rho}\Tilde{c}_p \\[1ex]
-    k_m = &  ~ \varphi k + (1-\varphi)\Tilde{k} [1ex]
-\end{align*}
-
-    \noindent onde $A = 2.1850, \ B = 0.04012, \ C = 5.1547e-6$, os parâmetros físicos e os valores dos coeficientes, foram escolhidos conforme em \cite{CANCIAM_2012_COEF_TERMICO, LEMMON_2010_NIST_THERMOPHYSICAL_PROPERTIES, ROBERTSON_1988_THERMAL_PROPERTIES_OF_ROCKS} 
-    
-% \begin{table}[H]
-% \centering
-% \small
-% \caption{Parâmetros físicos e coeficientes utilizados no modelo.}
-% \label{tab:parametros_fisicos}
-% \begin{tabular}{llll}
-% \toprule
-% \textbf{Símbolo} & \textbf{Descrição} & \textbf{Valor} & \textbf{Unidade} \\
-% \midrule
-% $\varphi$ & Porosidade & $0.3$ & -- \\
-% $\rho_{\mathrm{ref}}$ & Densidade de referência do fluido & $998.2$ & $\mathrm{kg/m^3}$ \\
-% $\tilde{\rho}$ & Densidade da rocha & $2700$ & $\mathrm{kg/m^3}$ \\
-% $c_p$ & Calor específico do fluido & $4184.1$ & $\mathrm{J/(kg\,K)}$ \\
-% $\tilde{c}_p$ & Calor específico da rocha & $900$ & $\mathrm{J/(kg\,K)}$ \\
-% $k$ & Condutividade térmica do fluido & $0.598$ & $\mathrm{W/(m\,K)}$ \\
-% $\tilde{k}$ & Condutividade térmica da rocha & $2.3$ & $\mathrm{W/(m\,K)}$ \\
-% $T_{m,\mathrm{ref}}$ & Temperatura de referência & $293.15$ & $\mathrm{K}$ \\
-% $\beta$ & Coeficiente de expansão térmica & $2.07\times 10^{-4}$ & $\mathrm{K^{-1}}$ \\
-% \bottomrule
-% \end{tabular}
-% \end{table}
-
-\section{Método de Picard}
-
-\vspace{-0.3cm}
-
-\begin{figure} [H]
-    \centering
-    \includegraphics[width=0.9\linewidth]{Figures/fluxograma_Picard.png}
-    \label{fig:fluxograma_Picard}
-\end{figure}
-
-% \subsection{Bloco de Escoamento (Darcy e Massa):}
-
-% \begin{equation}
-% \label{eq:Darcy0}
-% \begin{bmatrix}
-% \mathbf{M}_{\mu}(\mathbf{T}) & \mathbf{G} & \mathbf{B}_T \\
-% \mathbf{D} & \mathbf{0} & \mathbf{0}
-% \end{bmatrix}^{n+1}
-% \begin{bmatrix}
-% \mathbf{U} \\
-% \mathbf{P} \\
-% \mathbf{T}
-% \end{bmatrix}^{n+1}
-% =
-% \begin{bmatrix}
-% \mathbf{B}_{T_0} + \mathbf{F}_g \\
-% \mathbf{0} 
-% \end{bmatrix}
-% \end{equation}
-
-% $\bullet$ Linearização de Picard: as propriedades dependentes da temperatura são avaliadas na iteração anterior.
-%$\bullet$ Na linearização de Picard, os coeficientes dependentes da temperatura são congelados na iteração $\nu$ e utilizados para calcular a solução na iteração seguinte.
-%{\color{red}{Mitsuo, $\nu$ é a iteração, né?! se a gente quiser explicar que a iteração anterior é usada para p cálculo da próxima, a segunda forma de escrever pode ser melhor? pq a primeira só apresenta o tempo } }
-%Sim, \nu é a iteraçao.
-%para o SFI, usei três nomenclaturas, mas aqui acho que não vamos precisar das 3:
-%$\nu$:  Número da iteração (Loop Externo)
-
-%$\nu_D$: Número da iteração do loop interno de Darcy
-
-%$\nu_T$: Número da iteração do loop interno da ``Temperatura'' (Transporte - Energia)
-%Na verdade tanto a primeria quanto a segunda podem ser usadas. Mas na primeira teriamos que adicionar \nu no "expoente". Não sei se é correto matemáticamnete ou se é um abuso de notação, mas acho que podemos usar as duas formas. Recompila para voce ver.
-%Vou verificar qual iteração é a correta. Espera um pouco.
-
-% \begin{equation}
-% \label{eq:sistema_Darcy}
-% \begin{bmatrix}
-% \mathbf{M}_{\mu}(\mathbf{T}^{\nu}) & \mathbf{G} \\
-% \mathbf{D} & \mathbf{0}
-% \end{bmatrix}
-% \begin{bmatrix}
-% \mathbf{U}^{n+1,\nu+1} \\
-% \mathbf{P}^{n+1,\nu+1}
-% \end{bmatrix}
-% =
-% \begin{bmatrix}
-% \mathbf{B}_{T_0} + \mathbf{F}_g - \mathbf{B}_{T}\mathbf{T}^{n+1,\nu}\\
-% \mathbf{0} 
-% \end{bmatrix}.
-% \end{equation}
-
-
-% \subsection{Transporte de Calor (Energia):}
-
-% \begin{equation}
-% \label{eq:sistema_transporte}
-% \left[ \mathbf{M}_c + \Delta t \left( \mathbf{A}(\mathbf{U^{\nu+1},T^{\nu+1}}) + \mathbf{K}_c \right) \right]^{n+1}
-% \mathbf{T}^{n+1, \nu+1}
-% =
-% \mathbf{M}_c \mathbf{T}^n + \Delta t \ \mathbf{F}_h
-% \end{equation}
-
-\vspace{-0.8cm}
-
-\section{Resultados}
-\begin{figure}[H]
-    \centering
-    \captionsetup{aboveskip=2pt, belowskip=0pt}
-
-    \begin{minipage}{0.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Figures/sol_temp_t41148000.png}
-        \caption*{\scriptsize (a) Temperatura -- Newton}
-    \end{minipage}
-    \hfill
-    \vspace{-0.2cm}
-    \begin{minipage}{0.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Figures/Picard_sol_temp_t41148000.png}
-        \caption*{\scriptsize (b) Temperatura -- Picard}
-    \end{minipage}
-
-    % \caption{Resultados obtidos para os métodos iterativos de Picard e Newton.}
-    % \label{fig:resultados_picard_newton}
-%\end{figure}
-%\begin{figure}[H]
-%    \centering
-    
-
-    % Primeira linha
-    \begin{minipage}{0.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Figures/sol_pres_t41148000.png}
-        \caption*{\scriptsize (c) Campo de pressão -- Newton}
-    \end{minipage}
-    \hspace{0.005\linewidth}
-    \begin{minipage}{0.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Figures/Picard_sol_pres_t41148000.png}
-        \caption*{\scriptsize (d) Campo de pressão -- Picard}
-    \end{minipage}
-
-    \vspace{-0.3cm}
-
-    % Segunda linha
-    \begin{minipage}{0.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Figures/sol_vel_t41148000.png}
-        \caption*{\scriptsize (e) Magnitude da velocidade -- Newton}
-    \end{minipage}
-    \hspace{0.005\linewidth}
-    \begin{minipage}{0.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Figures/Picard_sol_vel_t41148000.png}
-        \caption*{\scriptsize (f) Magnitude da velocidade -- Picard}
-    \end{minipage}
-
-    \vspace{-0.2cm}
-
-    \caption{Resultados numéricos obtidos para o transporte térmico em meio poroso heterogêneo com $t=476.25$ dias.}
-    \label{fig:resultados_picard_newton}
-\end{figure}
-
-%%%%%%% RESULTADOS OBTIDOS 29/04/2026  %%%%%%%%%%%%
-\begin{table}[H]
-    \centering
-    \label{tab:tempo_execucao}
-    \begin{tabular}{lcc}
-        \toprule
-        \textbf{Método} & \textbf{Tempo (s)} \\ %& nó 
-        \midrule
-        Acoplado (Newton - LU/MUMPS) &  2094.29 \\ %& r1i4n11
-        Picard (LU/MUMPS)            &  1807.90  \\ %& r1i5n7
-        \bottomrule
-    \end{tabular}
-    %\caption{Comparação do tempo de execução.}
-\end{table}
-
-%n56
-%Acoplado 
-%1374.49
-%1409.26
-%1377.19
-%Picard
-%1391.83
-%1563.31
-%1513.31
-
-%n40
-%Acoplado 
-%2093.40
-%2095.36
-%2094.09
-%Picard
-%1858.59
-%1725.09
-%1840.01
-\\
-Configurações utilizadas para as simulações computacionais o  Cluster Euler:
-1 nó com 2 Processadores Intel Xeon E5-2680v2 de 2.8 GHz (dez núcleos cada) e 128 GB DDR3 1866MHz de memória ram.
-A título de comparação usamos um tempo médio de 3 execuções onde efetuamos 50 passos no tempo com o $\Delta t = 0.9 \Delta t_{CFL}$, além disso a tolerância imposta foi de $tol_{Picard} = 1e-6$.
+\par\vspace{.6cm}
+{\color{icmc_blue}\bfseries Seleção de pares e resultados}\par\medskip
+\begingroup
+\centering
+\fontsize{23}{28}\selectfont
+\setlength{\tabcolsep}{8pt}
+\resizebox{\linewidth}{!}{\input{quadro_selecao.tex}}\par
+\endgroup
+\smallskip
+{\fontsize{23}{28}\selectfont
+\textbf{Tabela 1.} Sete dos 48 pares. Valores em $N=8$; decisão conjunta do ASCoT sobre $\beta_h$ e $\alpha_h$. Diagramas DefElement: posições dos graus de liberdade; em RT/BDM, representam momentos, não apenas valores pontuais. CG vetorial na velocidade; graus Firedrake.\par}
 
 
+\par\medskip
+\includegraphics[width=\linewidth]{Figures/constantes_beta_h.pdf}
+\par
+\includegraphics[width=\linewidth]{Figures/constantes_alpha_h.pdf}\par
+{\fontsize{24}{29}\selectfont
+Eixos log-log; refinamento para a direita. Linha preta: $\beta$ contínuo (referência, não limiar de aprovação); triângulo cinza: referência de inclinação $2$ (comportamento proporcional a $h^2$). Traço cheio: aprovação na heurística do ASCoT para ambas as condições de Brezzi; tracejado: reprovação em pelo menos uma. Curvas próximas se sobrepõem. Graus na convenção Firedrake; RT1 é o RT de menor ordem, e CG na velocidade é vetorial.\par}
+\medskip
+\begin{tikzpicture}
+\node[draw=reprovado,line width=2pt,fill=reprovado!6,
+      inner sep=.4cm,text width=\dimexpr\linewidth-.8cm-4pt\relax,align=left] {%
+{\color{reprovado}\bfseries Principais achados}\par\medskip
+\textbf{Testar apenas $\beta_h$ não basta.} Taylor--Hood (CG2--CG1) e RT2--DG0 mantêm $\beta_h$ quase constante, mas reprovam porque $\alpha_h$ apresenta queda compatível com $h^2$ nas malhas testadas.\par\medskip
+CG1--DG0 apresenta queda de $\beta_h$. Os outros quatro pares da tabela são aprovados em ambas as condições. A classificação depende das normas e da família de malhas; estabilidade de Taylor--Hood para Stokes não garante estabilidade para Darcy.\par\medskip
+\textbf{11 das 48 famílias aprovadas pelo ASCoT.} Quatro malhas fornecem evidência numérica, não prova de estabilidade uniforme.
+};
+\end{tikzpicture}\par
 
-\vspace*{0.5cm}
-     \hspace{1cm}
-\section{Conclusões}
-
-    %Os resultados preliminares indicam que o método de Newton apresenta desempenho competitivo em relação ao método de Picard na simulação do transporte térmico em meios porosos heterogêneos. Embora cada iteração de Newton tenha maior custo computacional, sua maior robustez pode favorecer a convergência em problemas com acoplamento não linear mais intenso.
-    Os resultados preliminares indicam que, para o caso analisado, o método de Picard apresentou menor tempo computacional do que o método de Newton, com 1807.90s contra 2094.29s, respectivamente. Ainda assim, o método de Newton permanece relevante por sua maior robustez potencial em problemas com acoplamento não linear mais intenso, de modo que a escolha do método não deve se basear apenas no tempo total de execução.
-
-    \section{Referências}
-    
-    \bibliographystyle{abbrv}
-
-    \bibliography{ICMC_1st_WS.bib}
-
-    \end{multicols}
+\secao{9. Referências}
+{\fontsize{23}{28}\selectfont
+[1] M. E. Rognes. \emph{Automated testing of saddle point stability conditions}. Cap.~36, pp.~655--669. Em Logg, Mardal e Wells (eds.), \emph{Automated Solution of Differential Equations by the Finite Element Method}. Versão consultada: Simula.simula.962, 2011.\par\smallskip
+[2] F. Brezzi e M. Fortin. \emph{Mixed and Hybrid Finite Element Methods}. Springer, 1991.\par\smallskip
+[3] R. F. Ausas. \emph{Introduction to the Finite Element Method: Theory and Applications with the Firedrake Platform}. Notas de aula EF2026, 2026.\par\smallskip
+[4] D. N. Arnold e M. E. Rognes. \emph{Stability of Lagrange elements for the mixed Laplacian}. Calcolo 46, 245--260, 2009.\par}
+\end{column}
+\end{columns}
 \end{frame}
 \end{document}

@@ -36,3 +36,9 @@ mas não os controles CG1/CG1 e RT1/DG1. Não foi alterada nesta adaptação.
 
 O núcleo ASCoT e as referências de regressão permanecem intactos. O demo
 é executado separadamente da suíte com referências históricas.
+
+Execução completa das duas condições concluída: 11 pares aprovados pelo ASCoT.
+A saída em VALIDACAO_darcy.txt substitui a validação antiga somente de inf-sup.
+O bloco de execução agora está protegido por `if __name__ == "__main__"`:
+o comparativo importa exatamente as mesmas formas, espaços, malhas e normas,
+sem executar a varredura duas vezes.

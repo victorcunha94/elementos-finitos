@@ -19,6 +19,39 @@
 
 \refsection{0}
   \datalist[entry]{nty/global//global/global}
+    \entry{ArnoldRognes2009}{article}{}
+      \name{author}{2}{}{%
+        {{hash=2c0d5891c854db0dc6743a2f93208c49}{%
+           family={Arnold},
+           familyi={A\bibinitperiod},
+           given={Douglas\bibnamedelima N.},
+           giveni={D\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=fd9b078969e262e2b3456fa16701b5ce}{%
+           family={Rognes},
+           familyi={R\bibinitperiod},
+           given={Marie\bibnamedelima E.},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{2d212a3675b63ab0499bcad349f2de9e}
+      \strng{fullhash}{2d212a3675b63ab0499bcad349f2de9e}
+      \strng{bibnamehash}{2d212a3675b63ab0499bcad349f2de9e}
+      \strng{authorbibnamehash}{2d212a3675b63ab0499bcad349f2de9e}
+      \strng{authornamehash}{2d212a3675b63ab0499bcad349f2de9e}
+      \strng{authorfullhash}{2d212a3675b63ab0499bcad349f2de9e}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Calcolo}
+      \field{title}{Stability of Lagrange elements for the mixed Laplacian}
+      \field{volume}{46}
+      \field{year}{2009}
+      \field{pages}{245\bibrangedash 260}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1007/s10092-009-0009-6
+      \endverb
+    \endentry
     \entry{Ausas2026}{misc}{}
       \name{author}{1}{}{%
         {{hash=b5ecf94cb8cd9858b655a39e71919c47}{%
@@ -137,6 +170,52 @@
       \field{year}{1993}
       \field{pages}{537\bibrangedash 545}
       \range{pages}{9}
+    \endentry
+    \entry{Rognes2011ASCoT}{incollection}{}
+      \name{author}{1}{}{%
+        {{hash=fd9b078969e262e2b3456fa16701b5ce}{%
+           family={Rognes},
+           familyi={R\bibinitperiod},
+           given={Marie\bibnamedelima E.},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \name{editor}{3}{}{%
+        {{hash=bae2791f700c5805db2f0fda7977a949}{%
+           family={Logg},
+           familyi={L\bibinitperiod},
+           given={Anders},
+           giveni={A\bibinitperiod}}}%
+        {{hash=7c098c845b5c93103aab7bcdeb7d8028}{%
+           family={Mardal},
+           familyi={M\bibinitperiod},
+           given={Kent-Andre},
+           giveni={K\bibinithyphendelim A\bibinitperiod}}}%
+        {{hash=997effee24e95b11152025bbad8e00ad}{%
+           family={Wells},
+           familyi={W\bibinitperiod},
+           given={Garth\bibnamedelima N.},
+           giveni={G\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \strng{namehash}{fd9b078969e262e2b3456fa16701b5ce}
+      \strng{fullhash}{fd9b078969e262e2b3456fa16701b5ce}
+      \strng{bibnamehash}{fd9b078969e262e2b3456fa16701b5ce}
+      \strng{authorbibnamehash}{fd9b078969e262e2b3456fa16701b5ce}
+      \strng{authornamehash}{fd9b078969e262e2b3456fa16701b5ce}
+      \strng{authorfullhash}{fd9b078969e262e2b3456fa16701b5ce}
+      \strng{editorbibnamehash}{7801caa49f78fb3edefa4d861e562a12}
+      \strng{editornamehash}{4901dfb2e343bc13f05146628064089b}
+      \strng{editorfullhash}{7801caa49f78fb3edefa4d861e562a12}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Automated Solution of Differential Equations by the Finite Element Method: The FEniCS Book}
+      \field{chapter}{36}
+      \field{note}{Versão PDF local Simula.simula.962, copyright 2011; paginação desta versão}
+      \field{title}{Automated testing of saddle point stability conditions}
+      \field{year}{2011}
+      \field{pages}{655\bibrangedash 669}
+      \range{pages}{15}
     \endentry
   \enddatalist
 \endrefsection

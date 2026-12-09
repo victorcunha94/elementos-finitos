@@ -1,15 +1,15 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'main.blg'
-[36] biber:340> INFO - === Sat Dec  5, 2026, 11:38:50
-[45] Biber.pm:419> INFO - Reading 'main.bcf'
-[74] Biber.pm:979> INFO - Found 4 citekeys in bib section 0
-[81] Biber.pm:4419> INFO - Processing section 0
+[36] biber:340> INFO - === Mon Dec  7, 2026, 18:45:26
+[44] Biber.pm:419> INFO - Reading 'main.bcf'
+[74] Biber.pm:979> INFO - Found 6 citekeys in bib section 0
+[80] Biber.pm:4419> INFO - Processing section 0
 [86] Biber.pm:4610> INFO - Looking for bibtex file 'Bibliography/Sources.bib' for section 0
 [87] bibtex.pm:1713> INFO - LaTeX decoding ...
-[89] bibtex.pm:1519> INFO - Found BibTeX data source 'Bibliography/Sources.bib'
-[114] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[114] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'variable = shifted' with 'variable = non-ignorable'
-[114] Biber.pm:4239> INFO - Sorting list 'nty/global//global/global' of type 'entry' with template 'nty' and locale 'pt-BR'
-[114] Biber.pm:4245> INFO - No sort tailoring available for locale 'pt-BR'
-[116] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[116] bbl.pm:763> INFO - Output to main.bbl
+[90] bibtex.pm:1519> INFO - Found BibTeX data source 'Bibliography/Sources.bib'
+[125] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'variable = shifted' with 'variable = non-ignorable'
+[125] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[125] Biber.pm:4239> INFO - Sorting list 'nty/global//global/global' of type 'entry' with template 'nty' and locale 'pt-BR'
+[125] Biber.pm:4245> INFO - No sort tailoring available for locale 'pt-BR'
+[128] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[129] bbl.pm:763> INFO - Output to main.bbl
